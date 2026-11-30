@@ -1415,10 +1415,10 @@ window.lookupSerial = async function() {
     /* Only a doc with a qcResult is a real unit record (product docs like CALIDUS/NEXIS are not) */
     const isUnit = snap.exists() && snap.data().qcResult !== undefined;
     if (!isUnit) {
-      /* Not a standalone unit doc: check the CALIDUS document's serialNumbers array */
+      /* Not a standalone unit doc: check the restricted calidusSerials record's serialNumbers array */
       let calidusSerials = [];
       try {
-        const cSnap = await getDoc(doc(db, "ursus-units", "CALIDUS"));
+        const cSnap = await getDoc(doc(db, "ursus-units", "calidusSerials"));
         if (cSnap.exists() && Array.isArray(cSnap.data().serialNumbers)) {
           calidusSerials = cSnap.data().serialNumbers.map(x => String(x).trim().toUpperCase());
         }
