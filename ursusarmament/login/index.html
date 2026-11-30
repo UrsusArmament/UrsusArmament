@@ -62,6 +62,7 @@
     font-size: 0.9rem;
     color: var(--muted);
   }
+  #msg.error { color: #e5484d; }
   .secondary-btn {
     margin-top: 0.75rem;
     width: 100%;
@@ -135,13 +136,25 @@ const msg  = document.getElementById("msg");
 document.getElementById("loginBtn").addEventListener("click", async () => {
   const email    = document.getElementById("email").value;
   const password = document.getElementById("password").value;
+  msg.textContent = "";
+  msg.classList.remove("error");
   try {
     await signInWithEmailAndPassword(auth, email, password);
     msg.textContent = "Login successful... redirecting";
     window.location.href = "/ursusarmament/products/";
   } catch (error) {
     msg.textContent = error.message;
+    msg.classList.add("error");
   }
+});
+
+["email", "password"].forEach(id => {
+  document.getElementById(id).addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.repeat) {
+      e.preventDefault();
+      document.getElementById("loginBtn").click();
+    }
+  });
 });
 
 document.getElementById("signupBtn").addEventListener("click", () => {
