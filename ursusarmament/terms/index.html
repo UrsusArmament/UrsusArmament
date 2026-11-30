@@ -42,7 +42,8 @@
     margin-left: 1px;
   }
 
-  section { padding: 5rem 3rem; }
+  /* Backgrounds and dividers stay full width; content is capped at 1600px, lined up with the header */
+  section { padding: 5rem max(3rem, calc((100% - 1600px) / 2)); }
 
   .hero {
     padding-top: 10rem;
@@ -66,10 +67,10 @@
   h2 { font-size: 2.5rem; }
 
   p {
-    font-size: 1.12rem;
+    font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem);
     font-weight: 500;
     color: var(--muted);
-    max-width: 600px;
+    max-width: 36em;
     line-height: 1.7;
     margin: 0 0 1.2rem 0;
   }
@@ -95,22 +96,25 @@
   .terms-hero { padding-bottom: 2rem; }
   .terms-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; }
   .terms-updated { font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.9rem; color: var(--muted); }
-  .terms-toc { padding: 0 3rem 1rem; }
-  .terms-toc ol { margin: 0; padding-left: 1.4rem; columns: 2; column-gap: 3rem; max-width: 760px; }
-  .terms-toc li { margin-bottom: 0.4rem; color: var(--muted); font-size: 1.12rem; font-weight: 500; }
+  .terms-toc { padding: 0 max(3rem, calc((100% - 1600px) / 2)) 1rem; }
+  .terms-toc ol { margin: 0; padding-left: 1.4rem; columns: 2; column-gap: 3rem; max-width: 42em; font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); }
+  .terms-toc li { margin-bottom: 0.4rem; color: var(--muted); font-size: 1em; font-weight: 500; }
   .terms-toc a { color: var(--accent); text-decoration: none; }
   .terms-toc a:hover { text-decoration: underline; }
-  .terms-section { padding: 3rem 3rem; border-top: 1px solid var(--border); scroll-margin-top: 120px; }
-  .terms-section h2 { font-size: 2rem; letter-spacing: 0.03em; }
-  .terms-section p { max-width: 760px; }
+  .terms-section { padding: 3rem max(3rem, calc((100% - 1600px) / 2)); border-top: 1px solid var(--border); scroll-margin-top: 120px; }
+  .terms-section h2 { font-size: clamp(2rem, calc(8px + 1.9vw), 3.5rem); letter-spacing: 0.03em; }
+  .terms-section p { max-width: 42em; }
   .terms-section strong { color: var(--text); font-weight: 600; }
   .terms-section a { color: var(--accent); }
+  @media (min-width: 1280px) {
+    .terms-hero h1 { font-size: clamp(3.6rem, 4.5vw, 6rem); }
+    .terms-updated { font-size: clamp(0.9rem, calc(8px + 0.5vw), 1.1rem); }
+  }
   @media (max-width: 900px) {
     .terms-toc { padding: 0 1.5rem 1rem; }
     .terms-toc ol { columns: 1; }
     .terms-section { padding: 2.5rem 1.5rem; }
   }
-</style>
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
