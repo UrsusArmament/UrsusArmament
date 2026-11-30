@@ -217,3 +217,36 @@
 @media (max-width: 400px) {
   .nav-auth a, .nav-auth button { max-width: 62px; padding: 0.4rem 0.45rem; }
 }
+
+/* ============================================================
+   LARGE SCREENS: header grows from 1200px (current size)
+   to 2000px (full size). Content lines up with the 1600px column.
+   Keep this block at the end of the file.
+   ============================================================ */
+@media (min-width: 1200px) {
+  :root {
+    --hdr-logo: clamp(46px, calc(19px + 2.25vw), 64px);
+    --hdr-pad: clamp(0.6rem, calc(0.3rem + 0.4vw), 0.8rem);
+    --hdr-ribbon: clamp(38px, calc(20px + 1.5vw), 50px);
+    --hdr-btn: clamp(38px, calc(26px + 1vw), 46px);
+  }
+
+  /* Push pages down by exactly the height the header gained */
+  body { padding-top: calc((var(--hdr-logo) - 46px) + (2 * (var(--hdr-pad) - 0.6rem)) + (var(--hdr-ribbon) - 38px)); }
+  html { scroll-padding-top: calc((var(--hdr-logo) - 46px) + (2 * (var(--hdr-pad) - 0.6rem)) + (var(--hdr-ribbon) - 38px)); }
+
+  /* Backgrounds stay full width; contents are capped and centered */
+  .nav-top { padding: var(--hdr-pad) max(3rem, calc((100% - 1600px) / 2)); }
+  footer { padding-left: max(3rem, calc((100% - 1600px) / 2)); padding-right: max(3rem, calc((100% - 1600px) / 2)); }
+
+  .nav-logo-img { width: var(--hdr-logo); height: var(--hdr-logo); }
+  .nav-logo { font-size: clamp(1.6rem, calc(11.2px + 1.2vw), 2.2rem); }
+  .nav-slogan { font-size: clamp(0.65rem, calc(5px + 0.45vw), 0.875rem); }
+
+  .nav-ribbon { height: var(--hdr-ribbon); }
+  .nav-ribbon a { font-size: clamp(0.78rem, calc(7.2px + 0.44vw), 1rem); }
+
+  .nav-cart-btn { width: var(--hdr-btn); height: var(--hdr-btn); }
+  .nav-cart-btn svg { width: clamp(18px, calc(12px + 0.5vw), 22px); height: clamp(18px, calc(12px + 0.5vw), 22px); }
+  .nav-auth a, .nav-auth button { font-size: clamp(0.78rem, calc(8.7px + 0.315vw), 0.9375rem); }
+}
