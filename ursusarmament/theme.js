@@ -46,4 +46,11 @@
   window.addEventListener('storage', function (e) {
     if (e.key === KEY) apply(e.newValue === 'light' ? 'light' : 'dark');
   });
+
+  // Back/Forward can restore a frozen copy of a page: recheck the saved theme
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    var saved = read();
+    if (saved) apply(saved === 'light' ? 'light' : 'dark');
+  });
 })();
