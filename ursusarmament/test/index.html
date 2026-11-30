@@ -44,7 +44,7 @@
   /* HERO */
   .itar-hero {
     position: relative;
-    padding: 4rem 3rem 3rem;
+    padding: 4rem max(3rem, calc((100% - 1600px) / 2)) 3rem;
     border-bottom: 1px solid var(--border);
     overflow: hidden;
   }
@@ -52,7 +52,7 @@
   .itar-hero::before {
     content: 'ITAR';
     position: absolute;
-    right: -0.02em;
+    right: max(-0.02em, calc((100% - 1600px) / 2));
     top: 50%;
     transform: translateY(-50%);
     font-family: 'Bebas Neue', sans-serif;
@@ -82,7 +82,7 @@
 
   .page-title {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(3rem, 7vw, 6rem);
+    font-size: clamp(3rem, 8vw, 8rem);
     letter-spacing: 0.04em;
     line-height: 1;
     color: var(--text);
@@ -91,19 +91,20 @@
 
   .page-subtitle {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1.1rem;
+    font-size: clamp(1.1rem, calc(8px + 0.75vw), 1.5rem);
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
-    max-width: 640px;
+    max-width: 36em;
   }
 
   /* CONTENT */
   .itar-content {
-    max-width: 860px;
-    padding: 3.5rem 3rem 5rem;
+    padding: 3.5rem max(3rem, calc((100% - 1600px) / 2)) 5rem;
   }
+  /* Text column: stays left, widens with the screen */
+  .itar-content > * { max-width: clamp(764px, 60vw, 1100px); }
 
   .section-label {
     font-family: 'Barlow Condensed', sans-serif;
@@ -133,7 +134,7 @@
     margin-bottom: 2rem;
   }
   .compliance-statement p {
-    font-size: 0.98rem;
+    font-size: clamp(0.98rem, calc(6.7px + 0.7vw), 1.3rem);
     line-height: 1.8;
     color: var(--text);
     margin-bottom: 1.25rem;
@@ -156,7 +157,7 @@
     margin-bottom: 0.85rem;
   }
   .info-block p {
-    font-size: 0.98rem;
+    font-size: clamp(0.98rem, calc(6.7px + 0.7vw), 1.3rem);
     line-height: 1.75;
     color: var(--muted);
   }
@@ -188,7 +189,7 @@
     margin-bottom: 0.85rem;
   }
   .definition-block p {
-    font-size: 0.98rem;
+    font-size: clamp(0.98rem, calc(6.7px + 0.7vw), 1.3rem);
     line-height: 1.75;
     color: var(--muted);
     font-style: italic;
@@ -224,7 +225,7 @@
     margin-top: 0.15rem;
   }
   .reg-text {
-    font-size: 0.98rem;
+    font-size: clamp(0.98rem, calc(6.7px + 0.7vw), 1.3rem);
     color: var(--muted);
     line-height: 1.6;
   }
@@ -263,7 +264,7 @@
   }
   .warning-banner p {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.98rem;
+    font-size: clamp(0.98rem, calc(6.7px + 0.7vw), 1.3rem);
     font-weight: 600;
     letter-spacing: 0.04em;
     line-height: 1.7;
