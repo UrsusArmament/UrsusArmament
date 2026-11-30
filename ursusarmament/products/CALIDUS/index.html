@@ -985,6 +985,7 @@ body {
           <div class="serial-field"><span class="serial-field-label">Generation</span><span class="serial-field-value" id="resultGen">—</span></div>
           <div class="serial-field"><span class="serial-field-label">Proof Date</span><span class="serial-field-value" id="resultDate">—</span></div>
           <div class="serial-field"><span class="serial-field-label">Batch ID</span><span class="serial-field-value" id="resultBatch">—</span></div>
+          <div class="serial-field" style="display:none;"><span class="serial-field-label">Resolution</span><span class="serial-field-value" id="resultRes">—</span></div>
           <div class="serial-field"><span class="serial-field-label">QC Result</span><span class="serial-field-value" id="resultQc">—</span></div>
         </div>
         <div class="serial-card-notes">
@@ -1378,6 +1379,27 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
+const CALIDUS_SERIAL_NOTES = "Production CALIDUS thermal monocular – passed final acceptance testing. Serial number on record.";
+
+/* Serials without their own record are listed in ursus-units/calidusSerials */
+async function isListedCalidusSerial(serial) {
+  if (!/^UW-\d+$/.test(serial)) return false;
+  try {
+    const snap = await getDoc(doc(db, "ursus-units", "calidusSerials"));
+    return snap.exists() && Array.isArray(snap.data().serialNumbers) &&
+      snap.data().serialNumbers.some(x => String(x).trim().toUpperCase() === serial);
+  } catch (e) { return false; }
+}
+
+/* Listed serials show Product, Tier, Resolution and QC; full records show their own fields */
+function setCompactResult(compact) {
+  const show = (id, on) => { document.getElementById(id).parentElement.style.display = on ? '' : 'none'; };
+  show('resultGen',   !compact);
+  show('resultDate',  !compact);
+  show('resultBatch', !compact);
+  show('resultRes',    compact);
+}
+
 /* ── Serial lookup ── */
 window.lookupSerial = async function() {
   if (!_isFullApproved) return;
@@ -1389,14 +1411,30 @@ window.lookupSerial = async function() {
   if (!raw) return;
   try {
     const snap = await getDoc(doc(db, "ursus-units", raw));
+    const set  = (id, val) => { document.getElementById(id).textContent = val ?? '—'; };
     if (!snap.exists()) {
+      if (await isListedCalidusSerial(raw)) {
+        setCompactResult(true);
+        set('resultSerial',  raw);
+        set('resultProduct', 'CALIDUS');
+        set('resultTier',    /^UW-9/.test(raw) ? 'Standalone' : '—');
+        set('resultRes',     '640x512');
+        set('resultQc',      'PASS');
+        set('resultNotes',   CALIDUS_SERIAL_NOTES);
+        const listedBadge = document.getElementById('resultQcBadge');
+        listedBadge.textContent = 'QC PASS';
+        listedBadge.className   = 'serial-badge pass';
+        okEl.classList.add('visible');
+        okEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
       document.getElementById('serialErrorMsg').textContent =
         'No unit found for "' + raw + '". Double-check the format or contact support.';
       errEl.classList.add('visible');
       return;
     }
     const unit = snap.data();
-    const set  = (id, val) => { document.getElementById(id).textContent = val ?? '—'; };
+    setCompactResult(false);
     set('resultSerial',  raw);
     set('resultProduct', unit.product);
     set('resultTier',    unit.tier);
