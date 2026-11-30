@@ -284,6 +284,21 @@
     color: rgba(var(--accent-rgb),0.15);
     opacity: 1;
   }
+
+  /* ── Text sizes, matching the other pages ── */
+  .page-eyebrow, .section-label, .info-block .block-label, .definition-block .block-label, .reg-code { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+  .warning-title { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.2rem); }
+  .warning-icon { font-size: clamp(1rem, calc(10px + 0.4vw), 1.25rem); }
+  .compliance-statement p, .info-block p, .definition-block p, .reg-text, .warning-banner p { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); line-height: 1.7; }
+  .compliance-statement p, .info-block p, .definition-block p, .reg-text { font-weight: 500; }
+  .compliance-statement a { overflow-wrap: anywhere; }
+
+  @media (max-width: 600px) {
+    .reg-item { flex-direction: column; gap: 0.6rem; }
+    .compliance-statement, .info-block, .definition-block, .warning-banner { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .warning-header { flex-wrap: wrap; }
+    .page-eyebrow, .section-label { letter-spacing: 0.2em; }
+  }
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
