@@ -619,13 +619,11 @@
     .flagship-card { flex: 0 0 85%; }
   }
 
-  /* phones: card image stays 1:1, card height follows its content */
-  @media (max-width: 768px) {
-    .flagship-card, .product-card { aspect-ratio: auto; }
-    .card-image { flex: 0 0 auto; width: 100%; aspect-ratio: 1 / 1; min-height: 0; }
-    .card-image img { position: absolute; inset: 0; }
-    .card-body { flex: 1 0 auto; }
-  }
+  /* all screens: card image stays 1:1, card height follows its content */
+  .flagship-card, .product-card { aspect-ratio: auto; }
+  .card-image { flex: 0 0 auto; width: 100%; aspect-ratio: 1 / 1; min-height: 0; }
+  .card-image img { position: absolute; inset: 0; }
+  .card-body { flex: 1 0 auto; }
 
   /* modal */
   #sib-container {
