@@ -248,5 +248,13 @@
 
   .nav-cart-btn { width: var(--hdr-btn); height: var(--hdr-btn); }
   .nav-cart-btn svg { width: clamp(18px, calc(12px + 0.5vw), 22px); height: clamp(18px, calc(12px + 0.5vw), 22px); }
-  .nav-auth a, .nav-auth button { font-size: clamp(0.78rem, calc(8.7px + 0.315vw), 0.9375rem); }
+  .nav-auth a, .nav-auth button {
+    height: var(--hdr-btn); display: inline-flex; align-items: center; justify-content: center;
+    font-size: clamp(0.78rem, calc(7.2px + 0.44vw), 1rem);
+    padding: 0 clamp(1rem, calc(0.25rem + 1vw), 1.5rem);
+  }
+
+  /* Theme button: its base size is in theme.css, which loads later, so use the stronger selector */
+  .nav-right .nav-theme-btn { width: var(--hdr-btn); height: var(--hdr-btn); }
+  .nav-right .nav-theme-btn svg { width: clamp(18px, calc(12px + 0.5vw), 22px); height: clamp(18px, calc(12px + 0.5vw), 22px); }
 }
