@@ -167,3 +167,43 @@ footer { background: var(--surface); border-top: 1px solid var(--border); paddin
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
 }
+
+/* ============================================================
+   LARGE SCREENS: header grows from 1200px (current size)
+   to 2000px (full size). Content lines up with the 1600px column.
+   Keep this block at the end of the file.
+   ============================================================ */
+@media (min-width: 1200px) {
+  :root {
+    --hdr-logo: clamp(46px, calc(19px + 2.25vw), 64px);
+    --hdr-pad: clamp(0.6rem, calc(0.3rem + 0.4vw), 0.8rem);
+    --hdr-ribbon: clamp(38px, calc(20px + 1.5vw), 50px);
+    --hdr-btn: clamp(38px, calc(26px + 1vw), 46px);
+    --hdr-grow: calc((var(--hdr-logo) - 46px) + (2 * (var(--hdr-pad) - 0.6rem)) + (var(--hdr-ribbon) - 38px));
+  }
+
+  /* Push pages down by exactly the height the header gained */
+  body { padding-top: calc(105px + var(--hdr-grow)); }
+  html { scroll-padding-top: var(--hdr-grow); }
+
+  /* Backgrounds stay full width; contents are capped and centered */
+  .nav-top { padding: var(--hdr-pad) max(3rem, calc((100% - 1600px) / 2)); }
+  footer { padding-left: max(3rem, calc((100% - 1600px) / 2)); padding-right: max(3rem, calc((100% - 1600px) / 2)); }
+
+  .nav-logo-img { width: var(--hdr-logo); height: var(--hdr-logo); }
+  .nav-logo { font-size: clamp(15px, calc(1.5px + 1.125vw), 24px); }
+
+  .nav-ribbon { height: var(--hdr-ribbon); }
+  .nav-ribbon a { font-size: clamp(12px, calc(6px + 0.5vw), 16px); padding: 0 clamp(1.6rem, 1.9vw, 2.4rem); }
+
+  /* .nav-right prefix keeps this ahead of any styles theme.js adds */
+  .nav-right .nav-theme-btn { width: var(--hdr-btn); height: var(--hdr-btn); }
+  .nav-right .nav-theme-btn svg { width: clamp(18px, calc(12px + 0.5vw), 22px); height: clamp(18px, calc(12px + 0.5vw), 22px); }
+
+  /* Footer */
+  .footer-brand p { font-size: clamp(0.88rem, calc(8px + 0.5vw), 1.15rem); max-width: 36em; }
+  .footer-col h4 { font-size: clamp(11px, calc(5px + 0.5vw), 15px); }
+  .footer-col a { font-size: clamp(0.9rem, calc(8.4px + 0.5vw), 1.15rem); }
+  .footer-logo { font-size: clamp(1.05rem, calc(9px + 0.65vw), 1.4rem); }
+  .footer-legal { font-size: clamp(11px, calc(5px + 0.5vw), 15px); }
+}
