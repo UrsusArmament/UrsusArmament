@@ -262,6 +262,31 @@
       flex-direction: column;
       gap: 0.4rem;
     }
+
+    /* ── Screen-size scaling ── */
+    .grid { max-width: clamp(900px, 62vw, 1600px); gap: clamp(1rem, 1.1vw, 1.75rem); }
+    header { margin-bottom: clamp(3.5rem, 4vw, 6rem); }
+    header .wordmark { font-size: clamp(44px, 3.6vw, 96px); }
+    header .rule { width: clamp(36px, 2.8vw, 72px); }
+    header .tagline { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.35rem); }
+    .card-live, .card-placeholder { padding: clamp(2rem, 2.1vw, 3.5rem) clamp(1.5rem, 1.8vw, 3rem); }
+    .icon-wrap { width: clamp(48px, 3.6vw, 92px); height: clamp(48px, 3.6vw, 92px); }
+    .icon-placeholder { width: clamp(36px, 2.7vw, 70px); height: clamp(36px, 2.7vw, 70px); font-size: clamp(20px, 1.5vw, 36px); }
+    .card-live .card-title { font-size: clamp(22px, calc(12px + 0.8vw), 36px); }
+    .card-placeholder .card-title { font-size: clamp(1.1rem, calc(12px + 0.45vw), 1.5rem); }
+    .card-live .card-desc, .card-placeholder .card-desc { font-size: clamp(1.05rem, calc(12px + 0.4vw), 1.3rem); }
+    .card-cta-label, .card-cta-placeholder { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+    .card-cta-arrow { width: clamp(30px, 2.2vw, 52px); height: clamp(30px, 2.2vw, 52px); font-size: clamp(14px, 1.1vw, 24px); }
+    footer { margin-top: clamp(3.5rem, 4vw, 6rem); font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+
+    /* Card watermarks: 8% */
+    .card-live.armament::before, .card-live.engineering::before { opacity: 0.08; }
+
+    /* Phones */
+    @media (max-width: 560px) {
+      header .wordmark { font-size: clamp(26px, 9vw, 44px); letter-spacing: 0.12em; }
+      header .tagline { font-size: 0.85rem; }
+    }
   </style>
 </head>
 <body>
