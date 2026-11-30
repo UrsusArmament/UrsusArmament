@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About | Ursus Armament™</title>
+<title>ITAR Compliance — Ursus Armament™</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ursusarmament/chrome.css">
@@ -14,11 +14,16 @@
     --black: #0a0a08;
     --dark: #111110;
     --surface: #1a1a17;
+    --surface2: #222220;
     --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
     --text: #e8e4d9;
     --muted: #8a8678;
     --accent: #c8922a;
-    --border2: rgba(255,255,255,0.15);
+    --accent2: #e8a830;
+    --danger: #c0392b;
+    --danger-bg: rgba(192,57,43,0.08);
+    --danger-border: rgba(192,57,43,0.3);
   }
 
   html { scroll-behavior: smooth; }
@@ -30,301 +35,352 @@
     font-size: 16px;
     line-height: 1.6;
     overflow-x: hidden;
+    min-height: 100vh;
   }
 
-  :root { --content-max: 1600px; }
+  /* PAGE */
+  .page-wrapper { padding-top: 124px; }
 
-  /* Backgrounds stay full width; content is capped and centered */
-  section { padding: 5rem max(3rem, calc((100% - var(--content-max)) / 2)); }
-
-  .hero {
-    padding-top: 10rem;
+  /* HERO */
+  .itar-hero {
+    position: relative;
+    padding: 4rem 3rem 3rem;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
   }
 
-  .section-tag {
-    font-family: 'Barlow Condensed', sans-serif;
-    letter-spacing: 0.3em;
-    color: var(--accent);
-    text-transform: uppercase;
-    font-size: 0.85rem;
-    margin-bottom: 0.5rem;
-  }
-
-  h1, h2 {
+  .itar-hero::before {
+    content: 'ITAR';
+    position: absolute;
+    right: -0.02em;
+    top: 50%;
+    transform: translateY(-50%);
     font-family: 'Bebas Neue', sans-serif;
-    margin: 0 0 1rem 0;
+    font-size: clamp(8rem, 20vw, 18rem);
+    letter-spacing: 0.04em;
+    color: rgba(var(--accent-rgb),0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
   }
 
-  h1 { font-size: clamp(3rem, 8vw, 8rem); line-height: 1.05; }
-  h2 { font-size: clamp(2.5rem, 1.5rem + 1.3vw, 3.5rem); }
-
-  p {
-    color: var(--muted);
-    font-size: clamp(1.12rem, 0.8rem + 0.4vw, 1.3rem);
-    font-weight: 500;
-    max-width: 36em;
-    line-height: 1.7;
-    margin: 0 0 1.2rem 0;
-  }
-
-  #privacy-security { scroll-margin-top: 120px; }
-  #privacy-security strong { color: var(--text); font-weight: 600; }
-
-  .split {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(3rem, 5vw, 6rem);
-    align-items: center;
-  }
-
-  .split-images {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-  }
-
-  .split-images img {
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 640px;
-    display: block;
-    border: 1px solid var(--border);
-  }
-
-  @media (max-width: 900px) {
-    .split { grid-template-columns: minmax(0, 1fr); }
-    .split-images { width: 100%; }
-    section { padding: 4rem 1.5rem; }
-    .hero { padding-top: 10rem; }
-  }
-
-  .brand-signoff {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 4rem 3rem;
+  .page-eyebrow {
     font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .page-eyebrow::before {
+    content: '';
+    display: block; width: 20px; height: 1px;
+    background: var(--accent);
+  }
+
+  .page-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .page-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    max-width: 640px;
+  }
+
+  /* CONTENT */
+  .itar-content {
+    max-width: 860px;
+    padding: 3.5rem 3rem 5rem;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 200px;
+  }
+
+  .compliance-statement {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+  .compliance-statement p {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .compliance-statement p:last-child { margin-bottom: 0; }
+
+  .info-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+  }
+  .info-block .block-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    font-size: 0.9rem;
-  }
-
-
-  /* Team credentials summary */
-  .cred-summary { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .cred-summary-stats {
-    display: flex; flex-wrap: wrap; gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    max-width: calc(50% - clamp(3rem, 5vw, 6rem) / 2);
-    margin: 2rem 0 1.5rem;
-  }
-  .cred-summary-stat { flex: 1 1 160px; background: var(--surface); padding: 1.2rem 1.5rem; }
-  .cred-summary-stat .num { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; color: var(--accent); line-height: 1; }
-  .cred-summary-stat .lbl {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.85rem; font-weight: 700;
-    letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
-    margin-top: 0.3rem;
-  }
-  .cred-link {
-    display: inline-block;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.78rem; font-weight: 700;
-    letter-spacing: 0.18em; text-transform: uppercase;
-    text-decoration: none;
     color: var(--accent);
-    border: 1px solid var(--accent);
-    padding: 0.6rem 1.4rem;
-    transition: background 0.2s;
+    margin-bottom: 0.85rem;
   }
-  .cred-link:hover { background: rgba(var(--accent-rgb),0.08); }
+  .info-block p {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--muted);
+  }
 
+  .definition-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .definition-block::before {
+    content: 'S';
+    position: absolute;
+    right: 1.5rem;
+    top: 1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: rgba(var(--accent-rgb),0.08);
+    line-height: 1;
+  }
+  .definition-block .block-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.85rem;
+  }
+  .definition-block p {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .reg-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .reg-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .reg-item:last-child { border-bottom: none; }
+  .reg-code {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(var(--accent-rgb),0.1);
+    border: 1px solid rgba(var(--accent-rgb),0.2);
+    padding: 0.2rem 0.5rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+  .reg-text {
+    font-size: 0.98rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* WARNING */
+  .warning-banner {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    border-left: 3px solid var(--danger);
+    padding: 1.75rem 2rem;
+    margin-bottom: 2rem;
+  }
+  .warning-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .warning-icon {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    background: var(--danger);
+    color: #fff;
+    padding: 0.2rem 0.6rem;
+    line-height: 1.4;
+    flex-shrink: 0;
+  }
+  .warning-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warn-text);
+  }
+  .warning-banner p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.7;
+    color: var(--warn-text);
+    text-transform: uppercase;
+  }
+
+  /* MOBILE */
   @media (max-width: 900px) {
-    .cred-summary-stats { max-width: 100%; }
+    .itar-hero { padding: 3rem 1.5rem 2rem; }
+    .itar-hero::before { font-size: 6rem; opacity: 0.03; }
+    .itar-content { padding: 2rem 1.5rem 4rem; }
+  }
+
+  /* Watermark: stronger in light mode only */
+  :root[data-theme="light"] .itar-hero::before {
+    color: rgba(var(--accent-rgb),0.10);
+    opacity: 1;
   }
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
 </head>
 <body>
-<!-- ACCESS GATE OVERLAY -->
+
 <script src="/ursusarmament/header.js"></script>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="section-tag">Company</div>
-  <h1>ABOUT<br><span style="color:var(--accent)">URSUS WORKS<sup class="tm">™</sup></span></h1>
-  <p>
-    Ursus Works<sup class="tm">™</sup> is a veteran-owned and operated company that designs, develops, tests, and assembles
-    advanced equipment for the tactical and defense space, including individual systems
-    and team-oriented solutions such as night vision devices, thermal optics, and mesh
-    network communications.
-  </p>
-  <p>
-    Built for professional end users and prepared civilians, our products are developed
-    with a focus on real-world application—where reliability, simplicity, and performance
-    matter more than features on paper.
-  </p>
-</section>
+<div class="page-wrapper">
 
-<!-- MISSION -->
-<section class="split">
-  <div>
-    <div class="section-tag">Mission</div>
-    <h2>Purpose Driven</h2>
-    <p>
-      Ursus Works<sup class="tm">™</sup> exists to design and produce equipment that supports individual capability
-      and preparedness. Our focus is on delivering reliable, high-performance systems grounded
-      in real-world use rather than theoretical conditions.
-    </p>
-    <p>
-      We build the equipment we would trust ourselves, with the goal of making that same level
-      of capability accessible without unnecessary complexity.
-    </p>
+  <!-- HERO -->
+  <div class="itar-hero">
+    <div class="page-eyebrow">Regulatory Compliance</div>
+    <h1 class="page-title">ITAR</h1>
+    <p class="page-subtitle">International Traffic in Arms Regulations &amp; Export Administration Regulations</p>
   </div>
-  <div class="split-images">
-    <img src="/ursusarmament/images/IMG-4820.PNG">
-  </div>
-</section>
 
-<!-- FOUNDATION -->
-<section class="split">
-  <div>
-    <div class="section-tag">Foundation</div>
-    <h2>Built on Experience</h2>
-    <p>
-      Our products are developed and evaluated by veterans and active-duty personnel, informed by
-      practical experience rather than marketing trends. Select systems and components have been fielded
-      in operational and training environments, providing direct feedback that shapes ongoing development.
-    </p>
-    <p>
-      The company's staff bring a background in software and systems engineering, with experience across
-      distributed systems, wireless communications, and applied machine learning. This work is supported by
-      a portfolio of 358 issued patents held by staff, spanning advanced communications, networking, and intelligent systems,
-      informing a design approach centered on integration, efficiency, and reliability.
-    </p>
-    <p>
-      Products have been tested across a wide range of environments—from the heat and humidity of the
-      southeastern United States to the extreme cold of Alaska—with select systems fielded in overseas
-      operational contexts. Testing standards and methodologies are publicly available.
-    </p>
-  </div>
-  <div class="split-images">
-    <img src="/ursusarmament/images/IMG_6985.jpg">
-  </div>
-</section>
+  <!-- CONTENT -->
+  <div class="itar-content">
 
-<!-- CREDENTIALS -->
-<section class="cred-summary">
-  <div class="section-tag">Qualifications</div>
-  <h2>Team Credentials</h2>
-  <p>
-    Our leadership holds degrees across mathematics, computer science, accounting,
-    engineering, business, finance, and strategic innovation, along with industry
-    certifications, a federal license, military decorations, and a portfolio of granted
-    and pending patents.
-  </p>
-  <div class="cred-summary-stats">
-    <div class="cred-summary-stat"><div class="num">8</div><div class="lbl">Degrees Held</div></div>
-    <div class="cred-summary-stat"><div class="num">3</div><div class="lbl">Certifications &amp; Licenses</div></div>
-    <div class="cred-summary-stat"><div class="num">358</div><div class="lbl">Granted Patents</div></div>
-    <div class="cred-summary-stat"><div class="num">62</div><div class="lbl">Pending Patents</div></div>
-  </div>
-  <a href="/ursusarmament/credentials/" class="cred-link">View Full Credentials</a>
-</section>
+    <div class="section-label">Compliance Statement</div>
 
-<!-- ALASKA -->
-<section class="split">
-  <div>
-    <div class="section-tag">Environment</div>
-    <h2>Alaska Origins</h2>
-    <p>
-      Founded in Alaska, Ursus Works<sup class="tm">™</sup> reflects the demands of harsh and unpredictable environments.
-      Equipment is designed with temperature extremes, exposure, and sustained use in mind—conditions
-      that quickly expose weaknesses in both materials and design.
-    </p>
-  </div>
-  <div class="split-images">
-    <img src="/ursusarmament/images/alaska.png">
-  </div>
-</section>
+    <div class="compliance-statement">
+      <p>By ordering any product(s) from <a href="https://www.ursusworks.com" style="color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(var(--accent-rgb),0.3);">www.ursusworks.com</a>, you certify that you, or third-party entities at your direction, will not sell, transport, ship or transfer outside the borders of the United States, nor to any foreign person*, any product(s) which are export-restricted by U.S. export-control law and regulation, without proper U.S. Government export authorization, licensing, and documentation.</p>
+    </div>
 
-<!-- APPROACH -->
-<section class="split">
-  <div>
-    <div class="section-tag">Approach</div>
-    <h2>No Excess</h2>
-    <p>
-      Systems are designed with modularity and interoperability at the forefront, allowing integration
-      across platforms while maintaining standalone capability. Where possible, products are built to
-      be serviceable and repairable, reducing dependency and extending operational lifespan.
-    </p>
-    <p>
-      Components are sourced from vetted suppliers and subjected to strict quality control standards.
-      Assembly is performed domestically, with partial domestic production and a clear objective of
-      moving toward fully domestic manufacturing over time.
-    </p>
-    <p>
-      We avoid unnecessary complexity and marketing-driven features. Every design decision serves a purpose,
-      prioritizing reliability, serviceability, and long-term performance.
-    </p>
-  </div>
-  <div class="split-images">
-    <img src="/ursusarmament/images/IMG_0252.JPG">
-  </div>
-</section>
+    <div class="info-block">
+      <div class="block-label">Export-Restricted Items Include</div>
+      <p>Electronic equipment, certain gear and accessories, handheld optical equipment including night vision and night vision accessories, holographic sight systems, "red-dot" optics, optic mounting systems, thermal vision, and tactical lights and lasers. This list is not exhaustive.</p>
+    </div>
 
-<!-- PRIVACY & SECURITY -->
-<section id="privacy-security">
-  <div class="section-tag">Privacy</div>
-  <h2>Privacy &amp; Security First</h2>
-  <p><strong>Why we keep so little:</strong> The safest data is data we never collect. In an industry where customer privacy matters, we hold only what's needed to fulfill your order and honor your warranty. Information we don't have can't be breached, leaked, or misused.</p>
-  <p><strong>Payments:</strong> All payments are processed by Stripe. Ursus Armament<sup class="tm">™</sup> never sees, stores, or logs your card information.</p>
-  <p><strong>Your data:</strong> Order information is stored off site on secure cloud infrastructure, separate from the website itself, and is end to end encrypted. Access is limited to authorized Ursus personnel.</p>
-  <p><strong>Accounts:</strong> Accounts are optional. The information you provide, such as your name and address, is kept only so you can sign in and check out. Verification documents are used only to confirm eligibility and are not retained after approval.</p>
-  <p><strong>Reviews:</strong> Reviews are stored off site and show only a first name and state.</p>
-  <p><strong>Warranty:</strong> To honor your warranty, we keep only the bare minimum: your date of purchase, the product and serial number (if applicable), and the email used for the purchase. Once a warranty expires, we delete the personal information tied to that purchase whenever able. We retain only the serialized record of the unit itself (serial number and product specifications), which supports our unit tracking.</p>
-</section>
+    <div class="info-block">
+      <div class="block-label">Export Intent &amp; Enforcement</div>
+      <p>You must indicate on your order if you intend for an item(s) to be exported. An indication of desire of exportation in no way compels Ursus Works<sup class="tm">™</sup> to assist with export in any way, before or after purchase of an item(s). Export, or attempt to export, any controlled or prohibited items outside of the U.S. without complying with U.S. export control regulations can result in severe civil and criminal penalties and/or constitute a federal crime. Ursus Works<sup class="tm">™</sup> will not and does not participate in any transaction, directly or indirectly, involving the illegal export or re-export of any prohibited items.</p>
+    </div>
 
-<!-- DIRECTION -->
-<section class="split">
-  <div>
-    <div class="section-tag">Direction</div>
-    <h2>Ongoing Development</h2>
-    <p>
-      Development focuses on advancing integrated systems, communications, and sensor capabilities
-      to meet evolving operational demands.
-    </p>
-  </div>
-  <div class="split-images">
-    <img src="/ursusarmament/images/development.png">
-  </div>
-</section>
+    <div class="section-label">Legal Definitions</div>
 
-<!-- SIGNOFF -->
-<div class="brand-signoff">
-  <span style="color:var(--text)">Ursus Works<sup class="tm">™</sup></span>
-  <span style="color:var(--text); opacity:0.5;">-</span>
-  <span style="color:var(--accent)">Built Here For All Of Us</span>
+    <div class="definition-block">
+      <div class="block-label">* "Foreign Person" — ITAR § 120.63</div>
+      <p>"Foreign Person" under ITAR § 120.63 means "any natural person who is not a lawful permanent resident as defined by 8 U.S.C. § 1101(a)(20) or who is not a protected individual as defined by 8 U.S.C. § 1324b(a)(3)", and can mean "any foreign corporation, business association, trust, society, or any other entity or group that is not incorporated or organized to do business in the U.S., as well as international organizations, foreign governments, and any agency or subdivisions of government (e.g. diplomatic missions)."</p>
+    </div>
+
+    <div class="reg-list">
+      <div class="reg-item">
+        <span class="reg-code">ITAR § 120.63</span>
+        <span class="reg-text">Definition of "Foreign Person" under the International Traffic in Arms Regulations.</span>
+      </div>
+      <div class="reg-item">
+        <span class="reg-code">8 U.S.C. § 1101(a)(20)</span>
+        <span class="reg-text">Definition of "lawful permanent resident" — Green Card holders.</span>
+      </div>
+      <div class="reg-item">
+        <span class="reg-code">8 U.S.C. § 1324b(a)(3)</span>
+        <span class="reg-text">Definition of "protected individual" — refugees and asylees granted protected status.</span>
+      </div>
+    </div>
+
+    <div class="section-label">Order Policy</div>
+
+    <div class="warning-banner">
+      <div class="warning-header">
+        <span class="warning-icon">NOTICE</span>
+        <span class="warning-title">Order Cancellation &amp; Restriction Policy</span>
+      </div>
+      <p>If you order an ITAR controlled product and are not a U.S. person as defined in 22 CFR § 120.62 or have a shipping address outside of the United States, your order will be canceled and will not be shipped. If there is evidence that the order was an attempt to purchase against ITAR or company policy, a 5% cancellation and refund fee applies. This fee helps cover our Stripe payment processing costs and the staff time needed for the cancellation paperwork. If we approve an order by mistake, it will be canceled, not shipped, and refunded in full. Armor orders from Connecticut residents are handled the same way. No exemptions — even if LE/MIL.</p>
+    </div>
+
+  </div>
 </div>
 
 <script src="/ursusarmament/footer.js"></script>
-<script src="/ursusarmament/access-check.js"></script>
+
+<script>
+  function updateCartBadge() {
+    try {
+      const cart  = JSON.parse(localStorage.getItem('ursus_cart')) || [];
+      const count = cart.reduce((sum, i) => sum + (i.quantity || 1), 0);
+      const badge = document.getElementById('cartCount');
+      if (!badge) return;
+      if (count > 0) { badge.textContent = count > 99 ? '99+' : count; badge.classList.add('visible'); }
+      else { badge.classList.remove('visible'); }
+    } catch {}
+  }
+  updateCartBadge();
+</script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAAY_4dHMxnUedsOeyA3LTKz5AGC3xCZLA",
-  authDomain: "ursus-armament.firebaseapp.com",
-  projectId: "ursus-armament",
-  storageBucket: "ursus-armament.firebasestorage.app",
+  apiKey:            "AIzaSyAAY_4dHMxnUedsOeyA3LTKz5AGC3xCZLA",
+  authDomain:        "ursus-armament.firebaseapp.com",
+  projectId:         "ursus-armament",
+  storageBucket:     "ursus-armament.firebasestorage.app",
   messagingSenderId: "430731167862",
-  appId: "1:430731167862:web:a5447de86db180edad3757"
+  appId:             "1:430731167862:web:a5447de86db180edad3757"
 };
 
 const app  = initializeApp(firebaseConfig);
@@ -333,25 +389,15 @@ const auth = getAuth(app);
 onAuthStateChanged(auth, (user) => {
   const navAuth = document.getElementById("navAuth");
   if (user) {
+    window._currentUserEmail = user.email;
     const emailPrefix = user.email.split("@")[0];
     navAuth.innerHTML = `<a href="/ursusarmament/settings/">${emailPrefix}</a>`;
   } else {
+    window._currentUserEmail = null;
     navAuth.innerHTML = `<a href="/ursusarmament/login/">Login</a>`;
   }
 });
 </script>
-<script>
-function updateCartBadge() {
-  try {
-    const cart  = JSON.parse(localStorage.getItem('ursus_cart')) || [];
-    const count = cart.reduce((sum, i) => sum + (i.quantity || 1), 0);
-    const badge = document.getElementById('cartCount');
-    if (!badge) return;
-    if (count > 0) { badge.textContent = count > 99 ? '99+' : count; badge.classList.add('visible'); }
-    else { badge.classList.remove('visible'); }
-  } catch {}
-}
-updateCartBadge();
-</script>
+
 </body>
 </html>
