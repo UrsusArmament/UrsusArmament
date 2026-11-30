@@ -1,1 +1,372 @@
-placeholder test html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Ursus Armament™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ursusarmament/chrome.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a08;
+    --dark: #111110;
+    --surface: #1a1a17;
+    --border: rgba(255,255,255,0.08);
+    --text: #e8e4d9;
+    --muted: #8a8678;
+    --accent: #c8922a;
+    --border2: rgba(255,255,255,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  :root { --content-max: 1600px; }
+
+  /* Backgrounds stay full width; content is capped and centered */
+  section { padding: 5rem max(3rem, calc((100% - var(--content-max)) / 2)); }
+
+  .hero {
+    padding-top: 10rem;
+  }
+
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+
+  h1, h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    margin: 0 0 1rem 0;
+  }
+
+  h1 { font-size: clamp(3rem, 8vw, 8rem); line-height: 1.05; }
+  h2 { font-size: clamp(2.5rem, 1.5rem + 1.3vw, 3.5rem); }
+
+  p {
+    color: var(--muted);
+    font-size: clamp(1.12rem, 0.8rem + 0.4vw, 1.3rem);
+    font-weight: 500;
+    max-width: 36em;
+    line-height: 1.7;
+    margin: 0 0 1.2rem 0;
+  }
+
+  #privacy-security { scroll-margin-top: 120px; }
+  #privacy-security strong { color: var(--text); font-weight: 600; }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 5vw, 6rem);
+    align-items: center;
+  }
+
+  .split-images {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .split-images img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 640px;
+    display: block;
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 900px) {
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .split-images { width: 100%; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding-top: 10rem; }
+  }
+
+  .brand-signoff {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 4rem 3rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+  }
+
+
+  /* Team credentials summary */
+  .cred-summary { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .cred-summary-stats {
+    display: flex; flex-wrap: wrap; gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 2rem 0 1.5rem;
+  }
+  .cred-summary-stat { flex: 1 1 160px; background: var(--surface); padding: 1.2rem 1.5rem; }
+  .cred-summary-stat .num { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; color: var(--accent); line-height: 1; }
+  .cred-summary-stat .lbl {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    margin-top: 0.3rem;
+  }
+  .cred-link {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    text-decoration: none;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.6rem 1.4rem;
+    transition: background 0.2s;
+  }
+  .cred-link:hover { background: rgba(var(--accent-rgb),0.08); }
+
+  /* Wide screens: use the second column */
+  @media (min-width: 1200px) {
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(3rem, 5vw, 6rem);
+    }
+    .hero-grid { align-items: center; }
+    .privacy-grid { columns: 2; column-gap: clamp(3rem, 5vw, 6rem); }
+    .privacy-grid p { break-inside: avoid; }
+  }
+</style>
+<link rel="stylesheet" href="/ursusarmament/theme.css">
+<script src="/ursusarmament/theme.js"></script>
+</head>
+<body>
+<!-- ACCESS GATE OVERLAY -->
+<script src="/ursusarmament/header.js"></script>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="hero-grid">
+ <div>
+  <div class="section-tag">Company</div>
+  <h1>ABOUT<br><span style="color:var(--accent)">URSUS WORKS<sup class="tm">™</sup></span></h1>
+ </div>
+ <div>
+  <p>
+    Ursus Works<sup class="tm">™</sup> is a veteran-owned and operated company that designs, develops, tests, and assembles
+    advanced equipment for the tactical and defense space, including individual systems
+    and team-oriented solutions such as night vision devices, thermal optics, and mesh
+    network communications.
+  </p>
+  <p>
+    Built for professional end users and prepared civilians, our products are developed
+    with a focus on real-world application—where reliability, simplicity, and performance
+    matter more than features on paper.
+  </p>
+ </div>
+ </div>
+</section>
+
+<!-- MISSION -->
+<section class="split">
+  <div>
+    <div class="section-tag">Mission</div>
+    <h2>Purpose Driven</h2>
+    <p>
+      Ursus Works<sup class="tm">™</sup> exists to design and produce equipment that supports individual capability
+      and preparedness. Our focus is on delivering reliable, high-performance systems grounded
+      in real-world use rather than theoretical conditions.
+    </p>
+    <p>
+      We build the equipment we would trust ourselves, with the goal of making that same level
+      of capability accessible without unnecessary complexity.
+    </p>
+  </div>
+  <div class="split-images">
+    <img src="/ursusarmament/images/IMG-4820.PNG">
+  </div>
+</section>
+
+<!-- FOUNDATION -->
+<section class="split">
+  <div>
+    <div class="section-tag">Foundation</div>
+    <h2>Built on Experience</h2>
+    <p>
+      Our products are developed and evaluated by veterans and active-duty personnel, informed by
+      practical experience rather than marketing trends. Select systems and components have been fielded
+      in operational and training environments, providing direct feedback that shapes ongoing development.
+    </p>
+    <p>
+      The company's staff bring a background in software and systems engineering, with experience across
+      distributed systems, wireless communications, and applied machine learning. This work is supported by
+      a portfolio of 358 issued patents held by staff, spanning advanced communications, networking, and intelligent systems,
+      informing a design approach centered on integration, efficiency, and reliability.
+    </p>
+    <p>
+      Products have been tested across a wide range of environments—from the heat and humidity of the
+      southeastern United States to the extreme cold of Alaska—with select systems fielded in overseas
+      operational contexts. Testing standards and methodologies are publicly available.
+    </p>
+  </div>
+  <div class="split-images">
+    <img src="/ursusarmament/images/IMG_6985.jpg">
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="cred-summary">
+  <div class="section-tag">Qualifications</div>
+  <h2>Team Credentials</h2>
+  <p>
+    Our leadership holds degrees across mathematics, computer science, accounting,
+    engineering, business, finance, and strategic innovation, along with industry
+    certifications, a federal license, military decorations, and a portfolio of granted
+    and pending patents.
+  </p>
+  <div class="cred-summary-stats">
+    <div class="cred-summary-stat"><div class="num">8</div><div class="lbl">Degrees Held</div></div>
+    <div class="cred-summary-stat"><div class="num">3</div><div class="lbl">Certifications &amp; Licenses</div></div>
+    <div class="cred-summary-stat"><div class="num">358</div><div class="lbl">Granted Patents</div></div>
+    <div class="cred-summary-stat"><div class="num">62</div><div class="lbl">Pending Patents</div></div>
+  </div>
+  <a href="/ursusarmament/credentials/" class="cred-link">View Full Credentials</a>
+</section>
+
+<!-- ALASKA -->
+<section class="split">
+  <div>
+    <div class="section-tag">Environment</div>
+    <h2>Alaska Origins</h2>
+    <p>
+      Founded in Alaska, Ursus Works<sup class="tm">™</sup> reflects the demands of harsh and unpredictable environments.
+      Equipment is designed with temperature extremes, exposure, and sustained use in mind—conditions
+      that quickly expose weaknesses in both materials and design.
+    </p>
+  </div>
+  <div class="split-images">
+    <img src="/ursusarmament/images/alaska.png">
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="split">
+  <div>
+    <div class="section-tag">Approach</div>
+    <h2>No Excess</h2>
+    <p>
+      Systems are designed with modularity and interoperability at the forefront, allowing integration
+      across platforms while maintaining standalone capability. Where possible, products are built to
+      be serviceable and repairable, reducing dependency and extending operational lifespan.
+    </p>
+    <p>
+      Components are sourced from vetted suppliers and subjected to strict quality control standards.
+      Assembly is performed domestically, with partial domestic production and a clear objective of
+      moving toward fully domestic manufacturing over time.
+    </p>
+    <p>
+      We avoid unnecessary complexity and marketing-driven features. Every design decision serves a purpose,
+      prioritizing reliability, serviceability, and long-term performance.
+    </p>
+  </div>
+  <div class="split-images">
+    <img src="/ursusarmament/images/IMG_0252.JPG">
+  </div>
+</section>
+
+<!-- PRIVACY & SECURITY -->
+<section id="privacy-security">
+  <div class="section-tag">Privacy</div>
+  <h2>Privacy &amp; Security First</h2>
+  <div class="privacy-grid">
+  <p><strong>Why we keep so little:</strong> The safest data is data we never collect. In an industry where customer privacy matters, we hold only what's needed to fulfill your order and honor your warranty. Information we don't have can't be breached, leaked, or misused.</p>
+  <p><strong>Payments:</strong> All payments are processed by Stripe. Ursus Armament<sup class="tm">™</sup> never sees, stores, or logs your card information.</p>
+  <p><strong>Your data:</strong> Order information is stored off site on secure cloud infrastructure, separate from the website itself, and is encrypted in transit and at rest. Access is limited to authorized Ursus personnel.</p>
+  <p><strong>Accounts:</strong> Accounts are optional. The information you provide, such as your name and address, is kept only so you can sign in and check out. Verification documents are used only to confirm eligibility and are not retained after approval.</p>
+  <p><strong>Reviews:</strong> Reviews are stored off site and show only a first name and state.</p>
+  <p><strong>Warranty:</strong> To honor your warranty, we keep only the bare minimum: your date of purchase, the product and serial number (if applicable), and the email used for the purchase. Once a warranty expires, we delete the personal information tied to that purchase whenever able. We retain only the serialized record of the unit itself (serial number and product specifications), which supports our unit tracking.</p>
+  </div>
+</section>
+
+<!-- DIRECTION -->
+<section class="split">
+  <div>
+    <div class="section-tag">Direction</div>
+    <h2>Ongoing Development</h2>
+    <p>
+      Development focuses on advancing integrated systems, communications, and sensor capabilities
+      to meet evolving operational demands.
+    </p>
+  </div>
+  <div class="split-images">
+    <img src="/ursusarmament/images/development.png">
+  </div>
+</section>
+
+<!-- SIGNOFF -->
+<div class="brand-signoff">
+  <span style="color:var(--text)">Ursus Works<sup class="tm">™</sup></span>
+  <span style="color:var(--text); opacity:0.5;">-</span>
+  <span style="color:var(--accent)">Built Here For All Of Us</span>
+</div>
+
+<script src="/ursusarmament/footer.js"></script>
+<script src="/ursusarmament/access-check.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAAY_4dHMxnUedsOeyA3LTKz5AGC3xCZLA",
+  authDomain: "ursus-armament.firebaseapp.com",
+  projectId: "ursus-armament",
+  storageBucket: "ursus-armament.firebasestorage.app",
+  messagingSenderId: "430731167862",
+  appId: "1:430731167862:web:a5447de86db180edad3757"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, (user) => {
+  const navAuth = document.getElementById("navAuth");
+  if (user) {
+    const emailPrefix = user.email.split("@")[0];
+    navAuth.innerHTML = `<a href="/ursusarmament/settings/">${emailPrefix}</a>`;
+  } else {
+    navAuth.innerHTML = `<a href="/ursusarmament/login/">Login</a>`;
+  }
+});
+</script>
+<script>
+function updateCartBadge() {
+  try {
+    const cart  = JSON.parse(localStorage.getItem('ursus_cart')) || [];
+    const count = cart.reduce((sum, i) => sum + (i.quantity || 1), 0);
+    const badge = document.getElementById('cartCount');
+    if (!badge) return;
+    if (count > 0) { badge.textContent = count > 99 ? '99+' : count; badge.classList.add('visible'); }
+    else { badge.classList.remove('visible'); }
+  } catch {}
+}
+updateCartBadge();
+</script>
+</body>
+</html>
