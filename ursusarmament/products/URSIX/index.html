@@ -595,6 +595,9 @@
 @media (min-width: 761px) { .unit-expand-field:last-child:nth-child(3n+2) { grid-column: span 2; } }
 @media (min-width: 401px) and (max-width: 760px) { .unit-expand-field:last-child:nth-child(odd) { grid-column: span 2; } }
 
+/* short CALIDUS result: keep an even two-column grid */
+.serial-card-body.compact .serial-field { grid-column: auto !important; }
+
 /* Wide screens: content capped at 1600px, backgrounds full width */
 @media (min-width: 901px) {
   .breadcrumb, .specs-section, .serial-section, .features-section, .config-section, .cta-banner, .reviews-section, .units-panel-inner {
@@ -785,6 +788,8 @@
           <span class="serial-badge pass" id="resultQcBadge">QC PASS</span>
         </div>
         <div class="serial-card-body">
+          <div class="serial-field" style="display:none;"><span class="serial-field-label">Product</span><span class="serial-field-value" id="resultProduct">—</span></div>
+          <div class="serial-field" style="display:none;"><span class="serial-field-label">Tier</span><span class="serial-field-value" id="resultTier">—</span></div>
           <div class="serial-field"><span class="serial-field-label">Objective Lens</span><span class="serial-field-value" id="resultLens">—</span></div>
           <div class="serial-field"><span class="serial-field-label">Generation</span><span class="serial-field-value" id="resultGen">—</span></div>
           <div class="serial-field"><span class="serial-field-label">Phosphor</span><span class="serial-field-value highlight" id="resultPhosphor">—</span></div>
@@ -807,7 +812,7 @@
           <span class="serial-field-label">Manufacturing Notes</span>
           <span class="serial-field-value" id="resultNotes" style="font-weight:400; color: var(--muted); font-size:0.88rem;">—</span>
         </div>
-        <div class="serial-card-footer">Ursus Armament<sup class="tm">™</sup> LLC &nbsp;·&nbsp; All specifications recorded at time of manufacture</div>
+        <div class="serial-card-footer">Ursus Armament<sup class="tm">™</sup> &nbsp;·&nbsp; All specifications recorded at time of manufacture</div>
       </div>
     </div>
   </div>
@@ -1227,6 +1232,30 @@ onAuthStateChanged(auth, async (user) => {
 });
 
 /* ── Serial lookup ── */
+const CALIDUS_SERIAL_NOTES = "Production CALIDUS thermal monocular – passed final acceptance testing. Serial number on record.";
+
+/* Serials without their own record are listed in ursus-units/calidusSerials */
+async function isListedCalidusSerial(serial) {
+  if (!/^UW-\d+$/.test(serial)) return false;
+  try {
+    const snap = await getDoc(doc(db, "ursus-units", "calidusSerials"));
+    return snap.exists() && Array.isArray(snap.data().serialNumbers) &&
+      snap.data().serialNumbers.some(x => String(x).trim().toUpperCase() === serial);
+  } catch (e) { return false; }
+}
+
+/* CALIDUS list results show only Product, Tier, Resolution and QC Result */
+function setCompactResult(on) {
+  const body = document.querySelector('#serialSuccess .serial-card-body');
+  body.classList.toggle('compact', on);
+  const keep = ['resultProduct', 'resultTier', 'resultRes', 'resultQc'];
+  const extra = ['resultProduct', 'resultTier'];
+  body.querySelectorAll('.serial-field-value').forEach(el => {
+    const show = on ? keep.includes(el.id) : !extra.includes(el.id);
+    el.parentElement.style.display = show ? '' : 'none';
+  });
+}
+
 window.lookupSerial = async function() {
   if (!_isFullApproved) return;
   const raw   = document.getElementById('serialInput').value.trim().toUpperCase();
@@ -1237,14 +1266,30 @@ window.lookupSerial = async function() {
   if (!raw) return;
   try {
     const snap = await getDoc(doc(db, "ursus-units", raw));
+    const set  = (id, val) => { document.getElementById(id).textContent = val ?? '—'; };
     if (!snap.exists()) {
+      if (await isListedCalidusSerial(raw)) {
+        setCompactResult(true);
+        set('resultSerial',  raw);
+        set('resultProduct', 'CALIDUS');
+        set('resultTier',    /^UW-9/.test(raw) ? 'Standalone' : '—');
+        set('resultRes',     '640x512');
+        set('resultQc',      'PASS');
+        set('resultNotes',   CALIDUS_SERIAL_NOTES);
+        const cBadge = document.getElementById('resultQcBadge');
+        cBadge.textContent = 'QC PASS';
+        cBadge.className   = 'serial-badge pass';
+        okEl.classList.add('visible');
+        okEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
       document.getElementById('serialErrorMsg').textContent =
         'No unit found for "' + raw + '". Double-check the format (UW-XXXX) or contact support.';
       errEl.classList.add('visible');
       return;
     }
     const unit = snap.data();
-    const set  = (id, val) => { document.getElementById(id).textContent = val ?? '—'; };
+    setCompactResult(false);
     set('resultSerial',   raw);
     set('resultLens',     unit.objectiveLens);
     set('resultGen',      unit.generation);
