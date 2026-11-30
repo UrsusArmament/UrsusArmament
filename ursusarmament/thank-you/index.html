@@ -67,7 +67,7 @@
     font-family: 'Bebas Neue', sans-serif;
     font-size: clamp(8rem, 20vw, 18rem);
     letter-spacing: -0.02em;
-    color: rgba(var(--accent-rgb),0.04);
+    color: rgba(var(--accent-rgb),0.08);
     user-select: none;
     pointer-events: none;
     top: 50%;
@@ -317,6 +317,23 @@
     .info-strip { max-width: 100%; margin-left: 1.5rem; margin-right: 1.5rem; width: auto; }
     footer { padding: 2rem 1.5rem; }
     .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  /* Watermark: stronger in light mode */
+  :root[data-theme="light"] .bg-word { color: rgba(var(--accent-rgb),0.15); }
+
+  /* ── Large screens (sizes unchanged up to about 1280px) ── */
+  @media (min-width: 1280px) {
+    .confirm-box, .info-strip { max-width: clamp(640px, 40vw, 860px); }
+    .confirm-title { font-size: clamp(5.5rem, calc(0.8rem + 5.87vw), 8rem); }
+    .confirm-text { font-size: clamp(1rem, calc(7.5px + 0.67vw), 1.3rem); max-width: 30em; }
+    .confirm-eyebrow { font-size: clamp(0.72rem, calc(3px + 0.67vw), 1rem); }
+    .confirm-note { font-size: clamp(0.78rem, calc(4.8px + 0.6vw), 1.05rem); }
+    .info-label { font-size: clamp(0.65rem, calc(4px + 0.5vw), 0.875rem); }
+    .info-value { font-size: clamp(0.85rem, calc(5.9px + 0.6vw), 1.1rem); }
+    .confirm-actions a { font-size: clamp(0.9rem, calc(8px + 0.5vw), 1.1rem); }
+    /* this page has its own footer styles, so line it up with the header here */
+    footer { padding-left: max(3rem, calc((100% - 1600px) / 2)); padding-right: max(3rem, calc((100% - 1600px) / 2)); }
   }
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
