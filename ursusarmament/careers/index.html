@@ -99,6 +99,36 @@
   @media (max-width: 900px) {
     .container { padding: 9rem 1.5rem 4rem; }
   }
+
+  /* ── Larger screens ── */
+  .tag { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+  h1 { font-size: clamp(3rem, 8vw, 8rem); line-height: 1; }
+  p { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); line-height: 1.7; }
+  .email { font-size: clamp(1rem, calc(10px + 0.4vw), 1.3rem); max-width: 100%; overflow-wrap: anywhere; }
+  .footer-note { font-size: clamp(0.96rem, calc(10px + 0.4vw), 1.2rem); }
+
+  /* Wide screens: intro on the left, openings card on the right, content capped at 1600px */
+  @media (min-width: 1200px) {
+    .container {
+      max-width: none;
+      padding-left: max(3rem, calc((100% - 1600px) / 2));
+      padding-right: max(3rem, calc((100% - 1600px) / 2));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-rows: auto auto auto 1fr auto;
+      column-gap: clamp(3rem, 5vw, 6rem);
+      align-items: start;
+    }
+    .container > * { grid-column: 1; }
+    .container > p:not(.footer-note) { max-width: 36em; }
+    .container > .card { grid-column: 2; grid-row: 1 / 5; margin-top: 0; padding: clamp(2.5rem, 3vw, 4rem); }
+    .container > .footer-note { grid-column: 1 / -1; grid-row: 5; }
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 1.75rem 1.25rem; }
+    .email { letter-spacing: 0.06em; }
+  }
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
