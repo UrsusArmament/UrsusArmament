@@ -873,6 +873,142 @@ p, li, td, dd, label, input, select, textarea, .feature-desc, .spec-value, .revi
 :root[data-theme="light"] .nx-svg line:not([stroke-opacity="0.03"]):not([stroke-opacity="0.06"]) { stroke-opacity: 0.6; }
 :root[data-theme="light"] .nx-svg rect[rx], :root[data-theme="light"] .nx-svg circle[fill="var(--nx-node)"], :root[data-theme="light"] .nx-svg circle[fill="var(--nx-node2)"] { stroke-opacity: 1; stroke-width: 1.6; }
 :root[data-theme="light"] .nx-svg > rect:first-of-type { stroke-opacity: 0.6; }
+
+/* ── Larger screens ── */
+.breadcrumb, .unavail-banner p, .product-tag, .section-tag, .spec-name, .timeline-title, .nv-tldr-label { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+.unavail-banner span, .unavail-price-sub, .unavail-pill, .product-badge, .thumb-tag { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem); }
+.product-name { font-size: clamp(4.5rem, 8vw, 11rem); }
+.product-tagline, .feature-title, .nx-name, .eco-name { font-size: clamp(1.1rem, calc(12px + 0.45vw), 1.5rem); }
+.product-subtitle { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.2rem); }
+.product-desc, .features-aside p, .notify-desc, .serial-desc, .feature-desc, .cta-banner p, .review-text, .review-reply-text, .nv-section p { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); line-height: 1.7; }
+.nx-desc, .eco-desc, .nv-tldr li, .nv-section li, .feature-lock-text { font-size: clamp(1.05rem, calc(12px + 0.4vw), 1.22rem); }
+.nx-features li { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.18rem); }
+.nv-jump-nav a { font-size: clamp(1.05rem, calc(12px + 0.4vw), 1.22rem); }
+.product-desc, .notify-desc, .serial-desc { max-width: 36em; }
+.review-text, .review-reply-text { max-width: 52em; overflow-wrap: anywhere; }
+.review-reply { max-width: 68rem; }
+.review-reply-text { white-space: pre-line; }
+.unavail-price-tag { font-size: clamp(1.8rem, calc(1rem + 1vw), 2.6rem); }
+.product-price-row { flex-wrap: wrap; }
+.product-hero > * { min-width: 0; }
+.btn-notify, .btn-ghost, .btn-primary, .notify-btn, .serial-btn { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.2rem); }
+.nv-info-btn, .loadout-trigger-btn { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem); }
+.trust-label, .cert-label, .step-label, .serial-field-label, .serial-card-footer, .nx-code, .nx-status, .eco-status { font-size: clamp(0.78rem, calc(7px + 0.4vw), 1.05rem); }
+.trust-value, .step-name, .serial-field-value { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.25rem); }
+.nx-model { font-size: clamp(1.6rem, calc(1rem + 0.8vw), 2.3rem); }
+.eco-icon { font-size: clamp(2.2rem, calc(1.4rem + 1vw), 3rem); }
+.spec-value { font-size: clamp(1.1rem, calc(12px + 0.4vw), 1.35rem); max-width: 62%; overflow-wrap: anywhere; }
+.spec-item { gap: 1.25rem; }
+.spec-note, .notify-confirm, .serial-error { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.2rem); }
+.notify-input, .serial-input { font-size: clamp(1rem, calc(10px + 0.4vw), 1.2rem); min-width: 0; }
+.notify-caveat { font-size: clamp(0.82rem, calc(7.5px + 0.4vw), 1.05rem); }
+.cert-value { font-size: clamp(1.4rem, calc(0.8rem + 0.9vw), 2.1rem); }
+.feature-num { font-size: clamp(3rem, calc(2rem + 1.4vw), 4.2rem); }
+.serial-card-id { font-size: clamp(1.8rem, calc(1rem + 1vw), 2.5rem); }
+.feature-lock-box { max-width: 30rem; }
+.feature-lock-title { font-size: clamp(1.6rem, calc(1rem + 0.8vw), 2.2rem); }
+.feature-lock-btn { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+.rs-scope, .rs-count, .badge, .review-date, .review-product, .review-meta { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+.rs-row-label, .rs-row-count { font-size: clamp(0.96rem, calc(9px + 0.4vw), 1.2rem); width: 2.2em; }
+.review-name, .review-reply-name { font-size: clamp(1.1rem, calc(12px + 0.45vw), 1.5rem); }
+.review-stars { font-size: clamp(1.2rem, calc(13px + 0.5vw), 1.6rem); }
+.reviews-empty { font-size: clamp(1rem, calc(10px + 0.4vw), 1.25rem); }
+
+/* Watermark: 8% in dark, 15% in light */
+.visual-watermark { font-size: clamp(5rem, 15vw, 22rem); color: rgba(var(--text-rgb),0.08); }
+:root[data-theme="light"] .visual-watermark { color: rgba(var(--text-rgb),0.15); opacity: 1; }
+
+/* Popups: mesh info and loadout calculator */
+.nv-modal-box { max-width: clamp(900px, 52vw, 1180px); }
+.nv-modal-header h2 { font-size: clamp(1.9rem, calc(1.1rem + 1vw), 2.6rem); }
+.nv-modal-header h2 { line-height: 1.1; }
+.nv-section h3 { font-size: clamp(1.25rem, calc(13px + 0.5vw), 1.6rem); }
+.antenna-interactive svg { max-width: 100% !important; }
+.antenna-slider-label, .antenna-readout-row, .loadout-field label, .loadout-header-total-label { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.15rem); }
+.antenna-slider-readout, .loadout-field-checkbox label, .loadout-line-desc, .loadout-line-price, .loadout-line-subtotal, .loadout-line-equals, .loadout-results-empty, .loadout-total-label { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.2rem); }
+.loadout-line-name { font-size: clamp(1.05rem, calc(11px + 0.4vw), 1.3rem); }
+.loadout-field input[type="number"] { font-size: clamp(1rem, calc(10px + 0.4vw), 1.2rem); }
+.loadout-access-note, .loadout-stock-note, .loadout-stock-low, .loadout-stock-warning { font-size: clamp(0.88rem, calc(8px + 0.4vw), 1.1rem); }
+.loadout-total-value { font-size: clamp(1.8rem, calc(1rem + 1vw), 2.5rem); }
+#loadoutModal .nv-modal-body > p, #loadoutAddToCartMsg { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.2rem) !important; }
+#loadoutModal .nv-modal-header { padding-right: 3.5rem; }
+
+/* Review form popup */
+#reviewModal > div { max-width: clamp(600px, 38vw, 760px) !important; }
+#reviewModal h2 { font-size: clamp(1.8rem, calc(1.1rem + 0.9vw), 2.5rem); }
+#reviewModal label { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem) !important; }
+#reviewModal input, #reviewModal select, #reviewModal textarea { font-size: clamp(1rem, calc(10px + 0.4vw), 1.2rem); max-width: 100%; min-width: 0; }
+#reviewModal #rv_submitBtn { font-size: clamp(0.95rem, calc(9.5px + 0.4vw), 1.2rem) !important; }
+#rv_msg, #reviewThankYou p { font-size: clamp(1rem, calc(10px + 0.4vw), 1.2rem) !important; }
+
+/* Wide screens: content capped at 1600px, backgrounds full width */
+@media (min-width: 901px) {
+  .breadcrumb, .unavail-banner, .nx-section, .specs-section, .serial-section, .ecosystem-section, .features-section, .notify-section, .reviews-section, .cta-banner {
+    padding-left: max(3rem, calc((100% - 1600px) / 2));
+    padding-right: max(3rem, calc((100% - 1600px) / 2));
+  }
+  .product-info { padding-right: max(4rem, calc((100vw - 1600px) / 2)); }
+  .product-badge { left: max(2rem, calc((100vw - 1600px) / 2)); }
+  .serial-inner, .notify-inner { max-width: clamp(780px, 55vw, 1050px); }
+  .spec-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 901px) and (max-height: 1100px) {
+  /* a side column taller than the window must scroll with the page */
+  .features-aside { position: static; }
+}
+@media (min-width: 1200px) { .features-aside { top: 160px; } }
+@media (min-width: 1600px) {
+  .nx-grid { grid-template-columns: repeat(4, 1fr); }
+  .nx-card, .ecosystem-card { padding: 2.5rem 2.25rem; }
+  .visual-main .nx-svg { max-width: 1100px !important; }
+  .section-title { font-size: clamp(4.2rem, 4vw, 6rem); }
+  .cta-banner h2 { font-size: clamp(3.5rem, 3.2vw, 5rem); }
+  .spec-item { padding: 2.25rem 2.5rem; gap: 2rem; }
+  .feature-item { padding: 2.5rem; }
+  .features-layout { gap: 7rem; }
+  .rs-left { min-width: 260px; }
+  .rs-avg { font-size: clamp(5rem, 4vw, 6.5rem); }
+  .stars-frac { font-size: 2rem; }
+  .rs-bars { max-width: 820px; }
+  .rs-track { height: 12px; }
+  .review-card { padding: 2.5rem 3rem; gap: 3rem; justify-content: space-between; }
+  .review-images, .review-img { width: 280px; }
+  .review-img { height: 210px; }
+}
+
+/* Narrower screens */
+@media (max-width: 1200px) {
+  /* the info button sits under the "In Development" badge so they don't collide */
+  .nv-info-btn { top: 5rem; right: auto; left: 2rem; max-width: calc(100% - 4rem); text-align: left; }
+}
+@media (max-width: 900px) {
+  .product-visual { min-height: 0; padding-top: 8rem; }
+  .visual-main { height: auto; min-height: 0; padding: 1rem 0; }
+}
+@media (max-width: 760px) {
+  .section-title { font-size: clamp(2rem, 9.5vw, 2.6rem); }
+  .spec-item { flex-wrap: wrap; gap: 0.4rem 1rem; padding: 1.25rem; }
+  .spec-value { max-width: 100%; text-align: left; }
+  .cta-banner { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .product-actions, .product-trust, .serial-card-header { flex-wrap: wrap; gap: 1rem; }
+  .timeline-step, .serial-field, .nx-card, .ecosystem-card { min-width: 0; }
+  .nx-card, .ecosystem-card { padding: 1.5rem 1.25rem; overflow-wrap: anywhere; }
+  .eco-icon { font-size: 1.7rem; }
+  .feature-item { padding: 1.5rem 1.25rem; }
+  .feature-title { padding-right: 3.5rem; }
+  .review-reply { margin-left: 0; }
+  .loadout-line { flex-wrap: wrap; }
+  .loadout-line-pricing { width: 100%; justify-content: flex-end; }
+}
+@media (max-width: 600px) {
+  .nv-info-btn { top: 4rem; left: 1rem; right: auto; max-width: calc(100% - 2rem); }
+  .product-badge { left: 1rem; top: 1rem; }
+}
+@media (max-width: 400px) {
+  .review-cta-btn { font-size: 1.15rem; padding: 1.1rem 1rem; max-width: 100%; }
+  .unavail-banner { flex-wrap: wrap; text-align: center; }
+  .btn-notify { padding-left: 1rem; padding-right: 1rem; }
+}
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
@@ -1405,6 +1541,7 @@ p, li, td, dd, label, input, select, textarea, .feature-desc, .spec-value, .revi
           <label style="font-family:'Barlow Condensed',sans-serif; font-size:0.82rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">State</label>
           <select id="rv_state" style="padding:0.75rem; background:var(--surface); color:var(--text); border:1px solid var(--border);">
             <option value="">Select State</option>
+            <option value="XX">No State Disclosure</option>
             <option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option>
           </select>
         </div>
@@ -2335,7 +2472,7 @@ async function loadProductReviews() {
         typeHtml = `<span class="badge ${cls}">${esc(r.feedbackType)}</span>`;
       }
       const dateStr = formatReviewDate(getReviewTimeMs(r));
-      const stateStr = r.state ? ` (${esc(r.state)})` : '';
+      const stateStr = r.state && r.state !== 'XX' ? ` (${esc(r.state)})` : '';
       div.innerHTML = `
         <div class="review-content">
           <div class="review-header">
