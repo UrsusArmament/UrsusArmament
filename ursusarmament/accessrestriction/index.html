@@ -17,7 +17,7 @@
     --border: rgba(255,255,255,0.08);
     --border2: rgba(255,255,255,0.12);
     --text: #e8e4d9;
-    --muted: var(--muted);
+    --muted: #8a8678;
     --accent: #c8922a;
     --accent2: #e8a830;
   }
@@ -232,6 +232,46 @@
     .nav-brand .nav-logo { font-size: 0.95rem; letter-spacing: 0.03em; }
     .nav-logo-img { height: 30px; width: 30px; }
   }
+
+  /* ── Larger screens ── */
+  .restriction-box { max-width: clamp(680px, 46vw, 960px); min-width: 0; }
+  .denied-tag { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+  .denied-title { font-size: clamp(3.5rem, 8vw, 8rem); overflow-wrap: anywhere; }
+  .denied-subtitle { font-size: clamp(1.4rem, calc(0.9rem + 1.2vw), 2.8rem); }
+  .para-accent, .para-muted { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); font-weight: 500; line-height: 1.7; overflow-wrap: break-word; }
+  .para-muted ul, .para-muted li { font-size: clamp(1.05rem, calc(12px + 0.4vw), 1.22rem); font-weight: 500; }
+  .para-muted ul { line-height: 1.55 !important; gap: 0.25rem !important; margin: 0.5rem 0 1rem !important; }
+  .para-muted ul:last-child { margin-bottom: 0 !important; }
+  .restriction-box > div:last-child a { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.2rem) !important; display: flex; align-items: center; justify-content: center; }
+  .footer-logo { font-size: clamp(1.4rem, calc(14px + 0.4vw), 1.7rem); }
+  .footer-legal { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem); }
+  .nav-top, footer { padding-left: max(3rem, calc((100% - 1600px) / 2)); padding-right: max(3rem, calc((100% - 1600px) / 2)); }
+
+  @media (min-width: 1200px) {
+    /* header grows the same way as on the rest of the site */
+    .nav-logo-img { width: clamp(46px, calc(19px + 2.25vw), 64px); height: clamp(46px, calc(19px + 2.25vw), 64px); }
+    .nav-brand .nav-logo { font-size: clamp(1.6rem, calc(0.9rem + 0.9vw), 2.3rem); }
+    .nav-slogan { font-size: clamp(0.72rem, calc(4px + 0.5vw), 1rem); }
+    .page-wrap { padding-top: 10rem; padding-bottom: 5rem; }
+  }
+  @media (min-width: 1600px) {
+    .paragraphs { padding: 3rem 3.25rem; }
+    .restriction-box > div:last-child a { padding: 1rem !important; }
+  }
+
+  @media (max-width: 700px) {
+    .nav-top { padding-left: 1.5rem; padding-right: 1.5rem; }
+    footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+  @media (max-width: 480px) {
+    .restriction-box > div:last-child { flex-direction: column; gap: 0.75rem !important; }
+  }
+  @media (max-width: 420px) {
+    .nav-top { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .page-wrap { padding-left: 1rem; padding-right: 1rem; }
+    .paragraphs { padding: 1.25rem 1rem; }
+    .denied-tag { letter-spacing: 0.25em; }
+  }
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
@@ -263,7 +303,7 @@
         We're sorry, but we're unable to provide you access to this content at this time. Access to this site is restricted to individuals who are at least 18 years of age, qualify as a U.S. person, and are physically accessing the site from within the United States.
       </p>
       <div class="para-divider"></div>
-      <p class="para-muted">
+      <div class="para-muted">
         Due to the nature of our industry, we are required to comply with U.S. export control regulations, including the International Traffic in Arms Regulations (ITAR) and the Export Administration Regulations (EAR). As a result, we cannot provide access to products or technical information to minors or to non-U.S. persons or entities.
         <br><br>Under 22 CFR § 120.62, a "U.S. person" includes:
         <ul style="margin: 0; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0; color: var(--muted); line-height: 1.4;">
@@ -276,7 +316,7 @@
           <li>Organizations incorporated or otherwise authorized to do business in the United States</li>
           <li>Federal, state, and local government agencies</li>
         </ul>
-      </p>
+      </div>
       <div class="para-divider"></div>
       <p class="para-muted">
         Additionally, due to export restrictions, we do not permit access to users located outside of the United States. If you are physically within the U.S. but are still being redirected to this page, <span style="color: var(--accent); text-transform: uppercase;">please ensure that any VPN</span><span style="color: var(--accent);">s</span><span style="color: var(--accent); text-transform: uppercase;">, proxy services, or anonymization tools (such as the Tor browser) are disabled</span>, as these may cause your location to appear outside the United States.
