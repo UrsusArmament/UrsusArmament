@@ -257,4 +257,11 @@
   /* Theme button: its base size is in theme.css, which loads later, so use the stronger selector */
   .nav-right .nav-theme-btn { width: var(--hdr-btn); height: var(--hdr-btn); }
   .nav-right .nav-theme-btn svg { width: clamp(18px, calc(12px + 0.5vw), 22px); height: clamp(18px, calc(12px + 0.5vw), 22px); }
+
+  /* Footer text */
+  .footer-brand p { font-size: clamp(0.88rem, calc(8px + 0.5vw), 1.15rem); max-width: 36em; }
+  .footer-col h4 { font-size: clamp(0.72rem, calc(5px + 0.5vw), 0.95rem); }
+  .footer-col a { font-size: clamp(0.9rem, calc(8.4px + 0.5vw), 1.15rem); }
+  .footer-logo { font-size: clamp(1.4rem, calc(12px + 0.85vw), 1.9rem); }
+  .footer-legal { font-size: clamp(0.78rem, calc(6px + 0.5vw), 0.95rem); }
 }
