@@ -36,9 +36,10 @@
   }
   /* HERO */
   .hero {
-    min-height: 100vh;
+    /* full screen, less the extra height chrome.css adds under the header on large screens */
+    min-height: calc(100vh - ((var(--hdr-logo, 46px) - 46px) + (2 * (var(--hdr-pad, 0.6rem) - 0.6rem)) + (var(--hdr-ribbon, 38px) - 38px)));
     display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 0 3rem 7rem;
+    padding: 0 max(3rem, calc((100% - 1600px) / 2)) 7rem;
     position: relative;
     background:
       linear-gradient(to bottom, color-mix(in srgb, var(--black) 30%, transparent) 0%, color-mix(in srgb, var(--black) 85%, transparent) 75%, var(--black) 100%),
@@ -109,10 +110,10 @@
   }
 
   .hero-sub {
-    font-size: 1.15rem;
+    font-size: clamp(1.15rem, calc(13.3px + 0.4vw), 1.3rem);
     font-weight: 500;
     color: var(--muted);
-    max-width: 480px;
+    max-width: 27em;
     margin-bottom: 2.5rem;
     line-height: 1.7;
   }
@@ -155,7 +156,7 @@
   .hero-actions { display: none; }
 
   /* SECTION SHARED */
-  section { padding: 6rem 3rem; }
+  section { padding: 6rem max(3rem, calc((100% - 1600px) / 2)); }
 
   .section-tag {
     font-family: 'Barlow Condensed', sans-serif;
@@ -194,7 +195,7 @@
   .mission-text p {
     color: var(--muted);
     font-weight: 500;
-    font-size: 1.15rem;
+    font-size: clamp(1.15rem, calc(13.3px + 0.4vw), 1.3rem);
     margin-bottom: 1rem;
     line-height: 1.8;
   }
@@ -242,7 +243,7 @@
   }
 
   .pillar p {
-    font-size: 0.98rem;
+    font-size: clamp(0.98rem, calc(6.7px + 0.7vw), 1.2rem);
     color: var(--muted);
     line-height: 1.6;
   }
@@ -282,7 +283,7 @@
   }
 
   .step p {
-    font-size: 0.98rem;
+    font-size: clamp(0.98rem, calc(6.7px + 0.7vw), 1.2rem);
     color: var(--muted);
     line-height: 1.7;
   }
@@ -290,7 +291,7 @@
   /* CTA BANNER */
   .cta-banner {
     background: var(--accent);
-    padding: 4rem 3rem;
+    padding: 4rem max(3rem, calc((100% - 1600px) / 2));
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -306,7 +307,7 @@
   }
 
   .cta-banner p {
-    font-size: 1.12rem;
+    font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem);
     color: var(--on-accent-soft);
     margin-top: 0.5rem;
   }
@@ -334,7 +335,7 @@
     section { padding: 4rem 1.5rem; }
     .mission { grid-template-columns: 1fr; gap: 2.5rem; }
     .process-steps { grid-template-columns: 1fr 1fr; }
-    .cta-banner { flex-direction: column; text-align: center; }
+    .cta-banner { flex-direction: column; text-align: center; padding: 4rem 3rem; }
   }
 .process-steps > * { min-width: 0; }
 .step { overflow-wrap: anywhere; }
