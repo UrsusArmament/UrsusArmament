@@ -51,7 +51,7 @@
     bottom: -1rem;
     font-family: 'Bebas Neue', sans-serif;
     font-size: 12rem;
-    color: rgba(var(--text-rgb),0.04);
+    color: rgba(var(--text-rgb),0.08);
     letter-spacing: 0.1em;
     pointer-events: none;
     user-select: none;
@@ -627,6 +627,9 @@
     border-color: var(--border2) !important;
   }
   .sib-form { background-color: transparent !important; }
+
+  /* Watermark: stronger in light mode */
+  :root[data-theme="light"] .page-header::before { color: rgba(var(--text-rgb),0.15); }
 
   /* ── Wide screens: content capped at 1600px, lined up with the header ── */
   @media (min-width: 769px) {
