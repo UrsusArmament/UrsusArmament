@@ -104,7 +104,8 @@
   /* ── CATEGORY NAV ── */
   .cat-nav-wrapper {
     position: sticky;
-    top: 101px;
+    /* 105px, plus whatever height the header gains on large screens (see chrome.css) */
+    top: calc(105px + (var(--hdr-logo, 46px) - 46px) + (2 * (var(--hdr-pad, 0.6rem) - 0.6rem)) + (var(--hdr-ribbon, 38px) - 38px));
     z-index: 50;
     background: var(--black);
     border-bottom: 1px solid var(--border);
@@ -626,6 +627,25 @@
     border-color: var(--border2) !important;
   }
   .sib-form { background-color: transparent !important; }
+
+  /* ── Wide screens: content capped at 1600px, lined up with the header ── */
+  @media (min-width: 769px) {
+    .page-header { padding-left: max(3rem, calc((100% - 1600px) / 2)); padding-right: max(3rem, calc((100% - 1600px) / 2)); }
+    .page-header::before { right: max(2rem, calc((100% - 1600px) / 2)); }
+    .products-section { padding-left: 0; padding-right: 0; }
+    .cat-nav-wrapper, .subcat-nav-wrapper { margin: 0; padding: 0 max(3rem, calc((100% - 1600px) / 2)); }
+    .grid-header, .flagship-carousel-section, .product-grid { margin-left: max(3rem, calc((100% - 1600px) / 2)); margin-right: max(3rem, calc((100% - 1600px) / 2)); }
+    .notify-banner { padding-left: max(3rem, calc((100% - 1600px) / 2)); padding-right: max(3rem, calc((100% - 1600px) / 2)); }
+
+    /* text grows on large screens (unchanged up to about 1280px) */
+    .page-header h1 { font-size: clamp(3rem, 7vw, 5rem); }
+    .cat-btn { font-size: clamp(0.88rem, calc(7.9px + 0.48vw), 1.05rem); }
+    .card-name { font-size: clamp(1.6rem, calc(12.8px + 1.0vw), 2rem); }
+    .card-desc { font-size: clamp(0.92rem, calc(5.8px + 0.7vw), 1.15rem); }
+  }
+  @media (min-width: 1280px) {
+    .page-header h1 { font-size: clamp(5rem, calc(-16px + 7.5vw), 8rem); }
+  }
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
