@@ -733,7 +733,84 @@
     .order-summary { position: static; }
     footer { padding: 2rem 1.5rem; }
     .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
-  }</style>
+  }
+
+  /* ── Wide screens: content capped at 1600px, backgrounds full width ── */
+  .page-header, .cart-layout, footer { padding-left: max(3rem, calc((100% - 1600px) / 2)); padding-right: max(3rem, calc((100% - 1600px) / 2)); }
+  .page-eyebrow { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+  .page-title { font-size: clamp(2.4rem, 5vw, 6rem); }
+  .security-link { font-size: clamp(0.78rem, calc(7px + 0.4vw), 1.05rem); }
+
+  .cart-layout { grid-template-columns: minmax(0, 1fr) clamp(380px, 29vw, 520px); }
+  .cart-items-header, .cart-item { grid-template-columns: minmax(0, 1fr) clamp(120px, 9vw, 180px) clamp(110px, 9vw, 170px) 48px; }
+  .cart-items-header span { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+  .item-info { min-width: 0; overflow-wrap: anywhere; }
+  .item-product { font-size: clamp(1.1rem, calc(12px + 0.45vw), 1.5rem); }
+  .item-badge { font-size: clamp(0.78rem, calc(7px + 0.4vw), 1.05rem); }
+  .item-serial { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+  .qty-btn { width: clamp(28px, 2vw, 38px); height: clamp(28px, 2vw, 38px); font-size: clamp(1rem, calc(10px + 0.4vw), 1.3rem); }
+  .qty-num { font-size: clamp(1rem, calc(10px + 0.4vw), 1.3rem); }
+  .item-price { font-size: clamp(1.05rem, calc(11px + 0.45vw), 1.4rem); }
+  .item-remove { font-size: clamp(1.1rem, calc(11px + 0.4vw), 1.35rem); }
+  .cart-empty h3 { font-size: clamp(2rem, calc(1.2rem + 1.4vw), 3.5rem); }
+  .cart-empty p { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); font-weight: 500; }
+  .cart-empty .btn-checkout { font-size: clamp(1rem, calc(10px + 0.4vw), 1.25rem); }
+  .error-banner { font-size: clamp(1rem, calc(10px + 0.4vw), 1.2rem); }
+
+  .summary-title { font-size: clamp(1.4rem, calc(0.8rem + 0.9vw), 2.1rem); }
+  .summary-line .label, .summary-total .label { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.2rem); }
+  .summary-line .value { font-size: clamp(1rem, calc(10px + 0.4vw), 1.3rem); }
+  .summary-total .value { font-size: clamp(1.8rem, calc(1rem + 1vw), 2.6rem); }
+  .shipping-notice { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.15rem); }
+  .compliance-title { font-size: clamp(0.95rem, calc(9.5px + 0.4vw), 1.2rem); }
+  .compliance-body p { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); font-weight: 500; line-height: 1.7; }
+  .compliance-body ul li { font-size: clamp(1.05rem, calc(12px + 0.4vw), 1.22rem); font-weight: 500; }
+  .compliance-confirm-label { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.2rem); }
+  .compliance-check.open .compliance-body { max-height: 1600px; }
+  .compliance-required-note { font-size: clamp(0.82rem, calc(7.5px + 0.4vw), 1.05rem); }
+  .btn-checkout { font-size: clamp(1rem, calc(10px + 0.4vw), 1.25rem); }
+  .btn-continue { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+  .trust-icon { font-size: clamp(1.1rem, calc(11px + 0.4vw), 1.35rem); }
+  .trust-label { font-size: clamp(0.76rem, calc(6.5px + 0.4vw), 1rem); }
+  .footer-logo { font-size: clamp(1.2rem, calc(12px + 0.4vw), 1.5rem); }
+  .footer-legal { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.1rem); }
+
+  @media (min-width: 1200px) {
+    /* keep the sticky summary clear of the taller header */
+    .order-summary { top: calc(140px + (var(--hdr-logo, 46px) - 46px) + (2 * (var(--hdr-pad, 0.6rem) - 0.6rem)) + (var(--hdr-ribbon, 38px) - 38px)); }
+  }
+  /* A summary taller than the window must scroll with the page */
+  @media (max-height: 1100px) {
+    .order-summary { position: static; }
+  }
+  @media (min-width: 1600px) {
+    .cart-layout { gap: 3rem; }
+    .cart-items-header, .cart-item { padding-left: 2.25rem; padding-right: 2rem; }
+    .cart-item { padding-top: 1.75rem; padding-bottom: 1.75rem; margin-bottom: 0.75rem; }
+    .summary-header, .summary-body { padding-left: 2rem; padding-right: 2rem; }
+  }
+
+  /* Tablets: the summary moves below the items so product names have room */
+  @media (max-width: 1100px) {
+    .cart-layout { grid-template-columns: minmax(0, 1fr); }
+    .order-summary { position: static; }
+  }
+
+  @media (max-width: 900px) {
+    .page-header, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .cart-layout { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .cart-item { grid-template-columns: minmax(0, 1fr) auto; }
+    .item-info { grid-column: 1 / -1; padding-right: 2.5rem; }
+    .compliance-title { letter-spacing: 0.06em; }
+    .compliance-header { gap: 0.5rem; }
+  }
+  @media (max-width: 400px) {
+    .page-header { padding-left: 1rem; padding-right: 1rem; }
+    .cart-layout { padding-left: 1rem; padding-right: 1rem; }
+    .summary-body { padding: 1.25rem 1rem; }
+    .btn-checkout { letter-spacing: 0.1em; padding-left: 0.75rem; padding-right: 0.75rem; }
+  }
+</style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
 </head>
