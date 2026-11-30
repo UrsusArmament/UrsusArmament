@@ -326,6 +326,77 @@ body { background: var(--black); color: var(--text); font-family: 'Barlow', sans
 }
 
 
+
+/* ── Larger screens ── */
+.breadcrumb, .unavail-banner p, .product-tag, .section-tag, .spec-name, .timeline-title { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+.unavail-banner span, .price-sub, .unavail-pill, .product-badge { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem); }
+.product-name { font-size: clamp(3rem, 6vw, 8.5rem); }
+.product-subtitle, .feature-title { font-size: clamp(1.1rem, calc(12px + 0.45vw), 1.5rem); }
+.product-desc, .features-aside p, .notify-desc, .feature-desc, .cta-banner p { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); font-weight: 500; line-height: 1.7; }
+.product-desc, .notify-desc { max-width: 36em; }
+.price-tag { font-size: clamp(2.2rem, calc(1.2rem + 1.6vw), 3.8rem); }
+.selector-label, .selector-note, .law-note strong { font-size: clamp(0.82rem, calc(7.5px + 0.4vw), 1.05rem); }
+.law-note { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.2rem); max-width: 44em; }
+.size-chip { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.2rem); }
+.law-note-header strong { font-size: clamp(0.82rem, calc(7.5px + 0.4vw), 1.05rem); }
+.law-note-body { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.2rem); }
+.placeholder-label { font-size: clamp(0.82rem, calc(7.5px + 0.4vw), 1.1rem); text-align: center; padding: 0 1rem; }
+.btn-notify, .btn-ghost, .btn-primary, .notify-btn { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.2rem); }
+.trust-label, .cert-label, .step-label { font-size: clamp(0.78rem, calc(7px + 0.4vw), 1.05rem); }
+.trust-value, .step-name { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.25rem); }
+.spec-value { font-size: clamp(1.1rem, calc(12px + 0.4vw), 1.35rem); max-width: 62%; text-align: right; overflow-wrap: anywhere; }
+.spec-item { gap: 1.25rem; }
+.spec-note, .notify-confirm { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.2rem); }
+.notify-input { font-size: clamp(1rem, calc(10px + 0.4vw), 1.2rem); min-width: 0; }
+.notify-caveat { font-size: clamp(0.82rem, calc(7.5px + 0.4vw), 1.05rem); }
+.cert-value { font-size: clamp(1.4rem, calc(0.8rem + 0.9vw), 2.1rem); }
+.feature-num { font-size: clamp(3rem, calc(2rem + 1.4vw), 4.2rem); }
+.feature-title { padding-right: 3.5rem; }
+
+/* Wide screens: content capped at 1600px, backgrounds full width */
+@media (min-width: 901px) {
+  .breadcrumb, .unavail-banner, .specs-section, .features-section, .notify-section, .cta-banner {
+    padding-left: max(3rem, calc((100% - 1600px) / 2));
+    padding-right: max(3rem, calc((100% - 1600px) / 2));
+  }
+  .product-info { padding-right: max(4rem, calc((100vw - 1600px) / 2)); }
+  .product-badge { left: max(2rem, calc((100vw - 1600px) / 2)); }
+  .notify-inner { max-width: clamp(780px, 55vw, 1050px); }
+}
+@media (min-width: 901px) and (max-height: 1100px) {
+  /* a side column taller than the window must scroll with the page */
+  .features-aside { position: static; }
+}
+@media (min-width: 1200px) { .features-aside { top: 160px; } }
+@media (min-width: 1600px) {
+  .section-title { font-size: clamp(4.2rem, 4vw, 6rem); }
+  .cta-banner h2 { font-size: clamp(3.5rem, 3.2vw, 5rem); }
+  .spec-item { padding: 2.25rem 2.5rem; gap: 2rem; }
+  .feature-item { padding: 2.5rem; }
+  .features-layout { gap: 7rem; }
+  .gallery-thumb { width: 120px; height: 120px; }
+  .thumb-placeholder { font-size: 2rem; }
+}
+
+/* Narrower screens */
+@media (max-width: 900px) {
+}
+@media (max-width: 760px) {
+  .section-title { font-size: clamp(2rem, 9.5vw, 2.6rem); }
+  .spec-item { flex-wrap: wrap; gap: 0.4rem 1rem; padding: 1.25rem; }
+  .spec-value { max-width: 100%; text-align: left; }
+  .cta-banner { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .product-price-row, .product-trust { flex-wrap: wrap; gap: 1rem; }
+  .product-hero > *, .timeline-step { min-width: 0; }
+  .feature-item { padding: 1.5rem 1.25rem; }
+  .cert-row { flex-wrap: wrap; }
+  .cert-item { padding: 1rem 0.5rem; }
+  .btn-primary { white-space: normal; }
+}
+@media (max-width: 400px) {
+  .unavail-banner { flex-wrap: wrap; }
+  .btn-notify { padding-left: 1rem; padding-right: 1rem; }
+}
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
