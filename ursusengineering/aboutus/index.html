@@ -56,6 +56,27 @@
     .card { padding: 1.5rem 1.25rem; }
     .signoff { letter-spacing: 0.12em; }
   }
+
+  /* ── Screen-size scaling ── */
+  .hero, .cards { max-width: clamp(860px, 56vw, 1300px); }
+  .eyebrow, .card .tag { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+  .lead { font-size: clamp(1.15rem, calc(12.8px + 0.4vw), 1.4rem); max-width: 40em; }
+  .card h2 { font-size: clamp(1.35rem, calc(14px + 0.55vw), 1.85rem); line-height: 1.25; }
+  .card p { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); line-height: 1.7; }
+  .stat .num { font-size: clamp(2.2rem, calc(1.2rem + 1.4vw), 3.4rem); }
+  .stat .lbl { font-size: clamp(0.8rem, calc(7.5px + 0.4vw), 1.05rem); overflow-wrap: anywhere; }
+  .cred-link { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.2rem); text-align: center; }
+  .signoff { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.2rem); }
+  @media (min-width: 1200px) { #privacy-security { scroll-margin-top: 160px; } }
+  @media (min-width: 1600px) {
+    h1 { font-size: clamp(3.6rem, 3.8vw, 6rem); }
+    .rule { width: 72px; height: 4px; }
+    .cards { gap: 2rem; }
+    .card { padding: 2.75rem 2.75rem; }
+    .stat { padding: 1.5rem 1.75rem; }
+    .signoff { padding: 4rem 1.5rem; }
+  }
+  @media (max-width: 400px) { .stat { padding: 1rem 0.75rem; } .stat .lbl { letter-spacing: 0.08em; } }
 </style>
 </head>
 <body>
