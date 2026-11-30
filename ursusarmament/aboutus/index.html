@@ -146,6 +146,17 @@
   @media (max-width: 900px) {
     .cred-summary-stats { max-width: 100%; }
   }
+
+  /* ── Small text scaling, matching the other pages ── */
+  .section-tag { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+  .cred-summary-stat .num { font-size: clamp(2.6rem, calc(1.5rem + 1.6vw), 4rem); }
+  .cred-summary-stat .lbl { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+  .cred-link { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+  .brand-signoff { font-size: clamp(0.9rem, calc(8px + 0.45vw), 1.2rem); }
+  @media (min-width: 1600px) {
+    .cred-summary-stat { padding: 1.6rem 1.8rem; }
+    .cred-link { padding: 0.75rem 1.8rem; }
+  }
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
@@ -284,7 +295,7 @@
   <h2>Privacy &amp; Security First</h2>
   <p><strong>Why we keep so little:</strong> The safest data is data we never collect. In an industry where customer privacy matters, we hold only what's needed to fulfill your order and honor your warranty. Information we don't have can't be breached, leaked, or misused.</p>
   <p><strong>Payments:</strong> All payments are processed by Stripe. Ursus Armament<sup class="tm">™</sup> never sees, stores, or logs your card information.</p>
-  <p><strong>Your data:</strong> Order information is stored off site on secure cloud infrastructure, separate from the website itself, and is end to end encrypted. Access is limited to authorized Ursus personnel.</p>
+  <p><strong>Your data:</strong> Order information is stored off site on secure cloud infrastructure, separate from the website itself, and is encrypted in transit and at rest. Access is limited to authorized Ursus personnel.</p>
   <p><strong>Accounts:</strong> Accounts are optional. The information you provide, such as your name and address, is kept only so you can sign in and check out. Verification documents are used only to confirm eligibility and are not retained after approval.</p>
   <p><strong>Reviews:</strong> Reviews are stored off site and show only a first name and state.</p>
   <p><strong>Warranty:</strong> To honor your warranty, we keep only the bare minimum: your date of purchase, the product and serial number (if applicable), and the email used for the purchase. Once a warranty expires, we delete the personal information tied to that purchase whenever able. We retain only the serialized record of the unit itself (serial number and product specifications), which supports our unit tracking.</p>
