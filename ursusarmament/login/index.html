@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login | Ursus Armament</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+  *, *::before, *::after { box-sizing: border-box; }
   :root {
     --black: #0a0a08;
     --dark: #111110;
@@ -25,17 +26,21 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh; /* the page can scroll when tracking results make the box tall */
+    padding: 2rem 0;
   }
   .box {
-    width: 360px;
-    padding: 2rem;
+    width: min(clamp(426px, calc(130px + 23vw), 680px), 92%);
+    padding: clamp(1.25rem, 6vw, 2rem);
     background: var(--surface);
     border: 1px solid var(--border);
   }
   h1 {
     font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, calc(8px + 1.9vw), 3.5rem);
     letter-spacing: 0.1em;
+    line-height: 1.1;
+    margin-top: 0;
     margin-bottom: 1rem;
   }
   input {
@@ -45,6 +50,8 @@
     background: var(--dark);
     border: 1px solid var(--border2);
     color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(1rem, calc(10px + 0.35vw), 1.2rem);
     box-sizing: border-box;
   }
   button {
@@ -54,14 +61,21 @@
     border: none;
     color: var(--black);
     font-weight: bold;
+    font-size: clamp(1rem, calc(10px + 0.4vw), 1.25rem);
     cursor: pointer;
   }
   button:hover { background: var(--accent2); }
   .msg {
     margin-top: 1rem;
-    font-size: 0.9rem;
+    font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem);
+    font-weight: 500;
+    line-height: 1.7;
     color: var(--muted);
+    overflow-wrap: anywhere; /* long error text and tracking numbers wrap inside the box */
   }
+  .msg:empty { margin-top: 0; }
+  /* tracking history rows are built by the script with an inline size */
+  #trackMsg div div { font-size: clamp(1rem, calc(10px + 0.4vw), 1.2rem) !important; line-height: 1.5; }
   #msg.error { color: #e5484d; }
   .secondary-btn {
     margin-top: 0.75rem;
@@ -71,6 +85,8 @@
     border: 1px solid var(--border2);
     color: var(--muted);
     font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1rem, calc(10px + 0.4vw), 1.25rem);
+    font-weight: 600;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     cursor: pointer;
@@ -84,7 +100,8 @@
   .forgot {
     display: block;
     margin-top: 0.75rem;
-    font-size: 0.8rem;
+    font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem);
+    font-weight: 500;
     color: var(--accent);
     text-align: center;
     text-decoration: none;
