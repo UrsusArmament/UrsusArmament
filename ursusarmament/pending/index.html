@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pending Approval | Ursus Armament</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+  *, *::before, *::after { box-sizing: border-box; }
   :root {
     --black: #0a0a08;
     --surface: #1a1a17;
@@ -23,24 +24,30 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh; /* the page can scroll on short screens */
+    padding: 2rem 0;
   }
   .box {
-    width: 420px;
-    padding: 2rem;
+    width: min(clamp(486px, calc(150px + 26vw), 740px), 92%);
+    padding: clamp(1.25rem, 6vw, 2rem);
     background: var(--surface);
     border: 1px solid var(--border);
     text-align: center;
   }
   h1 {
     font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, calc(8px + 1.9vw), 3.5rem);
     letter-spacing: 0.1em;
+    line-height: 1.1;
+    margin-top: 0;
     margin-bottom: 1rem;
   }
+  /* Secondary text, same standard as the About page */
   p {
     color: var(--muted);
-    line-height: 1.6;
-    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.7;
+    font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem);
   }
   .status {
     margin-top: 1.5rem;
@@ -48,6 +55,7 @@
     border: 1px solid rgba(var(--accent-rgb),0.4);
     color: var(--accent);
     font-weight: 600;
+    font-size: clamp(1rem, calc(10px + 0.45vw), 1.3rem);
     letter-spacing: 0.05em;
   }
   a {
@@ -55,7 +63,8 @@
     margin-top: 1.5rem;
     color: var(--accent);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem);
+    font-weight: 500;
   }
   a:hover { color: var(--accent2); }
 </style>
