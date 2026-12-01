@@ -41,11 +41,13 @@
         <li><a href="/ursusarmament/procurement/">Procurement</a></li>
         <li><a href="/ursusarmament/ITAR/">ITAR Compliance</a></li>
       </ul>
-      <img src="/ursusarmament/images/SDVOSB.png" alt="SBA Certified Service-Disabled Veteran-Owned Small Business" width="80" height="100" loading="lazy" style="display:block; margin-top:16px; width:80px; height:auto;">
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-logo">URSUS <span>ARMAMENT</span><sup class="tm">™</sup></div>
+    <div style="display:flex; align-items:center; gap:1.25rem;">
+      <div class="footer-logo">URSUS <span>ARMAMENT</span><sup class="tm">™</sup></div>
+      <img src="/ursusarmament/images/SDVOSB.png" alt="SBA Certified Service-Disabled Veteran-Owned Small Business" width="1210" height="1510" loading="lazy" style="display:block; width:56px; height:auto; flex:none;">
+    </div>
     <div class="footer-legal">2026 Ursus Works<sup class="tm">™</sup>. All rights reserved. | <a href="/ursusarmament/aboutus/#privacy-security" style="color:inherit; text-decoration:underline;">Privacy Policy</a> | <a href="/ursusarmament/terms/" style="color:inherit; text-decoration:underline;">Terms</a></div>
   </div>
 </footer>`;
