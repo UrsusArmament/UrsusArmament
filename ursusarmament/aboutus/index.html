@@ -119,7 +119,6 @@
     display: flex; flex-wrap: wrap; gap: 1px;
     background: var(--border);
     border: 1px solid var(--border);
-    max-width: calc(50% - clamp(3rem, 5vw, 6rem) / 2);
     margin: 2rem 0 1.5rem;
   }
   .cred-summary-stat { flex: 1 1 160px; background: var(--surface); padding: 1.2rem 1.5rem; }
@@ -143,9 +142,8 @@
   }
   .cred-link:hover { background: rgba(var(--accent-rgb),0.08); }
 
-  @media (max-width: 900px) {
-    .cred-summary-stats { max-width: 100%; }
-  }
+  .cred-summary .split-images .cred-badge { display: block; width: clamp(160px, 18vw, 260px); height: auto; }
+  .cred-summary .split-images { align-items: center; justify-content: center; }
 
   /* ── Small text scaling, matching the other pages ── */
   .section-tag { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
@@ -230,7 +228,8 @@
 </section>
 
 <!-- CREDENTIALS -->
-<section class="cred-summary">
+<section class="cred-summary split">
+  <div>
   <div class="section-tag">Qualifications</div>
   <h2>Team Credentials</h2>
   <p>
@@ -246,6 +245,10 @@
     <div class="cred-summary-stat"><div class="num">62</div><div class="lbl">Pending Patents</div></div>
   </div>
   <a href="/ursusarmament/credentials/" class="cred-link">View Full Credentials</a>
+  </div>
+  <div class="split-images">
+    <img class="cred-badge" src="/ursusarmament/images/SDVOSB.png" alt="SBA Certified Service-Disabled Veteran-Owned Small Business" width="1210" height="1510" loading="lazy" style="border:none;">
+  </div>
 </section>
 
 <!-- ALASKA -->
