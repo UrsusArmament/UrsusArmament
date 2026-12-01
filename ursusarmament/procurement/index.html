@@ -367,9 +367,8 @@
   .page-head p { color: var(--muted); font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); font-weight: 500; line-height: 1.7; max-width: 36em; }
   .proc-section { padding: 4rem max(3rem, calc((100% - 1600px) / 2)); }
   .proc-section.alt { background: var(--dark); }
-  .id-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--border); margin-top: 2rem; }
+  .id-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5px; background: var(--border); margin-top: 2rem; }
   .id-card { background: var(--surface); padding: 1.6rem 1.75rem; min-width: 0; }
-  .id-wide { grid-column: span 2; }
   .id-label { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
   .id-value { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.5rem, calc(12px + 1vw), 2.2rem); font-weight: 600; letter-spacing: 0.08em; color: var(--text); overflow-wrap: anywhere; }
   .id-value.id-email { font-size: clamp(1.2rem, calc(11px + 0.65vw), 1.7rem); letter-spacing: 0.04em; }
@@ -404,12 +403,12 @@
     .code-table th, .code-table td { padding: 0.8rem; }
     .code-table td:first-child { width: auto; }
     .id-card { padding: 1.25rem; }
+    .id-value.id-email { font-size: clamp(1rem, 5.2vw, 1.2rem); letter-spacing: 0.02em; }
   }
   @media (max-width: 900px) {
     .page-head { padding: 110px 1.5rem 2.5rem; }
     .proc-section { padding: 3rem 1.5rem; }
     .id-grid { grid-template-columns: 1fr; }
-    .id-wide { grid-column: auto; }
     .cap-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 520px) { .cap-grid { grid-template-columns: 1fr; } }
@@ -434,7 +433,7 @@
   <div class="section-tag">Registrations</div>
   <h2 class="section-title">COMPANY IDENTIFIERS</h2>
   <div class="id-grid">
-    <div class="id-card id-wide">
+    <div class="id-card">
       <div class="id-label">SAM.gov Registration</div>
       <div class="sam-status"><span class="sam-dot" aria-hidden="true"></span>ACTIVE</div>
       <div class="sam-codes">
@@ -458,7 +457,7 @@
       <div class="id-value"><em class="ph">[SDVOSB / VOSB]</em></div>
       <div class="id-note">Certification pending.</div>
     </div>
-    <div class="id-card id-wide">
+    <div class="id-card">
       <div class="id-label">Procurement Contact</div>
       <div class="id-value id-email"><a href="mailto:contact@ursusworks.com" style="color:inherit; text-decoration:none;">contact@ursusworks.com</a></div>
     </div>
