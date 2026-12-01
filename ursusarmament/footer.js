@@ -41,6 +41,7 @@
         <li><a href="/ursusarmament/procurement/">Procurement</a></li>
         <li><a href="/ursusarmament/ITAR/">ITAR Compliance</a></li>
       </ul>
+      <img src="/ursusarmament/SDVOSB.png" alt="SBA Certified Service-Disabled Veteran-Owned Small Business" width="80" height="100" loading="lazy" style="display:block; margin-top:16px; width:80px; height:auto;">
     </div>
   </div>
   <div class="footer-bottom">
