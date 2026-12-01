@@ -390,6 +390,7 @@
   .cap-card { background: var(--surface); padding: 1.75rem; }
   .cap-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.1rem, calc(12px + 0.45vw), 1.5rem); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); margin-bottom: 0.5rem; }
   .cap-card p { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); font-weight: 500; line-height: 1.7; color: var(--muted); }
+  .support-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .compliance-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
   /* Wide screens: backgrounds stay full width, content is capped at 1600px and lined up with the header */
   @media (min-width: 1600px) {
@@ -411,7 +412,9 @@
     .id-grid { grid-template-columns: 1fr; }
     .cap-grid { grid-template-columns: 1fr 1fr; }
   }
+  @media (max-width: 900px) { .support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .cap-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 360px) { #support .section-title { font-size: 2rem; } }
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
@@ -517,11 +520,26 @@
   </div>
 </section>
 
+<!-- PROCUREMENT SUPPORT -->
+<section class="proc-section" id="support">
+  <div class="section-tag">For Buyers</div>
+  <h2 class="section-title">PROCUREMENT SUPPORT</h2>
+  <p class="proc-lead">Send requests to our procurement contact at <a href="mailto:contact@ursusworks.com" style="color:inherit;">contact@ursusworks.com</a>.</p>
+  <div class="cap-grid support-grid">
+    <div class="cap-card"><h3>Quotations</h3><p>Formal quotations available upon request.</p></div>
+    <div class="cap-card"><h3>Purchase Orders</h3><p>Purchase orders considered; payment terms confirmed with quote.</p></div>
+    <div class="cap-card"><h3>Vendor Documents</h3><p>W-9 and vendor onboarding documents available upon request.</p></div>
+    <div class="cap-card"><h3>Product Documentation</h3><p>Product specifications and datasheets available upon request.</p></div>
+    <div class="cap-card"><h3>Product Support</h3><p>Warranty, repair, and product support.</p></div>
+    <div class="cap-card"><h3>Country of Origin</h3><p>Country-of-origin information for specific products available upon request.</p></div>
+  </div>
+</section>
+
 <!-- COMPLIANCE -->
-<section class="proc-section" id="compliance">
+<section class="proc-section alt" id="compliance">
   <div class="section-tag">Compliance</div>
-  <h2 class="section-title">EXPORT &amp; SOURCING</h2>
-  <p class="proc-lead">Export control information is on our ITAR page. Country-of-origin and sourcing questions for a specific product can be sent to our procurement contact.</p>
+  <h2 class="section-title">EXPORT COMPLIANCE</h2>
+  <p class="proc-lead">Export control information is on our ITAR page.</p>
   <div class="compliance-links">
     <a href="/ursusarmament/ITAR/" class="btn-ghost">ITAR Compliance</a>
     <a href="/ursusarmament/warranty/" class="btn-ghost">Warranty</a>
