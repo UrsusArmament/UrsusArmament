@@ -26,7 +26,10 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-logo">URSUS <span>ENGINEERING</span><sup class="tm">™</sup></div>
+    <div style="display:flex; align-items:center; gap:1.25rem;">
+      <div class="footer-logo">URSUS <span>ENGINEERING</span><sup class="tm">™</sup></div>
+      <img src="/ursusarmament/images/SDVOSB.png" alt="SBA Certified Service-Disabled Veteran-Owned Small Business" width="1210" height="1510" loading="lazy" style="display:block; width:100px; height:auto; flex:none;">
+    </div>
     <div class="footer-legal">2026 Ursus Works<sup class="tm">™</sup></div>
   </div>
 </footer>`;
