@@ -377,6 +377,9 @@
   .sam-codes { display: flex; flex-wrap: wrap; gap: 1rem 3.5rem; margin: 1.25rem 0 1rem; }
   .sam-codes > div { min-width: 0; }
   .sam-expires { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); font-weight: 600; color: #2e9e4f; line-height: 1.5; }
+  .vet-card { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .vet-card-info { min-width: 0; }
+  .vet-badge { flex: none; width: clamp(90px, 8vw, 130px); height: auto; }
   .ph { color: var(--accent); font-style: normal; }
   .id-note { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); font-weight: 500; color: var(--muted); margin-top: 0.4rem; line-height: 1.5; }
   .table-wrap { overflow-x: auto; margin-top: 2rem; border: 1px solid var(--border); }
@@ -455,16 +458,19 @@
       <div class="id-label">State of Alaska Business License</div>
       <div class="id-value">2245424</div>
     </div>
-    <div class="id-card">
-      <div class="id-label">SBA VetCert Designation</div>
-      <div class="sam-status"><span class="sam-dot" aria-hidden="true"></span>ACTIVE</div>
-      <div class="sam-codes">
-        <div>
-          <div class="id-label">Designation</div>
-          <div class="id-value">SDVOSB / VOSB</div>
+    <div class="id-card vet-card">
+      <div class="vet-card-info">
+        <div class="id-label">SBA VetCert Designation</div>
+        <div class="sam-status"><span class="sam-dot" aria-hidden="true"></span>ACTIVE</div>
+        <div class="sam-codes">
+          <div>
+            <div class="id-label">Designation</div>
+            <div class="id-value">SDVOSB / VOSB</div>
+          </div>
         </div>
+        <div class="sam-expires">Certification Expires: <time datetime="2029-12-01">December 1, 2029</time></div>
       </div>
-      <div class="sam-expires">Certification Expires: <time datetime="2029-12-01">December 1, 2029</time></div>
+      <img class="vet-badge" src="/ursusarmament/SDVOSB.png" alt="SBA Certified Service-Disabled Veteran-Owned Small Business" width="1210" height="1510" loading="lazy">
     </div>
     <div class="id-card">
       <div class="id-label">Procurement Contact</div>
