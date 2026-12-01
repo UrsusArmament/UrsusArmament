@@ -373,6 +373,11 @@
   .id-label { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
   .id-value { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.5rem, calc(12px + 1vw), 2.2rem); font-weight: 600; letter-spacing: 0.08em; color: var(--text); overflow-wrap: anywhere; }
   .id-value.id-email { font-size: clamp(1.2rem, calc(11px + 0.65vw), 1.7rem); letter-spacing: 0.04em; }
+  .sam-status { display: flex; align-items: center; gap: 0.6rem; font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.2rem, calc(11px + 0.65vw), 1.7rem); font-weight: 700; letter-spacing: 0.15em; color: var(--text); }
+  .sam-dot { width: 0.65em; height: 0.65em; border-radius: 50%; background: #2e9e4f; flex: none; }
+  .sam-codes { display: flex; flex-wrap: wrap; gap: 1rem 3.5rem; margin: 1.25rem 0 1rem; }
+  .sam-codes > div { min-width: 0; }
+  .sam-expires { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); font-weight: 600; color: #2e9e4f; line-height: 1.5; }
   .ph { color: var(--accent); font-style: normal; }
   .id-note { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); font-weight: 500; color: var(--muted); margin-top: 0.4rem; line-height: 1.5; }
   .table-wrap { overflow-x: auto; margin-top: 2rem; border: 1px solid var(--border); }
@@ -429,13 +434,20 @@
   <div class="section-tag">Registrations</div>
   <h2 class="section-title">COMPANY IDENTIFIERS</h2>
   <div class="id-grid">
-    <div class="id-card">
-      <div class="id-label">UEI (SAM.gov)</div>
-      <div class="id-value">FCXHLT2YVC63</div>
-    </div>
-    <div class="id-card">
-      <div class="id-label">CAGE Code</div>
-      <div class="id-value">27UZ6</div>
+    <div class="id-card id-wide">
+      <div class="id-label">SAM.gov Registration</div>
+      <div class="sam-status"><span class="sam-dot" aria-hidden="true"></span>ACTIVE</div>
+      <div class="sam-codes">
+        <div>
+          <div class="id-label">UEI</div>
+          <div class="id-value">FCXHLT2YVC63</div>
+        </div>
+        <div>
+          <div class="id-label">CAGE Code</div>
+          <div class="id-value">27UZ6</div>
+        </div>
+      </div>
+      <div class="sam-expires">Registration Expires: <time datetime="2027-11-14">November 14, 2027</time></div>
     </div>
     <div class="id-card">
       <div class="id-label">State of Alaska Business License</div>
