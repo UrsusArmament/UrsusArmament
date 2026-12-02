@@ -115,7 +115,8 @@
   #ua-chat-ctl{display:flex;align-items:center;gap:.35rem}
   #ua-chat-min,#ua-chat-x{background:none;border:0;color:#aaa;font-size:1.3rem;line-height:1;cursor:pointer;padding:0 .25rem}
   #ua-chat-min:hover,#ua-chat-x:hover{color:#fff}
-  #ua-chat-body{padding:1rem;overflow-y:auto;flex:1 1 auto;min-height:140px;display:flex;flex-direction:column;gap:.6rem}
+  #ua-chat{overscroll-behavior:contain}
+  #ua-chat-body{overscroll-behavior:contain;padding:1rem;overflow-y:auto;flex:1 1 auto;min-height:140px;display:flex;flex-direction:column;gap:.6rem}
   .ua-hint{font-size:.78rem;color:#888;margin:0 0 .1rem}
   .ua-msg-me{align-self:flex-end;max-width:85%;background:var(--ua-o);color:#0a0a0a;border-radius:12px 12px 2px 12px;
     padding:.55rem .8rem;line-height:1.4;font-weight:500}
@@ -326,6 +327,18 @@
     body.innerHTML = '';
     toggle(false);
   }
+
+  /* keep the mouse wheel inside the chat: never scroll the page behind it */
+  box.addEventListener('wheel', function (e) {
+    var el = body;
+    var inBody = el.contains(e.target);
+    var canScroll = el.scrollHeight > el.clientHeight + 1;
+    var atTop = el.scrollTop <= 0;
+    var atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+    if (!inBody || !canScroll || (e.deltaY < 0 && atTop) || (e.deltaY > 0 && atEnd)) {
+      e.preventDefault();
+    }
+  }, { passive: false });
 
   btn.addEventListener('click', function () { toggle(); });
   box.querySelector('#ua-chat-min').addEventListener('click', function () { toggle(false); btn.focus(); });
