@@ -1,7 +1,8 @@
 /* URSUS FOOTER — shared by every page. Place
    <script src="/ursusarmament/footer.js"></script>
    where the footer should appear. Needs chrome.css.
-   Edit footer links/text HERE only. */
+   Edit footer links/text HERE only.
+   Floating chat (FAQ) widget: edit the URSUS_FAQ array below. */
 (function () {
   var html = `<footer>
   <div class="footer-grid">
@@ -52,4 +53,118 @@
   </div>
 </footer>`;
   document.currentScript.insertAdjacentHTML('beforebegin', html);
+
+  /* ---------- FLOATING CHAT (pre-programmed Q&A) ----------
+     Edit questions/answers here. Answers may contain HTML links. */
+  var URSUS_FAQ = [
+    { q: "What products do you offer?",
+      a: 'Current lineup includes <a href="/ursusarmament/products/URSIX">URSIX</a> and <a href="/ursusarmament/products/CALIDUS">CALIDUS</a>. See everything on the <a href="/ursusarmament/products">products page</a>.' },
+    { q: "Where is your gear made?",
+      a: "Design and firmware are done in-house. Assembly is in the USA, with some in-house manufacturing. We source domestically where possible and go foreign only when there is no other option. More on the <a href=\"/ursusarmament/aboutus/\">About Us</a> page." },
+    { q: "How do you test your products?",
+      a: 'See our <a href="/ursusarmament/testingstandards/">Testing Standards</a> page.' },
+    { q: "What does the warranty cover?",
+      a: 'Full terms are on the <a href="/ursusarmament/warranty/">Warranty</a> page.' },
+    { q: "Do you work with government / contracts?",
+      a: 'Yes. See <a href="/ursusarmament/procurement/">Procurement</a> and <a href="/ursusarmament/ITAR/">ITAR Compliance</a>.' },
+    { q: "Where can I read customer reviews?",
+      a: 'On the <a href="/ursusarmament/customerreviews">Customer Reviews</a> page.' },
+    { q: "Are you hiring?",
+      a: 'Check the <a href="/ursusarmament/careers/">Careers</a> page.' },
+    { q: "How do I contact you?",
+      a: 'Use the <a href="/ursusarmament/contact/">Contact</a> page. Questions not answered here go there.' }
+  ];
+
+  var css = `
+  #ua-chat-btn{position:fixed;right:1.5rem;bottom:1.5rem;z-index:9998;display:flex;align-items:center;gap:.5rem;
+    background:var(--accent,#c8a24a);color:#0a0a0a;border:0;border-radius:999px;padding:.75rem 1.1rem;
+    font:600 .85rem/1 inherit;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+    box-shadow:0 4px 18px rgba(0,0,0,.55)}
+  #ua-chat-btn:hover{filter:brightness(1.1)}
+  #ua-chat-btn svg{width:18px;height:18px;fill:currentColor}
+  #ua-chat{position:fixed;right:1.5rem;bottom:5rem;z-index:9999;width:min(340px,calc(100vw - 2rem));
+    max-height:min(480px,calc(100vh - 7rem));display:none;flex-direction:column;
+    background:#111;color:#ddd;border:1px solid #2a2a2a;border-radius:10px;overflow:hidden;
+    box-shadow:0 10px 36px rgba(0,0,0,.7);font-size:.9rem}
+  #ua-chat.open{display:flex}
+  #ua-chat-head{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;
+    background:#0a0a0a;border-bottom:1px solid #2a2a2a;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+  #ua-chat-head span{color:var(--accent,#c8a24a)}
+  #ua-chat-x{background:none;border:0;color:#aaa;font-size:1.3rem;line-height:1;cursor:pointer}
+  #ua-chat-x:hover{color:#fff}
+  #ua-chat-body{padding:1rem;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem}
+  .ua-q{text-align:left;background:#1a1a1a;color:#ddd;border:1px solid #2f2f2f;border-radius:6px;
+    padding:.6rem .75rem;font:inherit;cursor:pointer}
+  .ua-q:hover{border-color:var(--accent,#c8a24a);color:#fff}
+  .ua-bubble{background:#1a1a1a;border-left:3px solid var(--accent,#c8a24a);border-radius:4px;padding:.65rem .8rem;line-height:1.45}
+  .ua-bubble.me{border-left-color:#555;color:#aaa}
+  #ua-chat a{color:var(--accent,#c8a24a);text-decoration:underline}
+  .ua-back{align-self:flex-start;background:none;border:0;color:var(--accent,#c8a24a);cursor:pointer;font:inherit;padding:.25rem 0}
+  @media print{#ua-chat-btn,#ua-chat{display:none!important}}`;
+  var st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  var btn = document.createElement('button');
+  btn.id = 'ua-chat-btn';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Open chat');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Chat';
+
+  var box = document.createElement('div');
+  box.id = 'ua-chat';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', 'Ursus Armament chat');
+  box.innerHTML = '<div id="ua-chat-head"><div>URSUS <span>ARMAMENT</span></div><button id="ua-chat-x" type="button" aria-label="Close chat">&times;</button></div><div id="ua-chat-body"></div>';
+
+  document.body.appendChild(box);
+  document.body.appendChild(btn);
+
+  var body = box.querySelector('#ua-chat-body');
+
+  function menu() {
+    body.innerHTML = '<div class="ua-bubble">How can we help? Pick a question:</div>';
+    URSUS_FAQ.forEach(function (item, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ua-q';
+      b.textContent = item.q;
+      b.addEventListener('click', function () { answer(i); });
+      body.appendChild(b);
+    });
+  }
+
+  function answer(i) {
+    var item = URSUS_FAQ[i];
+    body.innerHTML = '';
+    var me = document.createElement('div');
+    me.className = 'ua-bubble me';
+    me.textContent = item.q;
+    var an = document.createElement('div');
+    an.className = 'ua-bubble';
+    an.innerHTML = item.a;
+    var back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'ua-back';
+    back.textContent = '← Back to questions';
+    back.addEventListener('click', menu);
+    body.appendChild(me);
+    body.appendChild(an);
+    body.appendChild(back);
+    body.scrollTop = 0;
+  }
+
+  function toggle(open) {
+    var o = (typeof open === 'boolean') ? open : !box.classList.contains('open');
+    box.classList.toggle('open', o);
+    btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+    if (o) menu();
+  }
+
+  btn.addEventListener('click', function () { toggle(); });
+  box.querySelector('#ua-chat-x').addEventListener('click', function () { toggle(false); btn.focus(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && box.classList.contains('open')) { toggle(false); btn.focus(); }
+  });
 })();
