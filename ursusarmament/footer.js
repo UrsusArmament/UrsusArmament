@@ -111,8 +111,10 @@
   #ua-chat-head{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;
     background:#0a0a0a;border-bottom:1px solid #2a2a2a;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
   #ua-chat-head span{color:var(--ua-o-text)}
-  #ua-chat-x{background:none;border:0;color:#aaa;font-size:1.3rem;line-height:1;cursor:pointer}
-  #ua-chat-x:hover{color:#fff}
+  #ua-chat-head sup{font-size:.6em;text-transform:none;margin-left:1px;vertical-align:super;line-height:0}
+  #ua-chat-ctl{display:flex;align-items:center;gap:.35rem}
+  #ua-chat-min,#ua-chat-x{background:none;border:0;color:#aaa;font-size:1.3rem;line-height:1;cursor:pointer;padding:0 .25rem}
+  #ua-chat-min:hover,#ua-chat-x:hover{color:#fff}
   #ua-chat-body{padding:1rem;overflow-y:auto;flex:1 1 auto;min-height:140px;display:flex;flex-direction:column;gap:.6rem}
   .ua-hint{font-size:.78rem;color:#888;margin:0 0 .1rem}
   .ua-msg-me{align-self:flex-end;max-width:85%;background:var(--ua-o);color:#0a0a0a;border-radius:12px 12px 2px 12px;
@@ -133,8 +135,8 @@
   .ua-back{align-self:flex-start;background:none;border:0;color:var(--ua-o-text);cursor:pointer;font:inherit;padding:.25rem 0}
   #ua-chat.ua-light{background:#fff;color:#1a1a1a;border-color:#cfcfcf;box-shadow:0 10px 36px rgba(0,0,0,.25)}
   #ua-chat.ua-light #ua-chat-head{background:#f0f0f0;border-bottom-color:#d6d6d6;color:#111}
-  #ua-chat.ua-light #ua-chat-x{color:#555}
-  #ua-chat.ua-light #ua-chat-x:hover{color:#000}
+  #ua-chat.ua-light #ua-chat-min,#ua-chat.ua-light #ua-chat-x{color:#555}
+  #ua-chat.ua-light #ua-chat-min:hover,#ua-chat.ua-light #ua-chat-x:hover{color:#000}
   #ua-chat.ua-light .ua-q{background:#f4f4f4;color:#1a1a1a;border-color:#d0d0d0}
   #ua-chat.ua-light .ua-q:hover{border-color:var(--ua-o);color:#000;background:#fff}
   #ua-chat.ua-light .ua-bubble{background:#f4f4f4}
@@ -162,7 +164,7 @@
   box.id = 'ua-chat';
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', 'Ursus Armament help');
-  box.innerHTML = '<div id="ua-chat-head"><div>URSUS <span>ARMAMENT</span></div><button id="ua-chat-x" type="button" aria-label="Close chat">&times;</button></div><div id="ua-chat-body" aria-live="polite"></div>';
+  box.innerHTML = '<div id="ua-chat-head"><div>URSUS <span>ARMAMENT</span><sup class="tm">™</sup></div><div id="ua-chat-ctl"><button id="ua-chat-min" type="button" aria-label="Minimize help" title="Minimize">&minus;</button><button id="ua-chat-x" type="button" aria-label="Close and reset help" title="Close and reset">&times;</button></div></div><div id="ua-chat-body" aria-live="polite"></div>';
 
   document.body.appendChild(box);
   document.body.appendChild(btn);
@@ -201,6 +203,7 @@
   var curSet = null;
   var started = false;
   var busy = false;
+  var gen = 0;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function toBottom() { body.scrollTop = body.scrollHeight; }
@@ -251,8 +254,10 @@
   }
 
   function reply(html, after) {
+    var g = gen;
     var typing = addMsg('ua-bubble ua-typing', '<i></i><i></i><i></i>', true);
     setTimeout(function () {
+      if (g !== gen) return;
       typing.remove();
       addMsg('ua-bubble', html, true);
       if (after) after();
@@ -311,8 +316,20 @@
     }
   }
 
+  function resetChat() {
+    gen++;
+    busy = false;
+    started = false;
+    curSet = null;
+    stack = [];
+    cur = URSUS_FLOW;
+    body.innerHTML = '';
+    toggle(false);
+  }
+
   btn.addEventListener('click', function () { toggle(); });
-  box.querySelector('#ua-chat-x').addEventListener('click', function () { toggle(false); btn.focus(); });
+  box.querySelector('#ua-chat-min').addEventListener('click', function () { toggle(false); btn.focus(); });
+  box.querySelector('#ua-chat-x').addEventListener('click', function () { resetChat(); btn.focus(); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && box.classList.contains('open')) { toggle(false); btn.focus(); }
   });
