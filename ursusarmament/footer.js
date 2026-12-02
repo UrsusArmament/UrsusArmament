@@ -258,6 +258,8 @@
   #ua-chat-head{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;
     background:#0a0a0a;border-bottom:1px solid #2a2a2a;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
   #ua-chat-head span{color:var(--ua-o-text)}
+  #ua-chat-head .ua-sub{font-size:.7rem;font-weight:400;letter-spacing:.02em;text-transform:none;color:#999;margin-top:.15rem}
+  #ua-chat.ua-light #ua-chat-head .ua-sub{color:#555}
   #ua-chat-head sup{font-size:.6em;text-transform:none;margin-left:1px;vertical-align:super;line-height:0}
   #ua-chat-ctl{display:flex;align-items:center;gap:.35rem}
   #ua-chat-min,#ua-chat-x{background:none;border:0;color:#aaa;font-size:1.3rem;line-height:1;cursor:pointer;padding:0 .25rem}
@@ -315,7 +317,7 @@
   box.id = 'ua-chat';
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', 'Ursus Armament help');
-  box.innerHTML = '<div id="ua-chat-head"><div>URSUS <span>ARMAMENT</span><sup class="tm">™</sup></div><div id="ua-chat-ctl"><button id="ua-chat-min" type="button" aria-label="Minimize help" title="Minimize">&minus;</button><button id="ua-chat-x" type="button" aria-label="Close and reset help" title="Close and reset">&times;</button></div></div><div id="ua-chat-body" aria-live="polite"></div>';
+  box.innerHTML = '<div id="ua-chat-head"><div>URSUS <span>ARMAMENT</span><sup class="tm">™</sup><div class="ua-sub">Automated Response, no AI</div></div><div id="ua-chat-ctl"><button id="ua-chat-min" type="button" aria-label="Minimize help" title="Minimize">&minus;</button><button id="ua-chat-x" type="button" aria-label="Close and reset help" title="Close and reset">&times;</button></div></div><div id="ua-chat-body" aria-live="polite"></div>';
 
   document.body.appendChild(box);
   document.body.appendChild(btn);
