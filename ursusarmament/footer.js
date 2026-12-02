@@ -300,7 +300,9 @@
     border-radius:12px 12px 2px 12px;padding:.5rem .8rem;font-size:.85rem;line-height:1.35}
   #ua-chat .ua-optset .ua-q:hover{background:var(--ua-o);color:#0a0a0a;border-color:var(--ua-o)}
   #ua-chat .ua-optset .ua-nav{border-style:dashed}
-  #ua-chat.ua-light .ua-optset .ua-q{color:#000}
+  #ua-chat.ua-light .ua-optset .ua-q{color:#000;border-color:#000}
+  #ua-chat.ua-light .ua-optset .ua-q:hover{background:#000;color:#fff;border-color:#000}
+  #ua-chat.ua-light .ua-msg-me{background:#000;color:#fff}
   @media print{#ua-chat-btn,#ua-chat{display:none!important}}`;
   var st = document.createElement('style');
   st.textContent = css;
