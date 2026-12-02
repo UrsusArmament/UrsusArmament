@@ -59,6 +59,7 @@
      A node with no r gets the placeholder reply until its answer is written. */
   var CONTACT = 'You can reach a person through our <a href="/ursusarmament/contact/">Contact</a> page.';
   var PLACEHOLDER = 'We\'re still setting this section up. For now, please use our <a href="/ursusarmament/contact/">Contact</a> page.';
+  function m(e) { return '<a href="mailto:' + e + '">' + e + '</a>'; }
   var NOT_SURE = { t: "I'm not sure or something else", r: CONTACT };
 
   var URSUS_FLOW = {
@@ -83,13 +84,94 @@
         ] },
         { t: 'When can I order, or how do I get notified at launch?' }
       ] },
-      { t: 'I have a question about orders or shipping' },
-      { t: 'I have a question about your warranty or return policy' },
-      { t: "I have a question about where your gear is made and how it's tested" },
-      { t: 'I have a question about government or agency purchases' },
-      { t: 'I have a question about Ursus Works' },
-      { t: "I'm interested in working with you" },
-      { t: 'How do I contact you or speak with a human?', r: CONTACT }
+      { t: 'I have a question about orders or shipping', r: 'Happy to help. What would you like to know?', o: [
+        { t: 'Do you ship internationally?',
+          r: `To avoid potential ITAR compliance conflicts, Ursus Works currently serves customers within the United States only. We do not currently offer international sales or shipping.` },
+        { t: 'Can I change or cancel my order after placing it?',
+          r: `If your order has not yet shipped and you need to make a change or request a cancellation, please contact us as soon as possible at ${m('sales@ursusworks.com')}.<br><br>We are happy to work with customers to accommodate order changes, including product exchanges, additions, or other modifications, whenever possible.<br><br>Cancellations are free before payment is processed. After payment is processed, a 5% fee applies.` },
+        { t: 'How can I track my order?',
+          r: `You can track your order through your account profile, accessible from the top-right corner of our website.<br><br>If you checked out as a guest and do not have an account, select the Login button in the same location. You'll find an option to look up your order using your order number and the email address associated with the purchase.` },
+        { t: 'How long does shipping take?',
+          r: `In-stock items are typically shipped within 3–5 business days of purchase. Orders containing products reserved from a future production batch will have an estimated lead time listed on the product page and provided at the time of purchase.<br><br>Once an order has shipped, delivery times depend on the selected logistics carrier. While we provide tracking information, transit times and carrier delays are outside our direct control.` },
+        { t: 'What shipping carriers do you use?',
+          r: `Our preferred shipping carrier is USPS.` },
+        { t: 'What should I do if my order arrives damaged or is missing items?',
+          r: `If your order arrives damaged or contains missing items, please contact ${m('sales@ursusworks.com')} with your order number, a description of the issue, and photos documenting any damage or discrepancies. Our team will review the issue and work with you toward a resolution.` }
+      ] },
+      { t: 'I have a question about your warranty or return policy', r: 'Happy to help. Is your question about our warranty or our return policy?', o: [
+        { t: 'I have a question about your warranty policy', r: 'What would you like to know about our warranty?', o: [
+          { t: 'What does the warranty cover?',
+            r: `All Ursus Armament™ products include a limited 2-year warranty covering defects in materials and workmanship under normal use and realistic field conditions. This includes failures caused by manufacturing or material defects, even when discovered during routine field use.<br><br>The warranty covers the original purchaser and begins on the date of delivery.` },
+          { t: "What isn't covered under the warranty?",
+            r: `The warranty does not cover normal wear and tear, cosmetic damage, or degradation resulting from regular use over time.<br><br>Coverage is also void in cases of misuse, abuse, intentional damage, or unauthorized modification. Opening, disassembling, or tampering with a product without prior authorization from Ursus Works may void the warranty.<br><br>Damage resulting from extreme or destructive events beyond reasonable field use is not covered.` },
+          { t: 'How long does the warranty last?',
+            r: `All Ursus Armament™ products carry a limited 2-year warranty beginning on the date of delivery to the original purchaser. Warranty coverage is non-transferable.` },
+          { t: 'How do I submit a warranty claim?',
+            r: `To submit a warranty claim, contact Ursus Works at ${m('warranty@ursusworks.com')} with a description of the issue, proof of purchase, and your product's serial number, if applicable.<br><br>Our team will review the claim and determine whether the issue qualifies for warranty coverage.` },
+          { t: 'What happens if my product is no longer under warranty?',
+            r: `Products outside the warranty period may still be eligible for repair or replacement services at the discretion of Ursus Works. These requests are evaluated on a case-by-case basis and are not guaranteed.<br><br>For assistance, contact ${m('warranty@ursusworks.com')} with your product details and a description of the issue.` }
+        ] },
+        { t: 'I have a question about your return policy', r: 'What would you like to know about returns?', o: [
+          { t: 'What is your return policy?',
+            r: `Unused products may be returned within 30 days of delivery for a refund, less a 10% restocking fee. Returned products must be in unused, original condition and include their original packaging.<br><br>Customers must contact ${m('sales@ursusworks.com')} before returning any product to receive return instructions.<br><br>Return shipping costs are the responsibility of the customer unless the product is defective or the wrong item was shipped.` },
+          { t: 'Are apparel and wearable items eligible for returns?',
+            r: `For hygiene reasons, wearable items, including Combat Tops, are only eligible for return if they remain unopened, unused, and in their original packaging.<br><br>Items that have been opened, worn, used, washed, or altered are not eligible for refunds or exchanges. This restriction does not affect warranty coverage for defective products.` },
+          { t: 'How much does it cost to return a product?',
+            r: `A 10% restocking fee is deducted from refunds for eligible returns. Customers are also responsible for return shipping costs unless the product is defective or the wrong item was shipped.<br><br>Original shipping charges are non-refundable.` },
+          { t: 'When will I receive my refund?',
+            r: `Once we receive and inspect your returned product, we will issue a refund to your original payment method, less any applicable restocking fee. Original shipping charges are non-refundable.<br><br>Processing times may vary depending on your payment provider.` },
+          { t: 'What if my product arrives defective or I receive the wrong item?',
+            r: `Products that arrive defective or fail due to defects in materials or workmanship are covered under our limited 2-year warranty and are not subject to the 10% restocking fee.<br><br>If you receive the wrong item, contact ${m('sales@ursusworks.com')} for assistance. Return shipping costs will be covered by Ursus Works when the return is due to an error on our part.` },
+          { t: 'Can I cancel my order?',
+            r: `Cancellation depends on your order status:<ul><li>Before payment is processed: no fee.</li><li>After payment is processed, before shipment: 5% fee.</li><li>After shipment: the order can't be canceled. Our return policy applies.</li></ul>Reserve orders that pass their estimated lead time without shipping can be canceled for a full refund with no fee.<br><br>To cancel, contact ${m('sales@ursusworks.com')}.` },
+          { t: 'What happens if an order is approved by mistake or violates your policies?',
+            r: `Ursus Works reserves the right to cancel orders that were mistakenly approved or accepted in violation of company policies, including ITAR compliance requirements.<br><br>Orders cancelled because of an approval error will receive a full refund with no cancellation fee. Orders involving suspected fraudulent activity or policy violations may be subject to a 5% cancellation and refund fee.` },
+          { t: 'What happens if I dispute a charge or file a chargeback?',
+            r: `If you file a chargeback:<ul><li><b>Before your order ships:</b> a 5% fee applies to recover our payment processing costs.</li><li><b>After your order ships:</b> we will dispute the chargeback with the payment processor using our transaction, order, and shipment records. Friendly fraud, meaning a chargeback on an order you received and aren't legitimately disputing, will not be tolerated, and we will pursue it to the fullest extent of the law.</li></ul>This does not limit your legal right to dispute unauthorized charges or legitimate billing errors.` }
+        ] }
+      ] },
+      { t: "I have a question about where your gear is made and how it's tested", r: 'Happy to help. What would you like to know?', o: [
+        { t: 'Where are Ursus Works products manufactured?',
+          r: `Ursus Works prioritizes domestic manufacturing and sourcing whenever possible. Our production approach follows three priorities:<ol><li>In-house manufacturing and assembly.</li><li>Domestic sourcing from American manufacturers and suppliers.</li><li>International sourcing when necessary.</li></ol>Depending on the product, manufacturing may take place entirely in-house, through a combination of our own production and domestic suppliers, or include internationally sourced components. Manufacturing and sourcing details vary by product.<br><br>We actively pursue opportunities to bring additional manufacturing capabilities in-house, with the goal of expanding American manufacturing and bringing more production back to the United States.` },
+        { t: 'Are your products tested before they are sold?',
+          r: `Our product lines undergo a minimum of 500 hours of testing using selected applicable methods and procedures from MIL-STD-810 to evaluate performance and durability under demanding conditions.<br><br>In addition to product-line testing, every individual unit undergoes quality control inspection and testing before shipment to ensure it meets our requirements.` },
+        { t: 'Do you conduct field testing?',
+          r: `Yes. In addition to our internal testing, we provide loaner units to active-duty military personnel for evaluation in real-world field conditions. This allows us to gather practical feedback from individuals actively using equipment in operational environments and incorporate that feedback into product improvements and development.` },
+        { t: 'Do you incorporate customer feedback into product development?',
+          r: `Absolutely. Customer feedback and real-world experience play an important role in our product development process. We actively collect feedback from customers, field testers, and military personnel to identify shortcomings, refine designs, and improve product performance, functionality, and reliability.<br><br>Our goal is to continuously improve our products based on the experiences of the people who actually use them.` }
+      ] },
+      { t: 'I have a question about government or agency purchases', r: 'Happy to help. What would you like to know?', o: [
+        { t: 'Do you accept purchase orders from government agencies and law enforcement organizations?',
+          r: `Yes. Ursus Works accepts formal purchase orders from federal, state, and local government agencies, as well as law enforcement organizations. We welcome procurement inquiries and can work directly with purchasing departments and contracting officers to facilitate orders.` },
+        { t: 'Do you offer government or agency pricing?',
+          r: `Government and agency pricing may be available on a case-by-case basis, depending on the products, quantities, and procurement requirements. Contact us with your requirements for a quotation.` },
+        { t: 'Can you provide formal quotes and product documentation?',
+          r: `Yes. Ursus Works can provide formal quotations, product datasheets, technical specifications, warranty information, and other supporting documentation required for procurement. Contact us with your requirements and our team will assist with the necessary materials.` },
+        { t: 'Are you registered with SAM.gov?',
+          r: `Yes. Ursus Works has an active SAM.gov registration.<ul><li>UEI: FCXHLT2YVC63</li><li>CAGE Code: 27UZ6</li><li>Registration expires: November 14, 2027</li></ul>We also hold an Alaska business license (2245424) and SBA VetCert certifications as an SDVOSB and VOSB, valid through December 1, 2029.<br><br>For procurement inquiries, contact ${m('contact@ursusworks.com')}.` },
+        { t: 'Can you fulfill large or bulk orders?',
+          r: `Yes. Ursus Works accepts bulk and large-volume orders from government agencies, law enforcement organizations, and other institutional buyers. Availability, pricing, and fulfillment timelines depend on the products and quantities requested. Contact our procurement team to discuss your requirements and receive a quotation.` },
+        { t: 'Can you accommodate special procurement or contract requirements?',
+          r: `Yes. Ursus Works can work with government agencies and institutional buyers to accommodate specific procurement requirements, including documentation, invoicing, delivery schedules, and other contract-related conditions. Requirements are reviewed on a case-by-case basis. Contact our procurement team to discuss your needs.` }
+      ] },
+      { t: 'I have a question about Ursus Works', r: 'Happy to help. What would you like to know?', o: [
+        { t: 'Tell me about Ursus Works.',
+          r: `Ursus Works is an Alaska-founded, Service-Disabled Veteran-Owned business established in 2017. Our team combines military service members and experienced technology professionals, so we understand the equipment we build because we've used it and know its limits.<br><br>Our mission is to close capability gaps in existing products with better engineering and bring those improvements to the American people. We believe the people who use this equipment should help shape what comes next.` },
+        { t: 'Where is Ursus Works based?',
+          r: `Ursus Works was founded and is headquartered in Alaska, with an additional fulfillment location in Georgia. We serve customers throughout the United States.` },
+        { t: 'Is Ursus Works veteran-owned?',
+          r: `Yes. Ursus Works is a Service-Disabled Veteran-Owned Small Business (SDVOSB), proudly founded and operated by military veterans. We hold active SBA certifications as both a Service-Disabled Veteran-Owned Small Business (SDVOSB) and a Veteran-Owned Small Business (VOSB).` },
+        { t: 'Does Ursus Works work with government and law enforcement agencies?',
+          r: `Yes. Ursus Works welcomes procurement opportunities from federal, state, and local government agencies, as well as law enforcement organizations. We maintain an active SAM.gov registration, UEI, CAGE code, and SBA certifications as both an SDVOSB and VOSB. We are equipped to work with government and institutional buyers on procurement opportunities and contract requirements.` }
+      ] },
+      { t: "I'm interested in working with you", r: 'Great to hear. What are you interested in?', o: [
+        { t: 'How can I apply for a position at Ursus Works?',
+          r: `We list our current employment opportunities on our Careers page. You can review available positions and find application information here:<br><a href="/ursusarmament/careers/">ursusworks.com/ursusarmament/careers</a>` },
+        { t: 'Are you interested in partnerships or collaborating with other businesses?',
+          r: `Yes. Ursus Works is open to exploring partnerships and collaboration opportunities with other businesses, manufacturers, suppliers, and industry professionals. If you're interested in working together, please contact us at ${m('dealers@ursusworks.com')} with some information about your business and proposed collaboration.` }
+      ] },
+      { t: 'How do I contact you or speak with a human?',
+        r: `We're sorry we couldn't answer your question here. If you need further assistance or would like to speak with someone directly, please contact us at ${m('contact@ursusworks.com')}. Our team will get back to you as soon as possible.` }
     ]
   };
 
@@ -117,6 +199,8 @@
   #ua-chat-min:hover,#ua-chat-x:hover{color:#fff}
   #ua-chat{overscroll-behavior:contain}
   #ua-chat-body{overscroll-behavior:contain;padding:1rem;overflow-y:auto;flex:1 1 auto;min-height:140px;display:flex;flex-direction:column;gap:.6rem}
+  .ua-bubble ul,.ua-bubble ol{margin:.4rem 0 .4rem 1.1rem;padding:0}
+  .ua-bubble li{margin:.15rem 0}
   .ua-hint{font-size:.78rem;color:#888;margin:0 0 .1rem}
   .ua-msg-me{align-self:flex-end;max-width:85%;background:var(--ua-o);color:#0a0a0a;border-radius:12px 12px 2px 12px;
     padding:.55rem .8rem;line-height:1.4;font-weight:500}
