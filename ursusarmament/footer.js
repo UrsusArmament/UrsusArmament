@@ -77,15 +77,15 @@
 
   var css = `
   #ua-chat-btn{position:fixed;right:1.5rem;bottom:1.5rem;z-index:9998;display:flex;align-items:center;gap:.55rem;
-    background:#161616;color:var(--accent,#c8a24a);border:1px solid var(--accent,#c8a24a);border-radius:999px;
-    padding:.4rem 1rem .4rem .4rem;font:600 .8rem/1 inherit;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
-    box-shadow:0 4px 18px rgba(0,0,0,.55)}
-  #ua-chat-btn:hover{background:#1f1f1f}
-  #ua-chat-btn .ua-q-ic{width:28px;height:28px;border-radius:50%;background:var(--accent,#c8a24a);color:#0a0a0a;
+    background:var(--accent,#c8a24a);color:#0a0a0a;border:1px solid #0a0a0a;border-radius:4px;
+    padding:.4rem .9rem .4rem .4rem;font:700 .8rem/1 inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+    box-shadow:0 0 0 1px rgba(255,255,255,.25),0 4px 18px rgba(0,0,0,.45)}
+  #ua-chat-btn:hover{filter:brightness(1.1)}
+  #ua-chat-btn .ua-q-ic{width:28px;height:28px;border-radius:2px;background:#0a0a0a;color:var(--accent,#c8a24a);
     display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;letter-spacing:0}
   #ua-chat{position:fixed;right:1.5rem;bottom:5rem;z-index:9999;width:min(340px,calc(100vw - 2rem));
     max-height:min(480px,calc(100vh - 7rem));display:none;flex-direction:column;
-    background:#111;color:#ddd;border:1px solid #2a2a2a;border-radius:10px;overflow:hidden;
+    background:#111;color:#ddd;border:1px solid #2a2a2a;border-radius:4px;overflow:hidden;
     box-shadow:0 10px 36px rgba(0,0,0,.7);font-size:.9rem}
   #ua-chat.open{display:flex}
   #ua-chat-head{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;
