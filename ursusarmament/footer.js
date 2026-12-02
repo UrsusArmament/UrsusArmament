@@ -69,20 +69,85 @@
         { t: 'What products do you offer?',
           r: 'We design and assemble tactical gear in these categories: analog night vision, thermal optics, communications and modular mesh network systems, navigation, and accessories and components. Browse everything on our <a href="/ursusarmament/products">Products page</a>.<br><br>If an item is in stock, you can order it right away. Items you can\'t order yet are either out of stock or still in development.' },
         { t: 'I have a question about a specific product', r: 'Which product are you asking about?', o: [
-          { t: 'Night vision' },
-          { t: 'Thermal optics' },
-          { t: 'Communications' },
+          { t: 'Night vision', r: 'What would you like to know about URSIX?', o: [
+            { t: 'What is URSIX?',
+              r: `URSIX is our line of analog night vision, available with Gen 2+ or Gen 3 image intensifier tubes in either PVS-14 or MUM-14 housings. See the <a href="/ursusarmament/products/URSIX">URSIX product page</a> for current units.` },
+            { t: 'Does every unit have its own specs and documentation?',
+              r: `Yes. Image intensifier tubes are like snowflakes: no two are alike, so every unit is different. We sell each unit individually, with its exact specs listed.<br><br>Every unit ships with its own documentation, and we maintain lifetime digital documentation tied to its serial number. If you lose yours, or need to verify specs for resale, full access account holders can verify a unit's specs automatically through our system, with no wait time or approval.` },
+            { t: 'Can I order URSIX?',
+              r: `Units are available to order when marked in stock. URSIX units are ITAR controlled and require a full access account to purchase.` },
+            { t: "What if you don't have the exact specs I want?",
+              r: `We offer custom assembly to meet your exact requirements.` }
+          ] },
+          { t: 'Thermal optics', r: 'What would you like to know about CALIDUS?', o: [
+            { t: 'What is CALIDUS?',
+              r: `CALIDUS is a thermal monocular designed primarily for helmet mounting. It uses an uncooled LWIR microbolometer sensor and a high-contrast OLED eyepiece, and it mounts through an AN/PVS-14 J-arm assembly.` },
+            { t: 'What are the CALIDUS specs?',
+              r: `<ul><li><b>Sensor:</b> LWIR uncooled microbolometer, 640x512</li><li><b>Lens:</b> f/1.0 LWIR, 13mm</li><li><b>Digital zoom:</b> 1x, 2x, 3x, 4x, 8x</li><li><b>Detection range:</b> 1,100m to 1,200m</li><li><b>Recognition range:</b> 300m to 400m (human)</li><li><b>Mount:</b> AN/PVS-14 J-arm assembly, helmet compatible</li><li><b>Battery:</b> 1x 18350 Li-ion (unprotected), 3 to 5 hours</li></ul>` },
+            { t: 'Where is CALIDUS made?',
+              r: `CALIDUS is designed, assembled, and programmed in the United States. The housings are made in-house in the United States.` },
+            { t: 'Is CALIDUS available to order?',
+              r: `CALIDUS is not currently available to order. Design and prototyping are complete, and we are tooling our CNC machines to produce the housings before moving into full production. As of December 2026, we expect that to take 4 to 8 weeks.<br><br>CALIDUS is ITAR controlled and requires a full access account to purchase.` }
+          ] },
+          { t: 'Communications', r: 'What would you like to know about NEXIS?', o: [
+            { t: 'What is NEXIS?',
+              r: `NEXIS is a modular, self-healing mesh network that connects individuals, teams, and assets into a shared operational picture in infrastructure-limited environments. It supports real-time communication, positioning, and coordinated movement.` },
+            { t: 'What devices are in the NEXIS line?',
+              r: `<ul><li><b>NX-100:</b> dismounted mesh node for personnel and asset tracking, helmet-mountable</li><li><b>NX-200:</b> stationary relay node for persistent mesh coverage, with solar charging</li><li><b>NX-300:</b> rapid-deploy aerial relay (drone or balloon)</li><li><b>NX-400:</b> vehicle mesh node</li><li><b>NX-500:</b> RF to IP network bridge</li><li><b>NX-600:</b> command terminal with ATAK visualization and mesh management</li><li><b>NX-700:</b> individual terminal for field operators</li><li><b>NX-800:</b> provisioning system for loading firmware, encryption keys, and configurations</li></ul>` },
+            { t: 'What are the NEXIS specs?',
+              r: `<ul><li><b>Architecture:</b> encrypted, self-healing mesh</li><li><b>Encryption:</b> AES-256 end-to-end (target)</li><li><b>Frequency band:</b> UHF / ISM</li><li><b>Max nodes per network:</b> 72</li><li><b>Latency:</b> 100 to 300ms node-to-node</li><li><b>Range:</b> line of sight</li><li><b>Power:</b> DC battery, solar-assist, or AC grid</li></ul>These are preliminary design targets and may change. Final figures will be published at launch.` },
+            { t: 'What software does NEXIS use?',
+              r: `Current software compatibility and recommendations are Meshtastic and MeshCore. Our proprietary UWP is currently in development.` },
+            { t: 'Is NEXIS available to order?',
+              r: `Not yet. As of December 2026, NEXIS is in development. NX-100, NX-200, NX-500, NX-600, NX-700, and NX-800 are in limited field deployment, and NX-300 and NX-400 are in development. Pricing and availability are TBD.<br><br>Export control classification is pending, and certain configurations may require licensing. To be notified at launch, use the "Notify Me at Launch" button on the NEXIS page, found on our <a href="/ursusarmament/products">Products page</a>.` },
+            { t: 'Does NEXIS work with other Ursus systems?',
+              r: `NEXIS is a communications layer, not a weapon system. It's designed to integrate with ASI (Autonomous Systems Interface) modules and to coordinate with systems such as R.O.T.S. through the STRIX\u2122 Fire Control Layer. Those integrations are planned.` }
+          ] },
           { t: 'Other Flagship Products', r: 'Which one?', o: [
-            { t: 'Remotely Operated Turret System (R.O.T.S.)' },
-            { t: 'Axion Capture Device' },
+            { t: 'Remotely Operated Turret System (R.O.T.S.)', r: 'What would you like to know about R.O.T.S.?', o: [
+              { t: 'What is R.O.T.S.?',
+                r: `R.O.T.S. is a portable, remotely operated turret system, designed to be carried and employed by an individual or a team. It will include an imaging module with day, night, thermal, and laser rangefinder (LRF) capability, preloaded ballistic profiles, and the ability to add custom profiles tuned to your needs.` },
+              { t: 'Is R.O.T.S. available to order?',
+                r: `R.O.T.S. is currently in prototyping and testing and is not available to order. We expect future availability for military and law enforcement customers, and we expect ITAR to apply. We hope to offer it to the American public as well, but that depends on legality, and many states may not allow its sale or ownership.` }
+            ] },
+            { t: 'Axion Capture Device', r: 'What would you like to know about the AXION\u2122?', o: [
+              { t: 'What is the AXION\u2122?',
+                r: `The AXION\u2122 is a rail-mounted firearm event recorder. It captures what a weapon does, including the seconds before and after every trigger pull, using a dual-channel acoustic and acceleration trigger, rolling pre/post capture, a tamper-evident event log, and all processing onboard. See the full details on the <a href="/ursusarmament/products/AXION">AXION\u2122 product page</a>.` },
+              { t: 'What are its key features?',
+                r: `<ul><li><b>Dual-channel trigger:</b> an event is logged only when both the acoustic signature and the acceleration pattern match, which avoids false triggers from handling noise, nearby fire, or non-firearm impacts.</li><li><b>Rolling pre/post capture:</b> a continuous buffer saves the seconds before an event along with the footage after it.</li><li><b>Onboard processing:</b> all event classification happens inside the unit, with no cloud or network dependency.</li><li><b>Rail mount:</b> clamps to a Picatinny / MIL-STD-1913 rail with no permanent modification, and installs and removes without tools.</li><li><b>Tamper-evident event log:</b> each event is time-stamped and stored with integrity metadata, designed to support chain-of-custody requirements for law enforcement use.</li><li><b>Passive operation:</b> there is no mode to activate or switch off.</li></ul>` },
+              { t: 'Is the AXION\u2122 available to order?',
+                r: `The AXION\u2122 is currently in development and is not available to order.` }
+            ] },
             NOT_SURE
           ] },
-          { t: 'Navigation' },
-          { t: 'Gear and apparel' },
-          { t: 'Accessories and components' },
+          { t: 'Navigation', r: 'What would you like to know about our navigation products?', o: [
+            { t: 'What navigation products do you offer?',
+              r: `We carry the Cammenga Model 3H and Model 27 lensatic compasses.` },
+            { t: "What's the difference between the Model 3H and the Model 27?",
+              r: `The main difference is the illumination. The Model 3H uses tritium, and the Model 27 is phosphorescent. Tritium glows continuously on its own, while phosphorescent markings glow after being charged by light.` },
+            { t: 'Are they available to order?',
+              r: `Yes, when they're in stock. We don't make these compasses, so when an item is out of stock we order new supply. They are not ITAR controlled and don't require a full access account to purchase.` }
+          ] },
+          { t: 'Gear and apparel', r: 'What would you like to know about our gear and apparel?', o: [
+            { t: 'What gear and apparel do you offer?',
+              r: `We sell textile-based gear, including Combat Tops, bags, carriers, and Ursus-branded apparel. Browse everything on our <a href="/ursusarmament/products">Products page</a>.` },
+            { t: 'Are they available to order?',
+              r: `Yes, when they're in stock. These items are not ITAR controlled and don't require a full access account to purchase.` },
+            { t: 'Can I return gear or apparel?',
+              r: `Returns depend on the type of item.<br><br>For hygiene reasons, wearable items, including Combat Tops, are only eligible for return if they remain unopened, unused, and in their original packaging. Items that have been opened, worn, used, washed, or altered are not eligible for refunds or exchanges. This restriction does not affect warranty coverage for defective products.<br><br>Other gear, like bags and carriers, follows our standard return policy: unused products may be returned within 30 days of delivery for a refund, less a 10% restocking fee. Contact ${m('sales@ursusworks.com')} before returning any product to receive return instructions.` }
+          ] },
+          { t: 'Accessories and components', r: 'What would you like to know about our accessories and components?', o: [
+            { t: 'What accessories and components do you offer?',
+              r: `We sell components for mounting MUM-14 and PVS-14 style optics, including bridges, Rhino mounts, Picatinny interfaces, and more. Browse everything on our <a href="/ursusarmament/products">Products page</a>.` },
+            { t: 'What options are available?',
+              r: `Options vary by product. Some products are available only in aluminum, and some are also offered in plastic. Some come in multiple colorways. Each product page shows the options for material, mounting interface, and colorway.` },
+            { t: 'Are they available to order?',
+              r: `Yes, when they're in stock. If an item is out of stock, please check back later. These items are not ITAR controlled and don't require a full access account to purchase.` }
+          ] },
           NOT_SURE
         ] },
-        { t: 'When can I order, or how do I get notified at launch?' }
+        { t: 'When can I order, or how do I get notified at launch?',
+          r: `Items marked in stock on our <a href="/ursusarmament/products">Products page</a> can be ordered right away. Some items may be available to reserve with an estimated lead time listed on the product page.<br><br>For products that aren't available yet, use the "Join the List" button on the Products page and we'll notify you when they launch.` }
       ] },
       { t: 'I have a question about orders or shipping', r: 'Happy to help. What would you like to know?', o: [
         { t: 'Do you ship internationally?',
