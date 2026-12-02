@@ -2,7 +2,7 @@
    <script src="/ursusarmament/footer.js"></script>
    where the footer should appear. Needs chrome.css.
    Edit footer links/text HERE only.
-   Floating chat (FAQ) widget: edit the URSUS_FAQ array below. */
+   Floating Help widget: edit the URSUS_FLOW tree below. */
 (function () {
   var html = `<footer>
   <div class="footer-grid">
@@ -54,26 +54,44 @@
 </footer>`;
   document.currentScript.insertAdjacentHTML('beforebegin', html);
 
-  /* ---------- FLOATING CHAT (pre-programmed Q&A) ----------
-     Edit questions/answers here. Answers may contain HTML links. */
-  var URSUS_FAQ = [
-    { q: "What products do you offer?",
-      a: 'Current lineup includes <a href="/ursusarmament/products/URSIX">URSIX</a> and <a href="/ursusarmament/products/CALIDUS">CALIDUS</a>. See everything on the <a href="/ursusarmament/products">products page</a>.' },
-    { q: "Where is your gear made?",
-      a: "Design and firmware are done in-house. Assembly is in the USA, with some in-house manufacturing. We source domestically where possible and go foreign only when there is no other option. More on the <a href=\"/ursusarmament/aboutus/\">About Us</a> page." },
-    { q: "How do you test your products?",
-      a: 'See our <a href="/ursusarmament/testingstandards/">Testing Standards</a> page.' },
-    { q: "What does the warranty cover?",
-      a: 'Full terms are on the <a href="/ursusarmament/warranty/">Warranty</a> page.' },
-    { q: "Do you work with government / contracts?",
-      a: 'Yes. See <a href="/ursusarmament/procurement/">Procurement</a> and <a href="/ursusarmament/ITAR/">ITAR Compliance</a>.' },
-    { q: "Where can I read customer reviews?",
-      a: 'On the <a href="/ursusarmament/customerreviews">Customer Reviews</a> page.' },
-    { q: "Are you hiring?",
-      a: 'Check the <a href="/ursusarmament/careers/">Careers</a> page.' },
-    { q: "How do I contact you?",
-      a: 'Use the <a href="/ursusarmament/contact/">Contact</a> page. Questions not answered here go there.' }
-  ];
+  /* ---------- FLOATING HELP CHAT (menu tree) ----------
+     r = what the agent says, t = what the visitor taps, o = next options.
+     A node with no r gets the placeholder reply until its answer is written. */
+  var CONTACT = 'You can reach a person through our <a href="/ursusarmament/contact/">Contact</a> page.';
+  var PLACEHOLDER = 'We\'re still setting this section up. For now, please use our <a href="/ursusarmament/contact/">Contact</a> page.';
+  var NOT_SURE = { t: "I'm not sure or something else", r: CONTACT };
+
+  var URSUS_FLOW = {
+    r: 'Hello and welcome to Ursus Works, how can I assist you?',
+    o: [
+      { t: 'I have a question about your products', r: 'Happy to help. What would you like to know?', o: [
+        { t: 'What products do you offer?',
+          r: 'We design and assemble tactical gear in these categories: analog night vision, thermal optics, communications and modular mesh network systems, navigation, and accessories and components. Browse everything on our <a href="/ursusarmament/products">Products page</a>.<br><br>If an item is in stock, you can order it right away. Items you can\'t order yet are either out of stock or still in development.' },
+        { t: 'I have a question about a specific product', r: 'Which product are you asking about?', o: [
+          { t: 'Night vision' },
+          { t: 'Thermal optics' },
+          { t: 'Communications' },
+          { t: 'Other Flagship Products', r: 'Which one?', o: [
+            { t: 'Remotely Operated Turret System (R.O.T.S.)' },
+            { t: 'Axion Capture Device' },
+            NOT_SURE
+          ] },
+          { t: 'Navigation' },
+          { t: 'Gear and apparel' },
+          { t: 'Accessories and components' },
+          NOT_SURE
+        ] },
+        { t: 'When can I order, or how do I get notified at launch?' }
+      ] },
+      { t: 'I have a question about orders or shipping' },
+      { t: 'I have a question about your warranty or return policy' },
+      { t: "I have a question about where your gear is made and how it's tested" },
+      { t: 'I have a question about government or agency purchases' },
+      { t: 'I have a question about Ursus Works' },
+      { t: "I'm interested in working with you" },
+      { t: 'How do I contact you or speak with a human?', r: CONTACT }
+    ]
+  };
 
   var css = `
   #ua-chat-btn,#ua-chat{--ua-o:#C8922A;--ua-o-text:#C8922A}
@@ -99,6 +117,7 @@
   #ua-chat-opts{flex:0 0 auto;max-height:42%;overflow-y:auto;padding:.7rem 1rem 1rem;border-top:1px solid #2a2a2a;
     display:flex;flex-direction:column;gap:.4rem}
   #ua-chat-opts .ua-q{font-size:.85rem;padding:.5rem .7rem}
+  .ua-nav{color:var(--ua-o-text);border-style:dashed}
   .ua-hint{font-size:.78rem;color:#888;margin:0 0 .1rem}
   .ua-msg-me{align-self:flex-end;max-width:85%;background:var(--ua-o);color:#0a0a0a;border-radius:12px 12px 2px 12px;
     padding:.55rem .8rem;line-height:1.4;font-weight:500}
@@ -178,7 +197,8 @@
 
   var body = box.querySelector('#ua-chat-body');
   var opts = box.querySelector('#ua-chat-opts');
-  var asked = {};
+  var cur = URSUS_FLOW;
+  var stack = [];
   var started = false;
   var busy = false;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -194,46 +214,70 @@
     return d;
   }
 
-  function renderOpts() {
-    opts.innerHTML = '';
-    var left = 0;
-    URSUS_FAQ.forEach(function (item, i) {
-      if (asked[i]) return;
-      left++;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'ua-q';
-      b.textContent = item.q;
-      b.addEventListener('click', function () { ask(i); });
-      opts.appendChild(b);
-    });
-    var h = document.createElement('p');
-    h.className = 'ua-hint';
-    h.textContent = left ? 'Pick a question' : '';
-    if (!left) {
-      h.innerHTML = 'That covers everything here. For anything else, use the <a href="/ursusarmament/contact/">Contact</a> page.';
-    }
-    opts.insertBefore(h, opts.firstChild);
+  function optBtn(label, cls, fn) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ua-q' + (cls ? ' ' + cls : '');
+    b.textContent = label;
+    b.addEventListener('click', fn);
+    opts.appendChild(b);
   }
 
-  function ask(i) {
-    if (busy) return;
-    busy = true;
-    asked[i] = true;
-    addMsg('ua-msg-me', URSUS_FAQ[i].q, false);
-    renderOpts();
+  function renderOpts() {
+    opts.innerHTML = '';
+    (cur.o || []).forEach(function (n) {
+      optBtn(n.t, '', function () { pick(n); });
+    });
+    if (stack.length) optBtn('\u2190 Back', 'ua-nav', goBack);
+    if (stack.length > 1) optBtn('Main menu', 'ua-nav', goMain);
+  }
+
+  function reply(html, after) {
     var typing = addMsg('ua-bubble ua-typing', '<i></i><i></i><i></i>', true);
     setTimeout(function () {
       typing.remove();
-      addMsg('ua-bubble', URSUS_FAQ[i].a, true);
+      addMsg('ua-bubble', html, true);
+      if (after) after();
       busy = false;
     }, reduce ? 0 : 600);
   }
 
+  function pick(n) {
+    if (busy) return;
+    busy = true;
+    addMsg('ua-msg-me', n.t, false);
+    reply(n.r || PLACEHOLDER, function () {
+      if (n.o) { stack.push(cur); cur = n; }
+      renderOpts();
+    });
+  }
+
+  function goBack() {
+    if (busy) return;
+    busy = true;
+    addMsg('ua-msg-me', 'Back', false);
+    reply('Sure. What would you like to know?', function () {
+      cur = stack.pop();
+      renderOpts();
+    });
+  }
+
+  function goMain() {
+    if (busy) return;
+    busy = true;
+    addMsg('ua-msg-me', 'Main menu', false);
+    reply('Sure. How else can I help?', function () {
+      stack = [];
+      cur = URSUS_FLOW;
+      renderOpts();
+    });
+  }
+
   function start() {
     body.innerHTML = '';
-    asked = {};
-    addMsg('ua-bubble', 'Hi. Pick a question below and you\'ll get the answer here.', false);
+    stack = [];
+    cur = URSUS_FLOW;
+    addMsg('ua-bubble', URSUS_FLOW.r, true);
     renderOpts();
   }
 
