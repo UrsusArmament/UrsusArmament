@@ -86,7 +86,7 @@
   #ua-chat-btn .ua-q-ic{width:28px;height:28px;border-radius:50%;background:#0a0a0a;color:var(--ua-o);
     display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;letter-spacing:0}
   #ua-chat{position:fixed;right:1.5rem;bottom:5rem;z-index:9999;width:min(340px,calc(100vw - 2rem));
-    max-height:min(480px,calc(100vh - 7rem));display:none;flex-direction:column;
+    height:min(520px,calc(100vh - 7rem));display:none;flex-direction:column;
     background:#111;color:#ddd;border:1px solid #2a2a2a;border-radius:10px;overflow:hidden;
     box-shadow:0 10px 36px rgba(0,0,0,.7);font-size:.9rem}
   #ua-chat.open{display:flex}
@@ -95,7 +95,20 @@
   #ua-chat-head span{color:var(--ua-o-text)}
   #ua-chat-x{background:none;border:0;color:#aaa;font-size:1.3rem;line-height:1;cursor:pointer}
   #ua-chat-x:hover{color:#fff}
-  #ua-chat-body{padding:1rem;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem}
+  #ua-chat-body{padding:1rem;overflow-y:auto;flex:1 1 auto;min-height:140px;display:flex;flex-direction:column;gap:.6rem}
+  #ua-chat-opts{flex:0 0 auto;max-height:42%;overflow-y:auto;padding:.7rem 1rem 1rem;border-top:1px solid #2a2a2a;
+    display:flex;flex-direction:column;gap:.4rem}
+  #ua-chat-opts .ua-q{font-size:.85rem;padding:.5rem .7rem}
+  .ua-hint{font-size:.78rem;color:#888;margin:0 0 .1rem}
+  .ua-msg-me{align-self:flex-end;max-width:85%;background:var(--ua-o);color:#0a0a0a;border-radius:12px 12px 2px 12px;
+    padding:.55rem .8rem;line-height:1.4;font-weight:500}
+  .ua-bubble{align-self:flex-start;max-width:92%}
+  .ua-typing{display:inline-flex;gap:4px;align-items:center;padding:.8rem .9rem}
+  .ua-typing i{width:6px;height:6px;border-radius:50%;background:#888;animation:uaDot 1s infinite ease-in-out}
+  .ua-typing i:nth-child(2){animation-delay:.15s}
+  .ua-typing i:nth-child(3){animation-delay:.3s}
+  @keyframes uaDot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  @media (prefers-reduced-motion:reduce){.ua-typing i{animation:none;opacity:.6}}
   .ua-q{text-align:left;background:#1a1a1a;color:#ddd;border:1px solid #2f2f2f;border-radius:6px;
     padding:.6rem .75rem;font:inherit;cursor:pointer}
   .ua-q:hover{border-color:var(--ua-o);color:#fff}
@@ -110,6 +123,9 @@
   #ua-chat.ua-light .ua-q{background:#f4f4f4;color:#1a1a1a;border-color:#d0d0d0}
   #ua-chat.ua-light .ua-q:hover{border-color:var(--ua-o);color:#000;background:#fff}
   #ua-chat.ua-light .ua-bubble{background:#f4f4f4}
+  #ua-chat.ua-light #ua-chat-opts{border-top-color:#d6d6d6}
+  #ua-chat.ua-light .ua-hint{color:#666}
+  #ua-chat.ua-light .ua-typing i{background:#777}
   #ua-chat.ua-light .ua-bubble.me{border-left-color:#aaa;color:#555}
   @media print{#ua-chat-btn,#ua-chat{display:none!important}}`;
   var st = document.createElement('style');
@@ -127,7 +143,7 @@
   box.id = 'ua-chat';
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', 'Ursus Armament help');
-  box.innerHTML = '<div id="ua-chat-head"><div>URSUS <span>ARMAMENT</span></div><button id="ua-chat-x" type="button" aria-label="Close chat">&times;</button></div><div id="ua-chat-body"></div>';
+  box.innerHTML = '<div id="ua-chat-head"><div>URSUS <span>ARMAMENT</span></div><button id="ua-chat-x" type="button" aria-label="Close chat">&times;</button></div><div id="ua-chat-body" aria-live="polite"></div><div id="ua-chat-opts"></div>';
 
   document.body.appendChild(box);
   document.body.appendChild(btn);
@@ -161,44 +177,75 @@
   }
 
   var body = box.querySelector('#ua-chat-body');
+  var opts = box.querySelector('#ua-chat-opts');
+  var asked = {};
+  var started = false;
+  var busy = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function menu() {
-    body.innerHTML = '<div class="ua-bubble">How can we help? Pick a question:</div>';
+  function toBottom() { body.scrollTop = body.scrollHeight; }
+
+  function addMsg(cls, content, isHtml) {
+    var d = document.createElement('div');
+    d.className = cls;
+    if (isHtml) d.innerHTML = content; else d.textContent = content;
+    body.appendChild(d);
+    toBottom();
+    return d;
+  }
+
+  function renderOpts() {
+    opts.innerHTML = '';
+    var left = 0;
     URSUS_FAQ.forEach(function (item, i) {
+      if (asked[i]) return;
+      left++;
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'ua-q';
       b.textContent = item.q;
-      b.addEventListener('click', function () { answer(i); });
-      body.appendChild(b);
+      b.addEventListener('click', function () { ask(i); });
+      opts.appendChild(b);
     });
+    var h = document.createElement('p');
+    h.className = 'ua-hint';
+    h.textContent = left ? 'Pick a question' : '';
+    if (!left) {
+      h.innerHTML = 'That covers everything here. For anything else, use the <a href="/ursusarmament/contact/">Contact</a> page.';
+    }
+    opts.insertBefore(h, opts.firstChild);
   }
 
-  function answer(i) {
-    var item = URSUS_FAQ[i];
+  function ask(i) {
+    if (busy) return;
+    busy = true;
+    asked[i] = true;
+    addMsg('ua-msg-me', URSUS_FAQ[i].q, false);
+    renderOpts();
+    var typing = addMsg('ua-bubble ua-typing', '<i></i><i></i><i></i>', true);
+    setTimeout(function () {
+      typing.remove();
+      addMsg('ua-bubble', URSUS_FAQ[i].a, true);
+      busy = false;
+    }, reduce ? 0 : 600);
+  }
+
+  function start() {
     body.innerHTML = '';
-    var me = document.createElement('div');
-    me.className = 'ua-bubble me';
-    me.textContent = item.q;
-    var an = document.createElement('div');
-    an.className = 'ua-bubble';
-    an.innerHTML = item.a;
-    var back = document.createElement('button');
-    back.type = 'button';
-    back.className = 'ua-back';
-    back.textContent = '← Back to questions';
-    back.addEventListener('click', menu);
-    body.appendChild(me);
-    body.appendChild(an);
-    body.appendChild(back);
-    body.scrollTop = 0;
+    asked = {};
+    addMsg('ua-bubble', 'Hi. Pick a question below and you\'ll get the answer here.', false);
+    renderOpts();
   }
 
   function toggle(open) {
     var o = (typeof open === 'boolean') ? open : !box.classList.contains('open');
     box.classList.toggle('open', o);
     btn.setAttribute('aria-expanded', o ? 'true' : 'false');
-    if (o) { detect(); menu(); }
+    if (o) {
+      detect();
+      if (!started) { start(); started = true; }
+      toBottom();
+    }
   }
 
   btn.addEventListener('click', function () { toggle(); });
