@@ -76,12 +76,13 @@
   ];
 
   var css = `
-  #ua-chat-btn{position:fixed;right:1.5rem;bottom:1.5rem;z-index:9998;display:flex;align-items:center;gap:.5rem;
-    background:var(--accent,#c8a24a);color:#0a0a0a;border:0;border-radius:999px;padding:.75rem 1.1rem;
-    font:600 .85rem/1 inherit;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+  #ua-chat-btn{position:fixed;right:1.5rem;bottom:1.5rem;z-index:9998;display:flex;align-items:center;gap:.55rem;
+    background:#161616;color:var(--accent,#c8a24a);border:1px solid var(--accent,#c8a24a);border-radius:999px;
+    padding:.4rem 1rem .4rem .4rem;font:600 .8rem/1 inherit;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
     box-shadow:0 4px 18px rgba(0,0,0,.55)}
-  #ua-chat-btn:hover{filter:brightness(1.1)}
-  #ua-chat-btn svg{width:18px;height:18px;fill:currentColor}
+  #ua-chat-btn:hover{background:#1f1f1f}
+  #ua-chat-btn .ua-q-ic{width:28px;height:28px;border-radius:50%;background:var(--accent,#c8a24a);color:#0a0a0a;
+    display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;letter-spacing:0}
   #ua-chat{position:fixed;right:1.5rem;bottom:5rem;z-index:9999;width:min(340px,calc(100vw - 2rem));
     max-height:min(480px,calc(100vh - 7rem));display:none;flex-direction:column;
     background:#111;color:#ddd;border:1px solid #2a2a2a;border-radius:10px;overflow:hidden;
@@ -108,14 +109,14 @@
   var btn = document.createElement('button');
   btn.id = 'ua-chat-btn';
   btn.type = 'button';
-  btn.setAttribute('aria-label', 'Open chat');
+  btn.setAttribute('aria-label', 'Open help');
   btn.setAttribute('aria-expanded', 'false');
-  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Chat';
+  btn.innerHTML = '<span class="ua-q-ic" aria-hidden="true">?</span>Help';
 
   var box = document.createElement('div');
   box.id = 'ua-chat';
   box.setAttribute('role', 'dialog');
-  box.setAttribute('aria-label', 'Ursus Armament chat');
+  box.setAttribute('aria-label', 'Ursus Armament help');
   box.innerHTML = '<div id="ua-chat-head"><div>URSUS <span>ARMAMENT</span></div><button id="ua-chat-x" type="button" aria-label="Close chat">&times;</button></div><div id="ua-chat-body"></div>';
 
   document.body.appendChild(box);
