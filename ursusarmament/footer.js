@@ -226,11 +226,20 @@
   function renderOpts() {
     var set = document.createElement('div');
     set.className = 'ua-optset';
-    (cur.o || []).forEach(function (n) {
-      optBtn(set, n.t, '', function () { pick(n); });
+    var items = (cur.o || []).map(function (n) {
+      return { label: n.t, cls: '', fn: function () { pick(n); } };
     });
-    if (stack.length) optBtn(set, '\u2190 Back', 'ua-nav', goBack);
-    if (stack.length > 1) optBtn(set, 'Main menu', 'ua-nav', goMain);
+    if (stack.length) items.push({ label: '\u2190 Back', cls: 'ua-nav', fn: goBack });
+    if (stack.length > 1) items.push({ label: 'Main menu', cls: 'ua-nav', fn: goMain });
+    var shown = 4;
+    function fill() {
+      set.innerHTML = '';
+      items.slice(0, shown).forEach(function (it) { optBtn(set, it.label, it.cls, it.fn); });
+      if (shown < items.length) {
+        optBtn(set, 'More options...', 'ua-nav', function () { shown += 4; fill(); toBottom(); });
+      }
+    }
+    fill();
     body.appendChild(set);
     curSet = set;
     toBottom();
