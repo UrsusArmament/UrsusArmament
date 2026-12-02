@@ -76,7 +76,7 @@
   ];
 
   var css = `
-  #ua-chat-btn,#ua-chat{--ua-o:#C8A24A;--ua-o-text:#C8A24A}
+  #ua-chat-btn,#ua-chat{--ua-o:var(--accent,#C8A24A);--ua-o-text:var(--accent,#C8A24A)}
   #ua-chat-btn.ua-light,#ua-chat.ua-light{--ua-o:#C98A1E;--ua-o-text:#9A6410}
   #ua-chat-btn{position:fixed;right:1.5rem;bottom:1.5rem;z-index:9998;display:flex;align-items:center;gap:.55rem;
     background:var(--ua-o);color:#0a0a0a;border:1px solid #0a0a0a;border-radius:999px;
