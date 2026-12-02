@@ -185,8 +185,8 @@
   #ua-chat-btn:hover{filter:brightness(1.08)}
   #ua-chat-btn .ua-q-ic{width:28px;height:28px;border-radius:50%;background:#0a0a0a;color:var(--ua-o);
     display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;letter-spacing:0}
-  #ua-chat{position:fixed;right:1.5rem;bottom:5rem;z-index:9999;width:min(340px,calc(100vw - 2rem));
-    height:min(520px,calc(100vh - 7rem));display:none;flex-direction:column;
+  #ua-chat{position:fixed;right:1.5rem;bottom:5rem;z-index:9999;width:min(425px,calc(100vw - 2rem));
+    height:min(728px,calc(100vh - 7rem));height:min(728px,calc(100dvh - 7rem));display:none;flex-direction:column;
     background:#111;color:#ddd;border:1px solid #2a2a2a;border-radius:10px;overflow:hidden;
     box-shadow:0 10px 36px rgba(0,0,0,.7);font-size:.9rem}
   #ua-chat.open{display:flex}
