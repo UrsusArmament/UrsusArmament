@@ -76,7 +76,8 @@
   ];
 
   var css = `
-  #ua-chat-btn,#ua-chat{--ua-o:var(--accent,#C8A24A);--ua-o-text:var(--accent,#C8A24A)}
+  #ua-chat-btn,#ua-chat{--ua-o:var(--accent,#C8922A);--ua-o-text:var(--accent,#C8922A)}
+  #ua-chat-btn.ua-light,#ua-chat.ua-light{--ua-o:#7A520A;--ua-o-text:#7A520A}
   #ua-chat-btn.ua-light{color:#fff;border-color:rgba(0,0,0,.35)}
   #ua-chat-btn.ua-light .ua-q-ic{background:#fff}
   #ua-chat-btn{position:fixed;right:1.5rem;bottom:1.5rem;z-index:9998;display:flex;align-items:center;gap:.55rem;
@@ -140,9 +141,15 @@
     return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255;
   }
   function detect() {
-    var l = lum(getComputedStyle(document.body).backgroundColor);
-    if (l === null) l = lum(getComputedStyle(document.documentElement).backgroundColor);
-    var light = l !== null && l > 0.5;
+    var t = document.documentElement.getAttribute('data-theme');
+    var light;
+    if (t === 'light') light = true;
+    else if (t === 'dark') light = false;
+    else {
+      var l = lum(getComputedStyle(document.body).backgroundColor);
+      if (l === null) l = lum(getComputedStyle(document.documentElement).backgroundColor);
+      light = l !== null && l > 0.5;
+    }
     box.classList.toggle('ua-light', light);
     btn.classList.toggle('ua-light', light);
   }
