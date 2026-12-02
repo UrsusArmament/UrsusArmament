@@ -266,8 +266,12 @@
   #ua-chat-min:hover,#ua-chat-x:hover{color:#fff}
   #ua-chat{overscroll-behavior:contain}
   #ua-chat-body{overscroll-behavior:contain;padding:1rem;overflow-y:auto;flex:1 1 auto;min-height:140px;display:flex;flex-direction:column;gap:.6rem}
-  .ua-bubble ul,.ua-bubble ol{margin:.4rem 0 .4rem 1.1rem;padding:0}
-  .ua-bubble li{margin:.15rem 0}
+  #ua-chat .ua-bubble{font-size:.9rem}
+  #ua-chat .ua-bubble ul,#ua-chat .ua-bubble ol{margin:.4rem 0 .4rem 1.1rem;padding:0;font-size:inherit;line-height:inherit;font-family:inherit;color:inherit}
+  #ua-chat .ua-bubble ul{list-style:disc outside}
+  #ua-chat .ua-bubble ol{list-style:decimal outside}
+  #ua-chat .ua-bubble li{display:list-item;margin:.15rem 0;padding:0;font-size:inherit;line-height:1.45;font-weight:inherit;font-family:inherit;color:inherit;letter-spacing:inherit;text-transform:none}
+  #ua-chat .ua-bubble b{font-size:inherit;font-weight:600;font-family:inherit;color:inherit}
   .ua-hint{font-size:.78rem;color:#888;margin:0 0 .1rem}
   .ua-msg-me{align-self:flex-end;max-width:85%;background:var(--ua-o);color:#0a0a0a;border-radius:12px 12px 2px 12px;
     padding:.55rem .8rem;line-height:1.4;font-weight:500}
