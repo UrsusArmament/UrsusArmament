@@ -77,7 +77,8 @@
 
   var css = `
   #ua-chat-btn,#ua-chat{--ua-o:var(--accent,#C8A24A);--ua-o-text:var(--accent,#C8A24A)}
-  #ua-chat-btn.ua-light,#ua-chat.ua-light{--ua-o:#C98A1E;--ua-o-text:#9A6410}
+  #ua-chat-btn.ua-light{color:#fff;border-color:rgba(0,0,0,.35)}
+  #ua-chat-btn.ua-light .ua-q-ic{background:#fff}
   #ua-chat-btn{position:fixed;right:1.5rem;bottom:1.5rem;z-index:9998;display:flex;align-items:center;gap:.55rem;
     background:var(--ua-o);color:#0a0a0a;border:1px solid #0a0a0a;border-radius:999px;
     padding:.4rem .9rem .4rem .4rem;font:700 .8rem/1 inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
