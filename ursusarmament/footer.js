@@ -114,10 +114,6 @@
   #ua-chat-x{background:none;border:0;color:#aaa;font-size:1.3rem;line-height:1;cursor:pointer}
   #ua-chat-x:hover{color:#fff}
   #ua-chat-body{padding:1rem;overflow-y:auto;flex:1 1 auto;min-height:140px;display:flex;flex-direction:column;gap:.6rem}
-  #ua-chat-opts{flex:0 0 auto;max-height:42%;overflow-y:auto;padding:.7rem 1rem 1rem;border-top:1px solid #2a2a2a;
-    display:flex;flex-direction:column;gap:.4rem}
-  #ua-chat-opts .ua-q{font-size:.85rem;padding:.5rem .7rem}
-  .ua-nav{color:var(--ua-o-text);border-style:dashed}
   .ua-hint{font-size:.78rem;color:#888;margin:0 0 .1rem}
   .ua-msg-me{align-self:flex-end;max-width:85%;background:var(--ua-o);color:#0a0a0a;border-radius:12px 12px 2px 12px;
     padding:.55rem .8rem;line-height:1.4;font-weight:500}
@@ -142,10 +138,14 @@
   #ua-chat.ua-light .ua-q{background:#f4f4f4;color:#1a1a1a;border-color:#d0d0d0}
   #ua-chat.ua-light .ua-q:hover{border-color:var(--ua-o);color:#000;background:#fff}
   #ua-chat.ua-light .ua-bubble{background:#f4f4f4}
-  #ua-chat.ua-light #ua-chat-opts{border-top-color:#d6d6d6}
   #ua-chat.ua-light .ua-hint{color:#666}
   #ua-chat.ua-light .ua-typing i{background:#777}
   #ua-chat.ua-light .ua-bubble.me{border-left-color:#aaa;color:#555}
+  #ua-chat .ua-optset{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;max-width:92%}
+  #ua-chat .ua-optset .ua-q{text-align:right;background:transparent;color:var(--ua-o-text);border:1px solid var(--ua-o);
+    border-radius:12px 12px 2px 12px;padding:.5rem .8rem;font-size:.85rem;line-height:1.35}
+  #ua-chat .ua-optset .ua-q:hover{background:var(--ua-o);color:#0a0a0a;border-color:var(--ua-o)}
+  #ua-chat .ua-optset .ua-nav{border-style:dashed}
   @media print{#ua-chat-btn,#ua-chat{display:none!important}}`;
   var st = document.createElement('style');
   st.textContent = css;
@@ -162,7 +162,7 @@
   box.id = 'ua-chat';
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', 'Ursus Armament help');
-  box.innerHTML = '<div id="ua-chat-head"><div>URSUS <span>ARMAMENT</span></div><button id="ua-chat-x" type="button" aria-label="Close chat">&times;</button></div><div id="ua-chat-body" aria-live="polite"></div><div id="ua-chat-opts"></div>';
+  box.innerHTML = '<div id="ua-chat-head"><div>URSUS <span>ARMAMENT</span></div><button id="ua-chat-x" type="button" aria-label="Close chat">&times;</button></div><div id="ua-chat-body" aria-live="polite"></div>';
 
   document.body.appendChild(box);
   document.body.appendChild(btn);
@@ -196,9 +196,9 @@
   }
 
   var body = box.querySelector('#ua-chat-body');
-  var opts = box.querySelector('#ua-chat-opts');
   var cur = URSUS_FLOW;
   var stack = [];
+  var curSet = null;
   var started = false;
   var busy = false;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -214,22 +214,31 @@
     return d;
   }
 
-  function optBtn(label, cls, fn) {
+  function optBtn(set, label, cls, fn) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'ua-q' + (cls ? ' ' + cls : '');
     b.textContent = label;
     b.addEventListener('click', fn);
-    opts.appendChild(b);
+    set.appendChild(b);
   }
 
   function renderOpts() {
-    opts.innerHTML = '';
+    var set = document.createElement('div');
+    set.className = 'ua-optset';
     (cur.o || []).forEach(function (n) {
-      optBtn(n.t, '', function () { pick(n); });
+      optBtn(set, n.t, '', function () { pick(n); });
     });
-    if (stack.length) optBtn('\u2190 Back', 'ua-nav', goBack);
-    if (stack.length > 1) optBtn('Main menu', 'ua-nav', goMain);
+    if (stack.length) optBtn(set, '\u2190 Back', 'ua-nav', goBack);
+    if (stack.length > 1) optBtn(set, 'Main menu', 'ua-nav', goMain);
+    body.appendChild(set);
+    curSet = set;
+    toBottom();
+  }
+
+  function takeTurn(label) {
+    if (curSet) { curSet.remove(); curSet = null; }
+    addMsg('ua-msg-me', label, false);
   }
 
   function reply(html, after) {
@@ -245,7 +254,7 @@
   function pick(n) {
     if (busy) return;
     busy = true;
-    addMsg('ua-msg-me', n.t, false);
+    takeTurn(n.t);
     reply(n.r || PLACEHOLDER, function () {
       if (n.o) { stack.push(cur); cur = n; }
       renderOpts();
@@ -255,7 +264,7 @@
   function goBack() {
     if (busy) return;
     busy = true;
-    addMsg('ua-msg-me', 'Back', false);
+    takeTurn('Back');
     reply('Sure. What would you like to know?', function () {
       cur = stack.pop();
       renderOpts();
@@ -265,7 +274,7 @@
   function goMain() {
     if (busy) return;
     busy = true;
-    addMsg('ua-msg-me', 'Main menu', false);
+    takeTurn('Main menu');
     reply('Sure. How else can I help?', function () {
       stack = [];
       cur = URSUS_FLOW;
@@ -277,6 +286,7 @@
     body.innerHTML = '';
     stack = [];
     cur = URSUS_FLOW;
+    curSet = null;
     addMsg('ua-bubble', URSUS_FLOW.r, true);
     renderOpts();
   }
