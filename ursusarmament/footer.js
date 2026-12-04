@@ -34,6 +34,7 @@
         <li><a href="/ursusarmament/contact/">Contact</a></li>
         <li><a href="/ursusarmament/warranty/">Warranty</a></li>
         <li><a href="/ursusarmament/learnmore/">Learn More</a></li>
+        <li><a href="/ursusarmament/partnernetwork/">Partner Network</a></li>
       </ul>
     </div>
     <div class="footer-col">
