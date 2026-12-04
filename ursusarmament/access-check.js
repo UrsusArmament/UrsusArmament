@@ -223,9 +223,9 @@ document.body.appendChild(gateEl);
 });
 
 /* ── Region Check ──
-   Fails open: only a confirmed non-U.S. country code redirects. */
+   Fails closed: only a confirmed U.S. country code gets through. */
 const LOCATION_URL   = "https://ursus-location.ursus-generalcontracting.workers.dev";
-const LOOKUP_TIMEOUT = 4000; // ms
+const LOOKUP_TIMEOUT = 8000; // ms
 /* U.S. states and DC report "US"; territories have their own codes */
 const US_CODES       = ["US", "PR", "GU", "VI", "AS", "MP", "UM"];
 const RESTRICTED_URL = "/ursusarmament/accessrestriction/";
@@ -261,8 +261,7 @@ async function checkRegion() {
 
     /* XX = Cloudflare has no country data. T1 (Tor) fails the letter test. */
     if (typeof country !== "string" || !/^[A-Z]{2}$/.test(country) || country === "XX") {
-      console.warn("[Ursus Region] Country unknown (" + country + ") — failing open.");
-      return;
+      throw new Error("Country unknown (" + country + ")");
     }
 
     if (US_CODES.includes(country)) {
@@ -274,7 +273,9 @@ async function checkRegion() {
       window.location.href = RESTRICTED_URL;
     }
   } catch (e) {
-    console.warn("[Ursus Region] Lookup failed — failing open:", e);
+    clearStored("ursus_region");
+    console.warn("[Ursus Region] Lookup failed — redirecting:", e);
+    window.location.href = RESTRICTED_URL;
   } finally {
     clearTimeout(timer);
   }
