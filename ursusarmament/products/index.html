@@ -1713,7 +1713,7 @@ async function applyAvailability() {
     const compassEl = document.getElementById("cammenga-3h-status");
     if (compassEl) {
       if (data.compassQty > 0) {
-        compassEl.textContent = data.compassQty + " In Stock";
+        compassEl.textContent = data.compassQty > 10 ? "In Stock" : data.compassQty + " In Stock";
         compassEl.classList.add("available");
       } else {
         compassEl.classList.remove("available");
@@ -1730,7 +1730,7 @@ async function applyAvailability() {
     const compass27El = document.getElementById("cammenga-27-status");
     if (compass27El) {
       if (data.compass27Qty > 0) {
-        compass27El.textContent = data.compass27Qty + " In Stock";
+        compass27El.textContent = data.compass27Qty > 10 ? "In Stock" : data.compass27Qty + " In Stock";
         compass27El.classList.add("available");
       } else {
         compass27El.classList.remove("available");
