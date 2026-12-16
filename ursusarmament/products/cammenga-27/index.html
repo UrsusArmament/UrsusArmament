@@ -473,7 +473,7 @@ body {
       <strong>Illumination Note:</strong> The Model 27 uses phosphorescent (glow-in-the-dark) illumination rather than tritium. It must be "charged" by light exposure to glow and does not contain a radioactive source, so there is no long-term decay curve to account for.
     </div>
     <div class="product-price-row">
-      <div class="product-price">$37</div>
+      <div class="product-price" id="productPrice">$—</div>
       <div class="product-price-label">Per Unit<br>Free Shipping</div>
     </div>
     <div class="product-actions">
@@ -701,6 +701,7 @@ const storage = getStorage(app);
 
 const PRODUCT_DOC_ID = 'cammenga-27-compass';
 let _qtyAvailable = 0;
+let _price = null;
 
 /* ── Timestamp helper — mirrors the logic on the site-wide reviews page ──
    Reviews may have their date stored under "timestamp" or "timeStamp",
@@ -766,16 +767,22 @@ async function checkStock() {
   const btnEl    = document.getElementById('addToCartBtn');
   try {
     const snap = await getDoc(doc(db, "ursus-units", PRODUCT_DOC_ID));
-    _qtyAvailable = snap.exists() ? (snap.data()['quantity-available'] || 0) : 0;
+    const data = snap.exists() ? snap.data() : {};
+    _qtyAvailable = data['quantity-available'] || 0;
+    const p = Number(data.price);
+    _price = Number.isFinite(p) && p > 0 ? p : null;
   } catch (err) {
     console.error("Stock check error:", err);
     _qtyAvailable = 0;
+    _price = null;
   }
 
+  if (_price !== null) document.getElementById('productPrice').textContent = '$' + _price;
+
   if (_qtyAvailable > 0) {
-    statusEl.textContent = _qtyAvailable + ' In Stock';
+    statusEl.textContent = _qtyAvailable > 10 ? 'In Stock' : _qtyAvailable + ' In Stock';
     statusEl.className   = 'stock-status in-stock';
-    btnEl.disabled        = false;
+    btnEl.disabled        = _price === null;
   } else {
     statusEl.textContent = 'Out of Stock';
     statusEl.className   = 'stock-status out-of-stock';
@@ -785,12 +792,12 @@ async function checkStock() {
 checkStock();
 
 window.handleAddToCart = function() {
-  if (_qtyAvailable <= 0) return;
+  if (_qtyAvailable <= 0 || _price === null) return;
   const btn = document.getElementById('addToCartBtn');
   window.addToCart({
     id:      PRODUCT_DOC_ID,
     product: 'Cammenga Model 27 Compass',
-    price:   '37',
+    price:   String(_price),
     tier:    null,
     serial:  null
   }, btn);
