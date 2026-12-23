@@ -50,7 +50,7 @@
       <div class="footer-logo">URSUS <span>ARMAMENT</span><sup class="tm">™</sup></div>
       <img src="/ursusarmament/images/SDVOSB.png" alt="SBA Certified Service-Disabled Veteran-Owned Small Business" width="1210" height="1510" loading="lazy" style="display:block; width:100px; height:auto; flex:none;">
     </div>
-    <div class="footer-legal">2026 Ursus Works<sup class="tm">™</sup>. All rights reserved. | <a href="/ursusarmament/aboutus/#privacy-security" style="color:inherit; text-decoration:underline;">Privacy Policy</a> | <a href="/ursusarmament/terms/" style="color:inherit; text-decoration:underline;">Terms</a><br>The Ursus Works bear logo is a registered trademark, U.S. Reg. No. 8600954.</div>
+    <div class="footer-legal">2026 Ursus Works<sup class="tm">™</sup>. All rights reserved. | <a href="/ursusarmament/aboutus/#privacy-security" style="color:inherit; text-decoration:underline;">Privacy Policy</a> | <a href="/ursusarmament/terms/" style="color:inherit; text-decoration:underline;">Terms</a><span style="display:block; font-size:.8em;">The Ursus Works bear logo is a registered trademark, U.S. Reg. No. 8600954.</span></div>
   </div>
 </footer>`;
   document.currentScript.insertAdjacentHTML('beforebegin', html);
