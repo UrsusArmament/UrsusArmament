@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>1-6x SFP LPVO — Ursus Armament™</title>
@@ -50,88 +49,86 @@ body {
 
 .breadcrumb span { color: var(--accent); }
 
+.product-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 70vh; background: var(--dark); }
 
-  /* UNAVAILABLE BANNER */
-.unavail-banner {
-    background: color-mix(in srgb, var(--black) 97%, transparent);
-    border-bottom: 1px solid rgba(var(--accent-rgb),0.3);
-    padding: 0.75rem 3rem;
-    display: flex; align-items: center; justify-content: center; gap: 1.2rem;
+.product-visual {
+    position: relative; background: var(--surface); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
   }
 
-.unavail-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--accent); opacity: 0.7;
-    animation: pulse 2s ease-in-out infinite; flex-shrink: 0;
+.product-visual-bg {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(var(--accent-rgb),0.015) 30px, rgba(var(--accent-rgb),0.015) 31px);
+    pointer-events: none;
   }
 
-@keyframes pulse { 0%,100%{opacity:0.4;transform:scale(1)} 50%{opacity:1;transform:scale(1.25)} }
-
-.unavail-banner p { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
-
-.unavail-banner span { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; letter-spacing: 0.12em; color: var(--muted); font-weight: 400; text-transform: uppercase; }
-
-
-  /* HERO */
-.product-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 90vh; background: var(--dark); }
-
-.product-visual { position: relative; background: var(--surface); overflow: hidden; display: flex; flex-direction: column; align-items: stretch; }
-
-.product-badge { position: absolute; top: 2rem; left: 2rem; background: var(--surface2); color: var(--accent); font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.35rem 0.85rem; z-index: 2; border: 1px solid rgba(var(--accent-rgb),0.35); }
-
-.visual-main { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; min-height: 0; }
-
-.visual-main::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(var(--accent-rgb),0.015) 30px, rgba(var(--accent-rgb),0.015) 31px); pointer-events: none; }
-
-.visual-watermark { position: absolute; font-family: 'Bebas Neue', sans-serif; font-size: 12rem; letter-spacing: 0.04em; color: rgba(var(--text-rgb),0.03); user-select: none; pointer-events: none; white-space: nowrap; }
-
-#optic-main { width: 100%; height: 100%; object-fit: contain; position: relative; z-index: 1; }
-
-.visual-thumb-bar { width: 100%; background: var(--dark); border-top: 1px solid var(--border); padding: 1rem; display: flex; gap: 0.75rem; justify-content: center; align-items: center; flex-wrap: wrap; }
-
-.optic-thumb { width: 80px; height: 80px; cursor: pointer; border: 1px solid var(--border2); opacity: 0.6; box-sizing: border-box; flex-shrink: 0; overflow: hidden; transition: opacity 0.2s, border-color 0.2s; }
-
-.optic-thumb:hover { opacity: 1; }
-
-.optic-thumb.active { border: 2px solid var(--accent); opacity: 1; }
-
-.optic-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
-
-.thumb-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); opacity: 0.5; align-self: center; white-space: nowrap; width: 100%; text-align: center; margin-top: 0.25rem; }
+.product-visual-label {
+    position: relative; z-index: 1;
+    font-family: 'Bebas Neue', sans-serif; font-size: 6rem; letter-spacing: 0.08em;
+    color: rgba(var(--text-rgb),0.08); user-select: none; text-align: center;
+  }
 
 .product-info { padding: 4rem; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--border); }
 
-.product-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.6rem; }
+.product-tag {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.6rem;
+  }
 
 .product-tag::before { content: ''; display: block; width: 20px; height: 1px; background: var(--accent); }
 
-.product-name { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4rem, 7vw, 6.5rem); line-height: 0.9; letter-spacing: 0.04em; margin-bottom: 0.4rem; color: var(--text); }
+.product-name { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 6vw, 5rem); line-height: 0.95; letter-spacing: 0.04em; margin-bottom: 0.5rem; color: var(--text); }
 
-.product-tagline { font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+.product-subtitle { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 2rem; }
 
-.product-subtitle { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem; }
+.product-desc { font-size: 1.12rem; font-weight: 500; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; max-width: 480px; }
 
-.product-desc { font-size: 1.12rem; font-weight: 500; color: var(--muted); line-height: 1.8; margin-bottom: 2rem; max-width: 480px; }
+.disclaimer-box {
+    max-width: 480px; padding: 1rem 1.25rem; margin-bottom: 2rem;
+    background: rgba(var(--accent-rgb),0.06); border: 1px solid rgba(var(--accent-rgb),0.25);
+    border-left: 3px solid var(--accent);
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; letter-spacing: 0.02em;
+    color: var(--muted); line-height: 1.6;
+  }
 
-.product-price-row { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.disclaimer-box strong { color: var(--accent); }
 
-.unavail-price-block { display: flex; flex-direction: column; gap: 0.3rem; }
+.product-price-row { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
 
-.unavail-price-tag { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.08em; color: var(--muted); }
+.product-price { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; letter-spacing: 0.04em; color: var(--text); }
 
-.unavail-price-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); opacity: 0.6; }
+.product-price-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 
-.unavail-pill { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(var(--accent-rgb),0.08); border: 1px solid rgba(var(--accent-rgb),0.25); padding: 0.5rem 1rem; font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.product-actions { display: flex; gap: 1rem; margin-bottom: 2rem; align-items: center; }
 
-.product-actions { display: flex; gap: 1rem; margin-bottom: 2rem; }
+.btn-primary {
+    background: var(--accent); color: var(--black); font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.9rem 2.5rem; border: none; cursor: pointer; text-decoration: none;
+    display: inline-block; transition: background 0.2s, transform 0.15s; text-align: center;
+  }
 
-.btn-notify { background: transparent; color: var(--accent); font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.9rem 2.5rem; border: 1px solid var(--accent); cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.2s, color 0.2s; flex: 1; text-align: center; }
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
 
-.btn-notify:hover { background: rgba(var(--accent-rgb),0.1); }
+.btn-primary:disabled { background: var(--border2); color: var(--muted); cursor: not-allowed; transform: none; }
 
-.btn-ghost { background: transparent; color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.9rem 2rem; border: 1px solid var(--border2); cursor: pointer; text-decoration: none; display: inline-block; transition: border-color 0.2s, color 0.2s; }
+.btn-primary.added { background: var(--green); color: #fff; }
 
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.stock-status {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; display: flex; align-items: center; gap: 0.4rem;
+  }
+
+.stock-status::before { content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+
+.stock-status.in-stock { color: var(--green); }
+
+.stock-status.in-stock::before { background: var(--green); }
+
+.stock-status.out-of-stock { color: var(--red); }
+
+.stock-status.out-of-stock::before { background: var(--red); }
 
 .product-trust { display: flex; gap: 2rem; }
 
@@ -141,18 +138,16 @@ body {
 
 .trust-value { font-family: 'Barlow Condensed', sans-serif; font-size: 0.98rem; font-weight: 600; letter-spacing: 0.1em; color: var(--text); }
 
-.trust-value.tbd { color: var(--muted); font-style: italic; }
-
-
-  /* SHARED */
-.section-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.6rem; }
+.section-tag {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.6rem;
+  }
 
 .section-tag::before { content: ''; display: block; width: 20px; height: 1px; background: var(--accent); }
 
 .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem, 5vw, 4.2rem); letter-spacing: 0.04em; line-height: 1; color: var(--text); margin-bottom: 3.5rem; }
 
-
-  /* SPECS */
 .specs-section { background: var(--black); padding: 6rem 3rem; }
 
 .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); margin-bottom: 2px; }
@@ -163,62 +158,32 @@ body {
 
 .spec-name { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 
-.spec-value { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.08em; color: var(--text); }
+.spec-value { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.08em; color: var(--text); text-align: right; }
 
-.spec-value.tbd { color: var(--muted); font-style: italic; font-size: 0.98rem; }
+.cta-banner { background: var(--accent); padding: 4rem 3rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 
-.spec-note { margin-top: 2rem; padding: 1.25rem 1.75rem; background: var(--dark); border: 1px solid var(--border); border-left: 3px solid rgba(var(--accent-rgb),0.4); font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; letter-spacing: 0.08em; color: var(--muted); line-height: 1.6; }
+.cta-banner h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: 0.06em; color: var(--black); line-height: 1; }
 
+.cta-banner p { font-size: 1.12rem; color: var(--on-accent-soft); margin-top: 0.5rem; }
 
-  /* FEATURES */
-.features-section { background: var(--dark); padding: 6rem 3rem; }
+.btn-dark { background: var(--black); color: var(--accent); font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.9rem 2.5rem; border: none; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; transition: background 0.2s; }
 
-.features-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.btn-dark:hover { background: var(--surface); }
 
-.features-list { display: flex; flex-direction: column; gap: 2px; background: var(--border); }
+.review-cta-btn {
+    background: var(--surface); color: var(--text); font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 1.5rem 3.5rem; border: 2px solid var(--border2); border-radius: 6px;
+    cursor: pointer; transition: all 0.2s ease;
+  }
 
-.feature-item { background: var(--surface); padding: 2rem; position: relative; overflow: hidden; transition: background 0.2s; }
+.review-cta-btn:hover { background: var(--surface2); border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
 
-.feature-item:hover { background: var(--surface2); }
+.review-cta-btn:active { transform: translateY(0px); box-shadow: 0 5px 12px rgba(0,0,0,0.25); }
 
-.feature-item::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); opacity: 0; transition: opacity 0.2s; }
-
-.feature-item:hover::before { opacity: 1; }
-
-.feature-num { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: rgba(var(--accent-rgb),0.12); line-height: 1; position: absolute; top: 1rem; right: 1.5rem; }
-
-.feature-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
-
-.feature-desc { font-size: 0.98rem; color: var(--muted); line-height: 1.7; }
-
-.features-aside { position: sticky; top: 110px; }
-
-.features-aside p { font-size: 1.12rem; font-weight: 500; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
-
-.cert-row { display: flex; gap: 1.5px; background: var(--border); margin-top: 2rem; }
-
-.cert-item { flex: 1; background: var(--surface); padding: 1.25rem; text-align: center; }
-
-.cert-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.3rem; }
-
-.cert-value { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.06em; color: var(--accent); }
-
-
-  /* NOTIFY */
-.notify-section { background: var(--black); padding: 6rem 3rem; }
-.notify-inner { max-width: 780px; }
-.notify-desc { font-size: 1.12rem; font-weight: 500; color: var(--muted); line-height: 1.8; margin-bottom: 2.5rem; max-width: 560px; }
-
-  /* SIGNUP POPUP */
-#sib-container { background-color: var(--surface) !important; border-color: var(--border2) !important; max-width: 100% !important; }
-#sib-container .entry__label, #sib-container .sib-form-block p, #sib-container .entry__specification { color: var(--muted) !important; }
-#sib-container input { background-color: var(--dark) !important; color: var(--text) !important; border-color: var(--border2) !important; }
-.sib-form { background-color: transparent !important; }
-
-  /* REVIEWS */
 .reviews-section { background: var(--black); padding: 6rem 3rem; }
 
-.reviews-container { display: flex; flex-direction: column; gap: 2px; background: var(--border); }
+.reviews-container { max-height: 600px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; background: var(--border); }
 
 .review-card { background: var(--surface); padding: 2rem 2.5rem; display: flex; flex-direction: row; gap: 2.5rem; align-items: flex-start; border-left: 3px solid transparent; transition: background 0.2s, border-color 0.2s; width: 100%; }
 
@@ -232,9 +197,90 @@ body {
 
 .review-stars { font-size: 1.2rem; letter-spacing: 0.1em; color: var(--accent); }
 
-.review-stars-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.review-meta { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; }
 
-.review-product { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); opacity: 0.8; }
+.review-text { font-size: 1.12rem; color: var(--muted); line-height: 1.8; margin-top: 0.25rem; }
+
+.reviews-empty { padding: 2rem; text-align: center; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.15em; color: var(--muted); }
+
+.review-images { display: flex; flex-direction: column; gap: 0.5rem; flex-shrink: 0; width: 200px; }
+
+.review-img { width: 200px; height: 150px; object-fit: cover; cursor: pointer; border: 1px solid var(--border2); transition: opacity 0.2s, border-color 0.2s; display: block; }
+
+.review-img:hover { opacity: 0.85; border-color: var(--accent); }
+
+.review-reply {
+    margin-top: 1rem;
+    margin-left: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface2);
+    border-left: 2px solid var(--accent);
+  }
+
+.review-reply-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+.review-reply-logo {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 3px;
+  }
+
+.review-reply-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+.review-reply-text {
+    font-size: 0.98rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+.cart-toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--surface2); border: 1px solid var(--accent);
+    color: var(--text); padding: 1rem 1.5rem;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; letter-spacing: 0.05em;
+    z-index: 999; transform: translateY(100px); opacity: 0;
+    transition: transform 0.3s, opacity 0.3s; max-width: 320px; pointer-events: none;
+  }
+
+.cart-toast.show { transform: translateY(0); opacity: 1; }
+
+@media (max-width: 900px) {
+.product-hero { grid-template-columns: 1fr; }
+
+.product-visual { min-height: 40vw; }
+
+.product-info { padding: 3rem 1.5rem; border-left: none; border-top: 1px solid var(--border); }
+
+.specs-grid { grid-template-columns: 1fr; }
+
+.cta-banner { flex-direction: column; text-align: center; }
+
+.breadcrumb, .specs-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+
+@media (max-width: 600px) {
+.review-card { flex-direction: column; gap: 1.25rem; padding: 1.5rem; }
+
+.review-images { flex-direction: row; width: 100%; }
+
+.review-img { width: calc(50% - 0.25rem); height: 120px; }
+}
+
+.review-stars-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 
 .review-tags { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.4rem; }
 
@@ -245,73 +291,6 @@ body {
 .badge-field { border-color: rgba(var(--text-rgb),0.3); color: var(--text); background: rgba(var(--text-rgb),0.04); }
 
 .review-date { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
-
-.review-meta { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; }
-
-.review-text { font-size: 1.12rem; color: var(--muted); line-height: 1.8; margin-top: 0.25rem; }
-
-.review-images { display: flex; flex-direction: column; gap: 0.5rem; flex-shrink: 0; width: 200px; }
-
-.review-img { width: 200px; height: 150px; object-fit: cover; cursor: pointer; border: 1px solid var(--border2); transition: opacity 0.2s, border-color 0.2s; display: block; }
-
-.review-img:hover { opacity: 0.85; border-color: var(--accent); }
-
-.reviews-empty { padding: 2rem; text-align: center; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.15em; color: var(--muted); background: var(--surface); }
-
-
-  /* REVIEW CTA */
-.review-cta-btn {
-    background: var(--surface); color: var(--text); font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1.6rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-    padding: 1.5rem 3.5rem; border: 2px solid var(--border2); border-radius: 6px;
-    cursor: pointer; transition: all 0.2s ease;
-  }
-
-.review-cta-btn:hover { background: var(--surface2); border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-
-
-  /* CTA BANNER */
-.cta-banner { background: var(--surface); padding: 4rem 3rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-
-.cta-banner h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: 0.06em; color: var(--text); line-height: 1; }
-
-.cta-banner p { font-size: 1.12rem; color: var(--muted); margin-top: 0.5rem; }
-
-.btn-primary { background: var(--accent); color: var(--black); font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.9rem 2.5rem; border: none; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; transition: background 0.2s, transform 0.15s; }
-
-.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
-
-@media (max-width: 900px) {
-.product-hero { grid-template-columns: 1fr; }
-
-.product-visual { min-height: 50vw; }
-
-.product-info { padding: 3rem 1.5rem; border-left: none; border-top: 1px solid var(--border); }
-
-.specs-grid, .serial-card-body { grid-template-columns: 1fr; }
-
-.features-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-
-.features-aside { position: static; }
-
-.cta-banner { flex-direction: column; text-align: center; }
-
-.breadcrumb, .specs-section, .serial-section, .notify-section, .features-section, .reviews-section { padding-left: 1.5rem; padding-right: 1.5rem; }
-
-.notify-input-row, .serial-input-row { flex-direction: column; }
-
-.notify-input, .serial-input { border-right: 1px solid var(--border2); border-bottom: none; }
-
-.timeline-steps { flex-direction: column; }
-
-.unavail-banner { padding: 0.75rem 1.5rem; }
-
-.review-card { flex-direction: column; gap: 1.25rem; padding: 1.5rem; }
-
-.review-images { flex-direction: row; width: 100%; }
-
-.review-img { width: calc(50% - 0.25rem); height: 120px; }
-}
 
 
 /* ── Product page: rating summary ── */
@@ -355,126 +334,73 @@ body {
 
 
 
-
-/* ── Company reply ── */
-  .review-reply {
-    margin-top: 1rem;
-    margin-left: 1.5rem;
-    max-width: 68rem;
-    padding: 1rem 1.25rem;
-    background: var(--surface2);
-    border-left: 2px solid var(--accent);
-  }
-
-  .review-reply-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.4rem;
-  }
-
-  .review-reply-logo {
-    width: 2rem;
-    height: 2rem;
-    object-fit: contain;
-    flex-shrink: 0;
-    border-radius: 3px;
-  }
-
-  .review-reply-name {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(1.1rem, calc(12px + 0.45vw), 1.5rem);
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .review-reply-text {
-    font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem);
-    font-weight: 500;
-    max-width: 52em; /* keeps long reviews readable on wide screens */
-    color: var(--muted);
-    line-height: 1.7;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
-  }
-
-
 /* ── Larger screens ── */
-.breadcrumb, .unavail-banner p, .product-tag, .section-tag, .spec-name, .timeline-title, .nv-tldr-label { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
-.unavail-banner span, .unavail-price-sub, .unavail-pill, .product-badge, .thumb-tag { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem); }
-.product-name { font-size: clamp(4rem, 7vw, 10rem); }
-.product-tagline, .feature-title { font-size: clamp(1.1rem, calc(12px + 0.45vw), 1.5rem); }
-.product-subtitle { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.2rem); }
-.product-desc, .features-aside p, .notify-desc, .serial-desc, .resources-desc, .feature-desc, .resource-desc, .cta-banner p, .review-text, .feature-lock-text, .nv-section p { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); font-weight: 500; line-height: 1.7; }
-.nv-tldr li, .nv-section li { font-size: clamp(1.05rem, calc(12px + 0.4vw), 1.22rem); font-weight: 500; }
-.nv-jump-nav a { font-size: clamp(1.05rem, calc(12px + 0.4vw), 1.22rem); }
-.product-desc, .notify-desc, .serial-desc, .resources-desc { max-width: 36em; }
-.review-text { max-width: 52em; overflow-wrap: anywhere; }
-.unavail-price-tag { font-size: clamp(1.8rem, calc(1rem + 1vw), 2.6rem); }
-.btn-notify, .btn-ghost, .btn-primary, .notify-btn, .serial-btn { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.2rem); }
-.nv-info-btn { font-size: clamp(0.78rem, calc(7px + 0.4vw), 1.05rem); }
-.trust-label, .cert-label, .step-label, .serial-field-label, .serial-card-footer { font-size: clamp(0.78rem, calc(7px + 0.4vw), 1.05rem); }
-.trust-value, .step-name, .serial-field-value { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.25rem); }
-.spec-value { font-size: clamp(1.1rem, calc(12px + 0.4vw), 1.35rem); text-align: right; max-width: 62%; overflow-wrap: anywhere; }
+.breadcrumb, .product-tag, .section-tag, .spec-name, .config-step-label { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+.product-name { font-size: clamp(3.5rem, 6.5vw, 9rem); }
+.product-subtitle { font-size: clamp(1.1rem, calc(12px + 0.45vw), 1.5rem); }
+.product-desc, .review-text, .review-reply-text, .cta-banner p { font-size: clamp(1.12rem, calc(12.8px + 0.4vw), 1.3rem); font-weight: 500; line-height: 1.7; }
+.product-desc { max-width: 36em; }
+.review-text, .review-reply-text { max-width: 52em; overflow-wrap: anywhere; }
+.review-reply { max-width: 68rem; }
+.review-reply-text { white-space: pre-line; }
+.review-reply-name, .review-name { font-size: clamp(1.1rem, calc(12px + 0.45vw), 1.5rem); }
+.selector-label, .config-summary-label { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem); }
+.config-summary-label { min-width: 9.5em; }
+.config-summary-value { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.25rem); }
+.config-opt { font-size: clamp(0.95rem, calc(9.5px + 0.4vw), 1.25rem); }
+.config-opt .opt-qty { font-size: clamp(0.8rem, calc(7.5px + 0.4vw), 1.05rem); }
+.config-step-num { font-size: clamp(2rem, calc(1.2rem + 1vw), 2.8rem); }
+.qty-btn { width: clamp(32px, calc(24px + 0.8vw), 46px); height: clamp(32px, calc(24px + 0.8vw), 46px); }
+.qty-display { font-size: clamp(1.4rem, calc(0.8rem + 0.8vw), 2rem); }
+.btn-primary, .btn-ghost, .btn-dark { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.2rem); }
+.trust-label { font-size: clamp(0.78rem, calc(7px + 0.4vw), 1.05rem); }
+.trust-value { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.25rem); }
+.spec-value { font-size: clamp(1.1rem, calc(12px + 0.4vw), 1.35rem); max-width: 62%; overflow-wrap: anywhere; }
 .spec-item { gap: 1.25rem; }
-.spec-note, .notify-confirm, .serial-error { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.2rem); }
-.notify-input, .serial-input { font-size: clamp(1rem, calc(10px + 0.4vw), 1.2rem); min-width: 0; }
-.notify-caveat { font-size: clamp(0.82rem, calc(7.5px + 0.4vw), 1.05rem); }
-.cert-value { font-size: clamp(1.4rem, calc(0.8rem + 0.9vw), 2.1rem); }
-.feature-num { font-size: clamp(3rem, calc(2rem + 1.4vw), 4.2rem); }
-.resource-title { font-size: clamp(1.25rem, calc(13px + 0.5vw), 1.6rem); }
-.resource-meta { font-size: clamp(0.82rem, calc(7.5px + 0.4vw), 1.05rem); }
-.serial-card-id { font-size: clamp(1.8rem, calc(1rem + 1vw), 2.5rem); }
-.feature-lock-box { max-width: 30rem; }
-.feature-lock-title { font-size: clamp(1.6rem, calc(1rem + 0.8vw), 2.2rem); }
-.feature-lock-btn { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
-.rs-scope, .rs-count, .badge, .review-date, .review-product, .review-meta { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+.cart-toast { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.2rem); max-width: min(26rem, calc(100% - 2rem)); }
+.rs-scope, .rs-count, .badge, .review-date, .review-product { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
 .rs-row-label, .rs-row-count { font-size: clamp(0.96rem, calc(9px + 0.4vw), 1.2rem); width: 2.2em; }
-.review-name { font-size: clamp(1.1rem, calc(12px + 0.45vw), 1.5rem); }
 .review-stars { font-size: clamp(1.2rem, calc(13px + 0.5vw), 1.6rem); }
 .reviews-empty { font-size: clamp(1rem, calc(10px + 0.4vw), 1.25rem); }
+.reviews-container { max-height: max(600px, 70vh); }
+.reviews-container > * { flex-shrink: 0; }
 
-/* Watermark: 8% in dark, 15% in light */
-.visual-watermark { font-size: clamp(4.5rem, 11vw, 16rem); color: rgba(var(--text-rgb),0.08); }
-:root[data-theme="light"] .visual-watermark { color: rgba(var(--text-rgb),0.15); opacity: 1; }
+/* this page had no style for the product name line on review cards */
+.review-product { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); opacity: 0.8; }
+.disclaimer-box { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.2rem); max-width: 36em; }
+.stock-status { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.15rem); }
+.product-price { font-size: clamp(3rem, calc(1.8rem + 1.6vw), 4.2rem); }
+.product-price-label { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem); }
+@media (min-width: 1600px) { .lpvo-thumb { width: 120px !important; height: 120px !important; } }
+@media (max-width: 760px) { .product-actions, .product-price-row { flex-wrap: wrap; } }
+@media (max-width: 420px) { .lpvo-thumb { flex: 1 1 0 !important; min-width: 0; max-width: 80px; width: auto !important; height: auto !important; aspect-ratio: 1; } }
 
-/* Thermal info popup */
-.nv-modal-box { max-width: clamp(900px, 52vw, 1180px); }
-.nv-modal-header h2 { font-size: clamp(1.9rem, calc(1.1rem + 1vw), 2.6rem); }
-.nv-section h3 { font-size: clamp(1.25rem, calc(13px + 0.5vw), 1.6rem); }
+@media (max-width: 900px) { .reviews-section { padding-left: 1.5rem; padding-right: 1.5rem; } }
 
 /* Review form popup */
 #reviewModal > div { max-width: clamp(600px, 38vw, 760px) !important; }
 #reviewModal h2 { font-size: clamp(1.8rem, calc(1.1rem + 0.9vw), 2.5rem); }
 #reviewModal label { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem) !important; }
 #reviewModal input, #reviewModal select, #reviewModal textarea { font-size: clamp(1rem, calc(10px + 0.4vw), 1.2rem); max-width: 100%; min-width: 0; }
-#reviewModal #rv_submitBtn { font-size: clamp(0.95rem, calc(9.5px + 0.4vw), 1.2rem) !important; }
 #rv_msg, #reviewThankYou p { font-size: clamp(1rem, calc(10px + 0.4vw), 1.2rem) !important; }
 
 /* Wide screens: content capped at 1600px, backgrounds full width */
 @media (min-width: 901px) {
-  .breadcrumb, .unavail-banner, .specs-section, .serial-section, .resources-section, .features-section, .notify-section, .reviews-section, .cta-banner {
+  .breadcrumb, .variants-section, .specs-section, .cta-banner, .reviews-section {
     padding-left: max(3rem, calc((100% - 1600px) / 2));
     padding-right: max(3rem, calc((100% - 1600px) / 2));
   }
   .product-info { padding-right: max(4rem, calc((100vw - 1600px) / 2)); }
-  .product-badge { left: max(2rem, calc((100vw - 1600px) / 2)); }
-  .serial-inner, .resources-inner, .notify-inner { max-width: clamp(780px, 55vw, 1050px); }
 }
-@media (min-width: 901px) and (max-height: 1000px) {
-  /* a side column taller than the window must scroll with the page */
-  .features-aside { position: static; }
-}
-@media (min-width: 1200px) { .features-aside { top: 160px; } }
 @media (min-width: 1600px) {
   .section-title { font-size: clamp(4.2rem, 4vw, 6rem); }
   .cta-banner h2 { font-size: clamp(3.5rem, 3.2vw, 5rem); }
   .spec-item { padding: 2.25rem 2.5rem; gap: 2rem; }
-  .feature-item { padding: 2.5rem; }
-  .features-layout { gap: 7rem; }
-  .optic-thumb { width: 120px; height: 120px; }
+  .config-step { padding: 2.5rem 3rem; }
+  .config-summary-inner { padding: 2.5rem 3rem; }
+  .thumb { width: 120px; height: 120px; }
+  .style-chip-btn { width: 48px; height: 48px; }
+  .style-chip-btn svg { width: 100%; height: 100%; }
   .rs-left { min-width: 260px; }
   .rs-avg { font-size: clamp(5rem, 4vw, 6.5rem); }
   .stars-frac { font-size: 2rem; }
@@ -486,36 +412,33 @@ body {
 }
 
 /* Narrower screens */
-@media (max-width: 1200px) {
-  /* the info button sits under the "In Development" badge so they don't collide */
-  .nv-info-btn { top: 5rem; right: auto; left: 2rem; }
-}
 @media (max-width: 760px) {
-  .section-title { font-size: clamp(2rem, 9.5vw, 2.6rem); overflow-wrap: anywhere; }
+  .section-title { font-size: clamp(2rem, 9.5vw, 2.6rem); }
   .spec-item { flex-wrap: wrap; gap: 0.4rem 1rem; padding: 1.25rem; }
   .spec-value { max-width: 100%; text-align: left; }
   .cta-banner { padding-left: 1.5rem; padding-right: 1.5rem; }
-  .product-actions, .product-trust, .product-price-row, .cert-row, .serial-card-header { flex-wrap: wrap; gap: 1rem; }
-  .product-hero > *, .features-layout > *, .timeline-step, .resource-card, .serial-field { min-width: 0; }
-  .feature-item { padding: 1.5rem 1.25rem; }
-  .feature-title { padding-right: 3.5rem; }
+  .config-step, .config-summary-inner { padding: 1.5rem 1.25rem; }
+  .config-summary-label { min-width: 7.5em; }
+  .config-actions { flex-wrap: wrap; }
+  .btn-primary, .btn-ghost { white-space: normal; }
+  .product-trust { flex-wrap: wrap; gap: 1rem; }
+  .product-hero > * { min-width: 0; }
   .review-reply { margin-left: 0; }
-}
-@media (max-width: 600px) {
-  .nv-info-btn { top: 4rem; left: 1rem; right: auto; max-width: calc(100% - 2rem); }
-  .product-badge { left: 1rem; top: 1rem; }
-  .product-visual { padding-top: 6.5rem; }
+  .cart-toast { right: 1rem; bottom: 1rem; }
 }
 @media (max-width: 400px) {
   .review-cta-btn { font-size: 1.15rem; padding: 1.1rem 1rem; max-width: 100%; }
-  .unavail-banner { flex-wrap: wrap; text-align: center; }
-  .btn-notify { padding-left: 1rem; padding-right: 1rem; }
+  .config-opt { padding: 0.75rem 1rem; }
 }
+.color-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.color-row select { background: var(--surface); color: var(--text); border: 1px solid var(--border2); padding: 0.6rem 1.25rem; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.1em; }
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
 </head>
 <body>
+
+<div class="cart-toast" id="cartToast"></div>
 
 <script src="/ursusarmament/header.js"></script>
 
@@ -525,52 +448,46 @@ body {
   <span>1-6x SFP LPVO</span>
 </div>
 
-<div class="unavail-banner">
-  <div class="unavail-dot"></div>
-  <p id="bannerStatus">Currently Unavailable</p>
-  <span id="bannerNote">&nbsp;·&nbsp; Join the list for launch updates</span>
-</div>
-
 <!-- PRODUCT HERO -->
 <section class="product-hero">
-  <div class="product-visual">
-    <div class="product-badge" id="heroBadge">COMING SOON</div>
-    <div class="visual-main">
-      <div class="visual-watermark">1-6X</div>
-      <img id="optic-main" src="/ursusarmament/images/lpvoSFP16-1.jpg" alt="1-6x SFP LPVO, view 1" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%201%3C/text%3E%3C/svg%3E'"/>
+  <div class="product-visual" style="flex-direction:column; justify-content:flex-start; padding:0; gap:0;">
+    <div style="width:100%; flex:1; display:flex; align-items:center; justify-content:center; background:var(--surface); min-height:0; position:relative; overflow:hidden;">
+      <img id="lpvo-main" style="width:100%;height:100%;object-fit:contain;position:relative;z-index:1;" src="/ursusarmament/images/lpvoSFP16-1.jpg" alt="1-6x SFP LPVO, view 1" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%201%3C/text%3E%3C/svg%3E'"/>
     </div>
-    <div class="visual-thumb-bar">
-      <div class="optic-thumb active" onclick="opticSwap(this)">
-        <img src="/ursusarmament/images/lpvoSFP16-1.jpg" alt="1-6x SFP LPVO, view 1" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%201%3C/text%3E%3C/svg%3E'"/>
+    <div style="width:100%;background:var(--dark);border-top:1px solid var(--border);padding:1rem;display:flex;gap:0.75rem;justify-content:center;">
+      <div class="lpvo-thumb active" onclick="lpvoSwap(this)" style="width:80px;height:80px;cursor:pointer;border:2px solid var(--accent);box-sizing:border-box;flex-shrink:0;overflow:hidden;">
+        <img style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" src="/ursusarmament/images/lpvoSFP16-1.jpg" alt="1-6x SFP LPVO, view 1" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%201%3C/text%3E%3C/svg%3E'"/>
       </div>
-      <div class="optic-thumb" onclick="opticSwap(this)">
-        <img src="/ursusarmament/images/lpvoSFP16-2.jpg" alt="1-6x SFP LPVO, view 2" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%202%3C/text%3E%3C/svg%3E'"/>
+      <div class="lpvo-thumb" onclick="lpvoSwap(this)" style="width:80px;height:80px;cursor:pointer;opacity:0.6;border:1px solid var(--border2);box-sizing:border-box;flex-shrink:0;overflow:hidden;">
+        <img style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" src="/ursusarmament/images/lpvoSFP16-2.jpg" alt="1-6x SFP LPVO, view 2" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%202%3C/text%3E%3C/svg%3E'"/>
       </div>
-      <div class="optic-thumb" onclick="opticSwap(this)">
-        <img src="/ursusarmament/images/lpvoSFP16-3.jpg" alt="1-6x SFP LPVO, view 3" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%203%3C/text%3E%3C/svg%3E'"/>
+      <div class="lpvo-thumb" onclick="lpvoSwap(this)" style="width:80px;height:80px;cursor:pointer;opacity:0.6;border:1px solid var(--border2);box-sizing:border-box;flex-shrink:0;overflow:hidden;">
+        <img style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" src="/ursusarmament/images/lpvoSFP16-3.jpg" alt="1-6x SFP LPVO, view 3" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%203%3C/text%3E%3C/svg%3E'"/>
       </div>
-      <div class="optic-thumb" onclick="opticSwap(this)">
-        <img src="/ursusarmament/images/lpvoSFP16-4.jpg" alt="1-6x SFP LPVO, view 4" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%204%3C/text%3E%3C/svg%3E'"/>
+      <div class="lpvo-thumb" onclick="lpvoSwap(this)" style="width:80px;height:80px;cursor:pointer;opacity:0.6;border:1px solid var(--border2);box-sizing:border-box;flex-shrink:0;overflow:hidden;">
+        <img style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" src="/ursusarmament/images/lpvoSFP16-4.jpg" alt="1-6x SFP LPVO, view 4" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%204%3C/text%3E%3C/svg%3E'"/>
       </div>
     </div>
   </div>
-
   <div class="product-info">
     <div class="product-tag">Rifle Scope</div>
-    <h1 class="product-name">1-6X LPVO</h1>
-    <div class="product-tagline">Second Focal Plane</div>
-    <div class="product-subtitle">30mm Tube · 24mm Objective · Black or FDE</div>
+    <h1 class="product-name">1-6X SFP LPVO</h1>
+    <div class="product-subtitle">30mm Tube · 24mm Objective</div>
     <p class="product-desc">A low power variable optic with a true 1x for close work and 6x when you need to reach. The second focal plane reticle stays the same size at every magnification, with green illumination when you want it and a black reticle when it's off. Ring mounts and a CR2032 battery are included.</p>
     <div class="product-price-row">
-      <div class="unavail-price-tag" id="priceTag" style="display:none;"></div>
-      <div class="unavail-pill">
-        <div class="unavail-dot" style="width:6px;height:6px;"></div>
-        <span id="stockStatus">Currently Unavailable</span>
-      </div>
+      <div class="product-price" id="productPrice">$—</div>
+      <div class="product-price-label">Per Unit</div>
+    </div>
+    <div class="color-row">
+      <span class="trust-label">Color</span>
+      <select id="colorSelect">
+        <option value="Black">Black</option>
+        <option value="FDE">FDE</option>
+      </select>
     </div>
     <div class="product-actions">
-      <a href="#notify" class="btn-notify" id="notifyLink">Notify Me at Launch</a>
-      <a href="#specs" class="btn-ghost">View Specs</a>
+      <button class="btn-primary" id="addToCartBtn" onclick="handleAddToCart()" disabled>Add to Cart</button>
+      <span class="stock-status" id="stockStatus">Checking availability...</span>
     </div>
     <div class="product-trust">
       <div class="trust-item"><span class="trust-label">In the Box</span><span class="trust-value">Ring Mounts, CR2032</span></div>
@@ -601,25 +518,14 @@ body {
   </div>
 </section>
 
-<!-- NOTIFY -->
-<section class="notify-section" id="notify">
-  <div class="notify-inner">
-    <div class="section-tag">Availability Notification</div>
-    <h2 class="section-title" style="margin-bottom: 1rem;">GET NOTIFIED AT LAUNCH</h2>
-    <p class="notify-desc">This scope isn't available to order yet. Join the list and we'll let you know when it is.</p>
-    <button class="btn-primary" onclick="openModal()">Join the List</button>
-  </div>
-</section>
-
 <div class="cta-banner">
   <div>
     <h2>QUESTIONS ABOUT THIS SCOPE?</h2>
     <p>Our product specialists are available Monday–Friday, 8AM–6PM MST.</p>
   </div>
-  <a href="https://ursusworks.com/ursusarmament/contact" target="_blank" rel="noopener noreferrer" class="btn-primary">Contact Support</a>
+  <a href="https://ursusworks.com/ursusarmament/contact" target="_blank" rel="noopener noreferrer" class="btn-dark">Contact Support</a>
 </div>
 
-<!-- LEAVE REVIEW CTA -->
 <div style="display:flex; justify-content:center; padding: 3rem; background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
   <button class="review-cta-btn" onclick="openReviewModal()">Leave a Product Review</button>
 </div>
@@ -645,18 +551,13 @@ body {
       <div style="display:flex; flex-direction:column; gap:1rem;">
         <div style="display:flex; flex-direction:column; gap:0.3rem;">
           <label style="font-family:'Barlow Condensed',sans-serif; font-size:0.82rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Product</label>
-          <select id="rv_product" style="padding:0.75rem; background:var(--surface); color:var(--text); border:1px solid var(--border);">
-            <option value="">Select Product</option>
-            <option value="URSIX">URSIX™</option>
-            <option value="ROTS">R.O.T.S.™</option>
-            <option value="CALIDUS">CALIDUS™</option>
-            <option value="NEXIS">NEXIS™</option>
-            <option value="LPVO">1-6x SFP LPVO</option>
+          <select id="rv_product" required style="padding:0.75rem; background:var(--surface); color:var(--text); border:1px solid var(--border);">
+            <option value="LPVO" selected>1-6x SFP LPVO</option>
           </select>
         </div>
         <div style="display:flex; flex-direction:column; gap:0.3rem;">
           <label style="font-family:'Barlow Condensed',sans-serif; font-size:0.82rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Feedback Type</label>
-          <select id="rv_feedbackType" style="padding:0.75rem; background:var(--surface); color:var(--text); border:1px solid var(--border);">
+          <select id="rv_feedbackType" required style="padding:0.75rem; background:var(--surface); color:var(--text); border:1px solid var(--border);">
             <option value="">Select Type</option>
             <option value="Customer Purchase">Customer Purchase</option>
             <option value="Field Review">Field Review</option>
@@ -670,11 +571,11 @@ body {
         </div>
         <div style="display:flex; flex-direction:column; gap:0.3rem;">
           <label style="font-family:'Barlow Condensed',sans-serif; font-size:0.82rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">First Name</label>
-          <input id="rv_firstName" type="text" placeholder="Your First Name" style="padding:0.75rem; background:var(--surface); color:var(--text); border:1px solid var(--border);" />
+          <input id="rv_firstName" type="text" placeholder="Your First Name" required style="padding:0.75rem; background:var(--surface); color:var(--text); border:1px solid var(--border);" />
         </div>
         <div style="display:flex; flex-direction:column; gap:0.3rem;">
           <label style="font-family:'Barlow Condensed',sans-serif; font-size:0.82rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">State</label>
-          <select id="rv_state" style="padding:0.75rem; background:var(--surface); color:var(--text); border:1px solid var(--border);">
+          <select id="rv_state" required style="padding:0.75rem; background:var(--surface); color:var(--text); border:1px solid var(--border);">
             <option value="">Select State</option>
             <option value="XX">No State Disclosure</option>
             <option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option>
@@ -682,90 +583,102 @@ body {
         </div>
         <div style="display:flex; flex-direction:column; gap:0.3rem;">
           <label style="font-family:'Barlow Condensed',sans-serif; font-size:0.82rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Review</label>
-          <textarea id="rv_reviewText" rows="5" placeholder="Write your review here..." style="padding:0.75rem; background:var(--surface); color:var(--text); border:1px solid var(--border); font-family:'Barlow',sans-serif; resize:vertical;"></textarea>
+          <textarea id="rv_reviewText" rows="5" placeholder="Write your review here..." required style="padding:0.75rem; background:var(--surface); color:var(--text); border:1px solid var(--border); font-family:'Barlow',sans-serif; resize:vertical;"></textarea>
         </div>
         <div style="display:flex; flex-direction:column; gap:0.3rem;">
           <label style="font-family:'Barlow Condensed',sans-serif; font-size:0.82rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Photos (Optional — Max 2)</label>
-          <input id="rv_img1" type="file" accept="image/PNG,image/jpeg,image/webp" style="padding:0.5rem; background:var(--surface); border:1px solid var(--border); color:var(--muted);">
-          <input id="rv_img2" type="file" accept="image/PNG,image/jpeg,image/webp" style="padding:0.5rem; background:var(--surface); border:1px solid var(--border); color:var(--muted);">
+          <input id="rv_img1" type="file" accept="image/png,image/jpeg,image/webp" style="padding:0.5rem; background:var(--surface); border:1px solid var(--border); color:var(--muted);">
+          <input id="rv_img2" type="file" accept="image/png,image/jpeg,image/webp" style="padding:0.5rem; background:var(--surface); border:1px solid var(--border); color:var(--muted);">
         </div>
         <div id="rv_msg" style="font-size:0.95rem; min-height:1.2em;"></div>
-        <button id="rv_submitBtn" onclick="submitReview()" style="background:var(--accent); color:var(--black); font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; padding:0.9rem; border:none; cursor:pointer; margin-top:0.5rem;">Submit Review</button>
+        <button id="rv_submitBtn" onclick="submitReview()" class="btn-dark" style="margin-top:0.5rem;">Submit Review</button>
       </div>
     </div>
     <div id="reviewThankYou" style="display:none; text-align:center; padding: 2rem 0;">
       <h2 style="font-family:'Bebas Neue'; letter-spacing:0.06em; margin-bottom:0.75rem;">Thank You!</h2>
-      <p style="color:var(--muted);">Your review has been submitted and is pending approval.</p>
+      <p style="color:var(--muted);">Your review has been submitted and is pending approval. We appreciate your feedback.</p>
     </div>
   </div>
 </div>
 
-<!-- ── NEWSLETTER MODAL ── -->
-<div id="newsletterModal" style="display:none; position:fixed; inset:0; background:var(--overlay); z-index:9999; justify-content:center; align-items:center;">
-  <div style="position:relative; max-width:600px; width:90%;">
-    <button onclick="closeModal()" style="position:absolute; top:-40px; right:0; background:none; border:none; color:var(--text); font-size:24px; cursor:pointer;">✕</button>
-    <div class="sib-form" style="text-align:center; background-color:#EFF2F7;">
-      <div id="sib-form-container" class="sib-form-container">
-        <div id="sib-container" class="sib-container--large sib-container--vertical" style="text-align:center; background-color:rgba(255,255,255,1); max-width:540px; border-radius:3px; border-width:1px; border-color:#C0CCD9; border-style:solid;">
-          <form id="sib-form" method="POST" action="https://1ba63958.sibforms.com/serve/MUIFAAud21KrkC2NyS5mihBbHJcIJiloM4Y2UWi_gvGGsankrosXI7QdJjLqH10HnZAUODWt5KnMAYBrJA66jV2EksrLm8d-bYMPCXyzOTftZGonwKJ09PDWHZGfUfXLNqL4HtprAKtBhmYag-q8dO3r5-qX6-IBRDlS88ndnwgJ2nuvhTV9O2nsNXgxXIlMN9b1YCgokzGi0c2AqA==">
-            <div style="padding:8px 0;"><div class="sib-form-block" style="font-size:32px; text-align:left; font-weight:700; font-family:Helvetica,sans-serif; color:#0e0f0e;"><p>Newsletter</p></div></div>
-            <div style="padding:8px 0;"><div class="sib-form-block" style="font-size:16px; text-align:left; font-family:Helvetica,sans-serif; color:#3C4858;"><div class="sib-text-form-block"><p>Subscribe to our newsletter and stay updated.</p></div></div></div>
-            <div style="padding:8px 0;">
-              <div class="sib-input sib-form-block">
-                <div class="form__entry entry_block">
-                  <div class="form__label-row">
-                    <label class="entry__label" style="font-weight:700; text-align:left; font-size:16px; font-family:Helvetica,sans-serif; color:#3c4858;" for="EMAIL" data-required="*">Enter your email address to subscribe</label>
-                    <div class="entry__field"><input class="input" type="text" id="EMAIL" name="EMAIL" autocomplete="off" placeholder="EMAIL" data-required="true" required /></div>
-                  </div>
-                  <label class="entry__error entry__error--primary" style="font-size:16px; text-align:left; font-family:Helvetica,sans-serif; color:#661d1d; background-color:#ffeded; border-radius:3px; border-color:#ff4949;"></label>
-                  <label class="entry__specification" style="font-size:12px; text-align:left; font-family:Helvetica,sans-serif; color:#8390A4;">Provide your email address to subscribe. For e.g abc@xyz.com</label>
-                </div>
-              </div>
-            </div>
-            <div style="padding:8px 0;">
-              <div class="sib-form-block" style="text-align:left;">
-                <button class="sib-form-block__button sib-form-block__button-with-loader" style="font-size:16px; text-align:left; font-weight:700; font-family:Helvetica,sans-serif; color:#FFFFFF; background-color:#111112; border-radius:3px; border-width:0px;" form="sib-form" type="submit">
-                  SUBSCRIBE
-                </button>
-              </div>
-            </div>
-            <input type="text" name="email_address_check" value="" class="input--hidden">
-            <input type="hidden" name="locale" value="en">
-            <input type="hidden" name="html_type" value="simple">
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<!-- CART ENGINE -->
+<script>
+const CART_KEY = 'ursus_cart';
+
+function getCart() {
+  try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+  catch { return []; }
+}
+
+function saveCart(cart) {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  updateCartBadge();
+}
+
+function updateCartBadge() {
+  const cart  = getCart();
+  const count = cart.reduce((sum, i) => sum + (i.quantity || 1), 0);
+  const badge = document.getElementById('cartCount');
+  if (!badge) return;
+  if (count > 0) {
+    badge.textContent = count > 99 ? '99+' : count;
+    badge.classList.add('visible');
+  } else {
+    badge.classList.remove('visible');
+  }
+}
+
+window.addToCart = function(item, btnEl) {
+  const cart     = getCart();
+  const existing = cart.find(c => c.id === item.id && c.product === item.product);
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({ ...item, quantity: 1 });
+  }
+  saveCart(cart);
+  showToast(`${item.product} added to cart!`);
+
+  if (btnEl) {
+    const orig = btnEl.textContent;
+    btnEl.textContent = '✓ Added';
+    btnEl.classList.add('added');
+    setTimeout(() => {
+      btnEl.textContent = orig;
+      btnEl.classList.remove('added');
+    }, 2000);
+  }
+};
+
+function showToast(msg) {
+  const toast = document.getElementById('cartToast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+updateCartBadge();
+</script>
+
 <script src="/ursusarmament/access-check.js"></script>
 <script>
-
 function openReviewModal()  { document.getElementById("reviewModal").style.display = "flex"; }
 function closeReviewModal() { document.getElementById("reviewModal").style.display = "none"; }
 
-function openModal()  { document.getElementById('newsletterModal').style.display = 'flex'; }
-function closeModal() { document.getElementById('newsletterModal').style.display = 'none'; }
-
-function opticSwap(el) {
-  document.querySelectorAll('.optic-thumb').forEach(function (t) { t.classList.remove('active'); });
-  el.classList.add('active');
-  const picked = el.querySelector('img');
-  const main = document.getElementById('optic-main');
-  main.src = picked.getAttribute('src');
-  main.alt = picked.alt;
-}
-
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const href = a.getAttribute('href');
-    if (href === '#') return;
-    const t = document.querySelector(href);
-    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+window.lpvoSwap = function(el) {
+  document.querySelectorAll('.lpvo-thumb').forEach(function(t) {
+    t.classList.remove('active');
+    t.style.border  = '1px solid var(--border2)';
+    t.style.opacity = '0.6';
   });
-});
+  el.classList.add('active');
+  el.style.border  = '2px solid var(--accent)';
+  el.style.opacity = '1';
+  document.getElementById('lpvo-main').src = el.querySelector('img').src;
+};
 
-// Star rating
 let _starRating = 0;
 document.addEventListener("DOMContentLoaded", function () {
   const stars = document.querySelectorAll("#starRating span");
@@ -778,11 +691,10 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-<!-- FIREBASE + AUTH + FIRESTORE -->
+<!-- FIREBASE -->
 <script type="module">
 import { initializeApp }     from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, onAuthStateChanged }
-                             from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, addDoc, collection, query, where, getDocs, updateDoc }
                              from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL }
@@ -802,21 +714,14 @@ const auth    = getAuth(app);
 const db      = getFirestore(app);
 const storage = getStorage(app);
 
-onAuthStateChanged(auth, (user) => {
-  const navAuth = document.getElementById("navAuth");
-  if (!user) {
-    navAuth.innerHTML = `<a href="/ursusarmament/login/">Login</a>`;
-    return;
-  }
-  navAuth.innerHTML = `<a href="/ursusarmament/settings/">${user.email.split("@")[0]}</a>`;
-});
+const PRODUCT_DOC_ID = 'lpvoSFP16';
+let _qtyAvailable = 0;
+let _price = null;
 
-/* ── Timestamp helper ──
-   Reviews may have their date stored under either "timestamp" or "timeStamp",
+/* ── Timestamp helper — mirrors the logic on the site-wide reviews page ──
+   Reviews may have their date stored under "timestamp" or "timeStamp",
    and as either a Firestore Timestamp object or a plain string in the
-   Firestore-console export format, e.g. "Apr 1, 2019 at 2:43:00 PM UTC-8"
-   (month may be abbreviated or spelled out). Native Date parsing chokes on
-   the "at" and the bare "UTC-8" offset, so this parses it manually. */
+   Firestore-console export format, e.g. "Apr 1, 2019 at 2:43:00 PM UTC-8". */
 const MONTH_MAP = {
   jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2,
   apr: 3, april: 3, may: 4, jun: 5, june: 5, jul: 6, july: 6,
@@ -830,24 +735,17 @@ const FIRESTORE_STRING_RE =
 function parseFirestoreTimestampString(str) {
   const m = FIRESTORE_STRING_RE.exec(str.trim());
   if (!m) return NaN;
-
   const [, monthName, day, year, hourStr, minute, second, meridiem, offsetStr] = m;
   const monthIndex = MONTH_MAP[monthName.toLowerCase()];
   if (monthIndex === undefined) return NaN;
-
   let hour = parseInt(hourStr, 10) % 12;
   if (meridiem.toUpperCase() === "PM") hour += 12;
-
-  // Offset like "-8" or "-08:00" -> hours (with fractional minutes if present)
   const offsetMatch = /^([+-]\d+)(?::?(\d{2}))?$/.exec(offsetStr);
   let offsetHours = parseInt(offsetMatch[1], 10);
   if (offsetMatch[2]) {
     const offsetMinutes = parseInt(offsetMatch[2], 10) / 60;
     offsetHours += offsetHours < 0 ? -offsetMinutes : offsetMinutes;
   }
-
-  // Wall-clock time was recorded at UTC+offsetHours, so true UTC instant
-  // is the wall-clock value minus that offset.
   const wallClockUtcMs = Date.UTC(
     parseInt(year, 10), monthIndex, parseInt(day, 10),
     hour, parseInt(minute, 10), parseInt(second, 10)
@@ -855,25 +753,75 @@ function parseFirestoreTimestampString(str) {
   return wallClockUtcMs - offsetHours * 3600000;
 }
 
-/* Display date, e.g. "Apr 1, 2019". '' if missing/unparseable so we never show 1970. */
-function formatReviewDate(ms) {
-  if (!ms || ms < 946684800000) return '';
-  return new Date(ms).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-}
-
 function getReviewTimeMs(r) {
   const val = r.timestamp ?? r.timeStamp ?? r.TimeStamp;
   if (!val) return 0;
-
-  if (typeof val.toMillis === "function") return val.toMillis(); // Firestore Timestamp object
-
+  if (typeof val.toMillis === "function") return val.toMillis();
   if (typeof val === "string") {
     const parsed = parseFirestoreTimestampString(val);
     if (!isNaN(parsed)) return parsed;
   }
-
-  const fallback = new Date(val).getTime(); // last-resort generic parse
+  const fallback = new Date(val).getTime();
   return isNaN(fallback) ? 0 : fallback;
+}
+
+/* ── Nav auth ── */
+onAuthStateChanged(auth, (user) => {
+  const navAuth = document.getElementById("navAuth");
+  if (user) {
+    const emailPrefix = user.email.split("@")[0];
+    navAuth.innerHTML = `<a href="/ursusarmament/settings/">${emailPrefix}</a>`;
+  } else {
+    navAuth.innerHTML = `<a href="/ursusarmament/login/">Login</a>`;
+  }
+});
+
+/* ── Stock check ── */
+async function checkStock() {
+  const statusEl = document.getElementById('stockStatus');
+  const btnEl    = document.getElementById('addToCartBtn');
+  try {
+    const snap = await getDoc(doc(db, "ursus-units", PRODUCT_DOC_ID));
+    const data = snap.exists() ? snap.data() : {};
+    _qtyAvailable = Number(data.inStock) || 0;
+    const p = Number(data.price);
+    _price = Number.isFinite(p) && p > 0 ? p : null;
+  } catch (err) {
+    console.error("Stock check error:", err);
+    _qtyAvailable = 0;
+    _price = null;
+  }
+
+  if (_price !== null) document.getElementById('productPrice').textContent = '$' + _price.toFixed(2);
+
+  if (_qtyAvailable > 0) {
+    statusEl.textContent = _qtyAvailable > 10 ? 'In Stock' : _qtyAvailable + ' In Stock';
+    statusEl.className   = 'stock-status in-stock';
+    btnEl.disabled        = _price === null;
+  } else {
+    statusEl.textContent = 'Out of Stock';
+    statusEl.className   = 'stock-status out-of-stock';
+    btnEl.disabled        = true;
+  }
+}
+checkStock();
+
+window.handleAddToCart = function() {
+  if (_qtyAvailable <= 0 || _price === null) return;
+  const btn = document.getElementById('addToCartBtn');
+  window.addToCart({
+    id:      PRODUCT_DOC_ID,
+    product: `1-6x SFP LPVO (${document.getElementById('colorSelect').value})`,
+    price:   String(_price),
+    tier:    null,
+    serial:  null
+  }, btn);
+};
+
+/* Display date, e.g. "Apr 1, 2019". '' if missing/unparseable so we never show 1970. */
+function formatReviewDate(ms) {
+  if (!ms || ms < 946684800000) return '';
+  return new Date(ms).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 /* ── Reviews: product-scoped list + rating summary ──
@@ -886,12 +834,6 @@ function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
   ));
-}
-
-/* Append a superscript ™ to already-escaped text if it is exactly a trademarked product name */
-const TM_NAMES = ['R.O.T.S.', 'ROTS', 'URSIX', 'CALIDUS', 'NEXIS', 'AXION'];
-function withTM(safeHtml) {
-  return TM_NAMES.includes(safeHtml) ? safeHtml + '<sup class="tm">™</sup>' : safeHtml;
 }
 
 /* Only allow http(s) URLs for review photos */
@@ -934,7 +876,7 @@ function renderRatingSummary(reviews) {
 
   el.innerHTML = `
     <div class="rs-left">
-      <div class="rs-scope">${withTM(esc(REVIEW_PRODUCT_LABEL))}</div>
+      <div class="rs-scope">${esc(REVIEW_PRODUCT_LABEL)}</div>
       <div class="rs-avg">${avg.toFixed(1)}</div>
       <div class="stars-frac" aria-label="${avg.toFixed(1)} out of 5 stars">
         ★★★★★<span class="stars-fill" style="width:${pct.toFixed(1)}%">★★★★★</span>
@@ -1015,7 +957,7 @@ async function loadProductReviews() {
               ${dateStr ? `<div class="review-date">${esc(dateStr)}</div>` : ''}
             </div>
           </div>
-          ${r.productType ? `<div class="review-product">${withTM(esc(r.productType))}</div>` : ''}
+          ${r.productType ? `<div class="review-product">${esc(r.productType)}</div>` : ''}
           ${typeHtml ? `<div class="review-tags">${typeHtml}</div>` : ''}
           <div class="review-text">${esc(r.reviewText || '')}</div>
           ${replyHtml}
@@ -1038,47 +980,6 @@ document.getElementById('reviewsContainer').addEventListener('click', e => {
 
 loadProductReviews();
 
-/* ── Price and stock ── */
-async function loadStock() {
-  try {
-    const snap = await getDoc(doc(db, "ursus-units", "lpvoSFP16"));
-    if (!snap.exists()) return;
-    const { price, inStock } = snap.data();
-
-    if (Number(price) > 0) {
-      const tag = document.getElementById('priceTag');
-      tag.textContent = '$' + Number(price).toFixed(2);
-      tag.style.display = '';
-    }
-
-    if (Number(inStock) > 0) {
-      const label = Number(inStock) > 10 ? 'In Stock' : inStock + ' In Stock';
-      document.getElementById('stockStatus').textContent = label;
-      document.getElementById('bannerStatus').textContent = label;
-      document.getElementById('heroBadge').textContent = 'IN STOCK';
-      document.getElementById('bannerNote').style.display = 'none';
-      document.getElementById('notifyLink').style.display = 'none';
-      document.getElementById('notify').style.display = 'none';
-    }
-  } catch (err) {
-    console.error("Stock load error:", err);
-  }
-}
-loadStock();
-
-/* ── Image lightbox ── */
-window.openReviewImage = function(url) {
-  const lb = document.createElement("div");
-  lb.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:999999;display:flex;align-items:center;justify-content:center;cursor:pointer;";
-  const lbImg = document.createElement("img");
-  lbImg.src = url;
-  lbImg.style.cssText = "max-width:90vw;max-height:90vh;object-fit:contain;";
-  lb.appendChild(lbImg);
-  lb.onclick = () => document.body.removeChild(lb);
-  document.body.appendChild(lb);
-};
-
-/* ── Upload helper ── */
 function uploadReviewImage(file, path) {
   return new Promise((resolve, reject) => {
     const ref  = storageRef(storage, path);
@@ -1090,10 +991,9 @@ function uploadReviewImage(file, path) {
   });
 }
 
-/* ── Submit review ── */
 window.submitReview = async function() {
-  const msg  = document.getElementById("rv_msg");
-  const btn  = document.getElementById("rv_submitBtn");
+  const msg    = document.getElementById("rv_msg");
+  const btn    = document.getElementById("rv_submitBtn");
   const productType  = document.getElementById("rv_product").value;
   const feedbackType = document.getElementById("rv_feedbackType").value;
   const firstName    = document.getElementById("rv_firstName").value.trim();
@@ -1102,14 +1002,16 @@ window.submitReview = async function() {
   const img1File     = document.getElementById("rv_img1").files[0];
   const img2File     = document.getElementById("rv_img2").files[0];
 
-  if (!productType)      { msg.style.color="var(--warn-text)"; msg.textContent="Please select a product."; return; }
-  if (!feedbackType)     { msg.style.color="var(--warn-text)"; msg.textContent="Please select a feedback type."; return; }
-  if (_starRating === 0) { msg.style.color="var(--warn-text)"; msg.textContent="Please select a star rating."; return; }
-  if (!firstName)        { msg.style.color="var(--warn-text)"; msg.textContent="Please enter your first name."; return; }
-  if (!state)            { msg.style.color="var(--warn-text)"; msg.textContent="Please select your state."; return; }
-  if (!reviewText)       { msg.style.color="var(--warn-text)"; msg.textContent="Please write your review."; return; }
+  if (!productType)       { msg.style.color = "var(--warn-text)"; msg.textContent = "Please select a product."; return; }
+  if (!feedbackType)      { msg.style.color = "var(--warn-text)"; msg.textContent = "Please select a feedback type."; return; }
+  if (_starRating === 0)  { msg.style.color = "var(--warn-text)"; msg.textContent = "Please select a star rating."; return; }
+  if (!firstName)         { msg.style.color = "var(--warn-text)"; msg.textContent = "Please enter your first name."; return; }
+  if (!state)             { msg.style.color = "var(--warn-text)"; msg.textContent = "Please select your state."; return; }
+  if (!reviewText)        { msg.style.color = "var(--warn-text)"; msg.textContent = "Please write your review."; return; }
 
-  btn.disabled = true; btn.textContent = "Submitting..."; msg.textContent = "";
+  btn.disabled    = true;
+  btn.textContent = "Submitting...";
+  msg.textContent = "";
 
   try {
     const reviewRef = await addDoc(collection(db, "ursus-reviews"), {
@@ -1127,29 +1029,31 @@ window.submitReview = async function() {
     if (img2File) {
       img2_url = await uploadReviewImage(img2File, `ursus-reviews/${docId}/img2.${img2File.name.split('.').pop()}`);
     }
-    if (img1_url || img2_url) await updateDoc(reviewRef, { img1_url, img2_url });
+    if (img1_url || img2_url) {
+      await updateDoc(reviewRef, { img1_url, img2_url });
+    }
     document.getElementById("reviewFormContainer").style.display = "none";
     document.getElementById("reviewThankYou").style.display      = "block";
   } catch (err) {
     console.error("Review submit error:", err);
     msg.style.color = "var(--warn-text)";
     msg.textContent = "Submission failed. Please try again.";
-    btn.disabled = false; btn.textContent = "Submit Review";
+    btn.disabled    = false;
+    btn.textContent = "Submit Review";
   }
 };
+
+window.openReviewImage = function(url) {
+  const lb = document.createElement("div");
+  lb.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:999999;display:flex;align-items:center;justify-content:center;cursor:pointer;";
+  const lbImg = document.createElement("img");
+  lbImg.src = url;
+  lbImg.style.cssText = "max-width:90vw;max-height:90vh;object-fit:contain;";
+  lb.appendChild(lbImg);
+  lb.onclick = () => document.body.removeChild(lb);
+  document.body.appendChild(lb);
+};
 </script>
-<script>
-function updateCartBadge() {
-  try {
-    const cart  = JSON.parse(localStorage.getItem('ursus_cart')) || [];
-    const count = cart.reduce((sum, i) => sum + (i.quantity || 1), 0);
-    const badge = document.getElementById('cartCount');
-    if (!badge) return;
-    if (count > 0) { badge.textContent = count > 99 ? '99+' : count; badge.classList.add('visible'); }
-    else { badge.classList.remove('visible'); }
-  } catch {}
-}
-updateCartBadge();
-</script>
+
 </body>
 </html>
