@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>1-6x SFP LPVO — Ursus Armament™</title>
+<title>UW-1 Red Dot — Ursus Armament™</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ursusarmament/chrome.css">
@@ -371,9 +371,9 @@ body {
 .stock-status { font-size: clamp(0.9rem, calc(9px + 0.4vw), 1.15rem); }
 .product-price { font-size: clamp(3rem, calc(1.8rem + 1.6vw), 4.2rem); }
 .product-price-label { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem); }
-@media (min-width: 1600px) { .lpvo-thumb { width: 120px !important; height: 120px !important; } }
+@media (min-width: 1600px) { .uw1-thumb { width: 120px !important; height: 120px !important; } }
 @media (max-width: 760px) { .product-actions, .product-price-row { flex-wrap: wrap; } }
-@media (max-width: 420px) { .lpvo-thumb { flex: 1 1 0 !important; min-width: 0; max-width: 80px; width: auto !important; height: auto !important; aspect-ratio: 1; } }
+@media (max-width: 420px) { .uw1-thumb { flex: 1 1 0 !important; min-width: 0; max-width: 80px; width: auto !important; height: auto !important; aspect-ratio: 1; } }
 
 @media (max-width: 900px) { .reviews-section { padding-left: 1.5rem; padding-right: 1.5rem; } }
 
@@ -542,105 +542,45 @@ body {
 <div class="breadcrumb">
   <a href="/ursusarmament">Home</a><span>›</span>
   <a href="/ursusarmament/products">Products</a><span>›</span>
-  <span>1-6x SFP LPVO</span>
+  <span>UW-1 Red Dot</span>
 </div>
 
 <!-- PRODUCT HERO -->
 <section class="product-hero">
   <div class="product-visual" style="flex-direction:column; justify-content:flex-start; padding:0; gap:0;">
     <div style="width:100%; flex:1; display:flex; align-items:center; justify-content:center; background:var(--surface); min-height:0; position:relative; overflow:hidden;">
-      <img id="lpvo-main" style="width:100%;height:100%;object-fit:contain;position:relative;z-index:1;" src="/ursusarmament/images/lpvoSFP16-1.jpg" alt="1-6x SFP LPVO, view 1" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%201%3C/text%3E%3C/svg%3E'"/>
+      <img id="uw1-main" style="width:100%;height:100%;object-fit:contain;position:relative;z-index:1;" src="/ursusarmament/images/UW1-1.jpg" alt="UW-1 Red Dot, view 1" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%201%3C/text%3E%3C/svg%3E'"/>
     </div>
     <div style="width:100%;background:var(--dark);border-top:1px solid var(--border);padding:1rem;display:flex;gap:0.75rem;justify-content:center;">
-      <div class="lpvo-thumb active" onclick="lpvoSwap(this)" style="width:80px;height:80px;cursor:pointer;border:2px solid var(--accent);box-sizing:border-box;flex-shrink:0;overflow:hidden;">
-        <img style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" src="/ursusarmament/images/lpvoSFP16-1.jpg" alt="1-6x SFP LPVO, view 1" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%201%3C/text%3E%3C/svg%3E'"/>
+      <div class="uw1-thumb active" onclick="uw1Swap(this)" style="width:80px;height:80px;cursor:pointer;border:2px solid var(--accent);box-sizing:border-box;flex-shrink:0;overflow:hidden;">
+        <img style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" src="/ursusarmament/images/UW1-1.jpg" alt="UW-1 Red Dot, view 1" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%201%3C/text%3E%3C/svg%3E'"/>
       </div>
-      <div class="lpvo-thumb" onclick="lpvoSwap(this)" style="width:80px;height:80px;cursor:pointer;opacity:0.6;border:1px solid var(--border2);box-sizing:border-box;flex-shrink:0;overflow:hidden;">
-        <img style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" src="/ursusarmament/images/lpvoSFP16-2.jpg" alt="1-6x SFP LPVO, view 2" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%202%3C/text%3E%3C/svg%3E'"/>
+      <div class="uw1-thumb" onclick="uw1Swap(this)" style="width:80px;height:80px;cursor:pointer;opacity:0.6;border:1px solid var(--border2);box-sizing:border-box;flex-shrink:0;overflow:hidden;">
+        <img style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" src="/ursusarmament/images/UW1-2.jpg" alt="UW-1 Red Dot, view 2" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%202%3C/text%3E%3C/svg%3E'"/>
       </div>
-      <div class="lpvo-thumb" onclick="lpvoSwap(this)" style="width:80px;height:80px;cursor:pointer;opacity:0.6;border:1px solid var(--border2);box-sizing:border-box;flex-shrink:0;overflow:hidden;">
-        <img style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" src="/ursusarmament/images/lpvoSFP16-3.jpg" alt="1-6x SFP LPVO, view 3" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%203%3C/text%3E%3C/svg%3E'"/>
+      <div class="uw1-thumb" onclick="uw1Swap(this)" style="width:80px;height:80px;cursor:pointer;opacity:0.6;border:1px solid var(--border2);box-sizing:border-box;flex-shrink:0;overflow:hidden;">
+        <img style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" src="/ursusarmament/images/UW1-3.jpg" alt="UW-1 Red Dot, view 3" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%203%3C/text%3E%3C/svg%3E'"/>
       </div>
-      <div class="lpvo-thumb" onclick="lpvoSwap(this)" style="width:80px;height:80px;cursor:pointer;opacity:0.6;border:1px solid var(--border2);box-sizing:border-box;flex-shrink:0;overflow:hidden;">
-        <img style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" src="/ursusarmament/images/lpvoSFP16-4.jpg" alt="1-6x SFP LPVO, view 4" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%204%3C/text%3E%3C/svg%3E'"/>
+      <div class="uw1-thumb" onclick="uw1Swap(this)" style="width:80px;height:80px;cursor:pointer;opacity:0.6;border:1px solid var(--border2);box-sizing:border-box;flex-shrink:0;overflow:hidden;">
+        <img style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;" src="/ursusarmament/images/UW1-4.jpg" alt="UW-1 Red Dot, view 4" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%204%3C/text%3E%3C/svg%3E'"/>
       </div>
     </div>
   </div>
   <div class="product-info">
-    <div class="product-tag">Rifle Scope</div>
-    <h1 class="product-name">1-6X SFP LPVO</h1>
-    <div class="product-subtitle">30mm Tube · 24mm Objective</div>
-    <p class="product-desc">A low power variable optic with a true 1x for close work and 6x when you need to reach. The second focal plane reticle stays the same size at every magnification, with red or green illumination when you want it and a black reticle when it's off. Ring mounts and a CR2032 battery are included.</p>
+    <div class="product-tag">Red Dot Sight</div>
+    <h1 class="product-name">UW-1 RED DOT</h1>
+    <div class="product-subtitle">1x · 22mm Objective</div>
+    <p class="product-desc">A 1x red dot for fast, clear aiming at close to medium range. Aluminum alloy body rated IP67 and 1000G shockproof, with shake awake and both high and low mounts.</p>
     <div class="product-price-row">
       <div class="product-price" id="productPrice">$—</div>
       <div class="product-price-label">Per Unit</div>
     </div>
-    <div class="selector-block">
-      <span class="selector-label">
-        Color
-        <span class="selector-label-selected" id="selectedColor">Black</span>
-      </span>
-      <div class="style-chips">
-        <button class="style-chip-btn active" data-label="Black" aria-label="Black" onclick="selectColor(0)">
-          <svg viewBox="0 0 52 52" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="52" height="52" fill="#0a0a08"/></svg>
-        </button>
-        <button class="style-chip-btn" data-label="FDE" aria-label="FDE" onclick="selectColor(1)">
-          <svg viewBox="0 0 52 52" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="52" height="52" fill="#86643a"/></svg>
-        </button>
-      </div>
-    </div>
     <div class="product-actions">
-      <a href="#variants" class="btn-primary">Select Options</a>
+      <button class="btn-primary" id="addToCartBtn" onclick="handleAddToCart()" disabled>Add to Cart</button>
       <span class="stock-status" id="stockStatus">Checking availability...</span>
     </div>
     <div class="product-trust">
-      <div class="trust-item"><span class="trust-label">In the Box</span><span class="trust-value">Ursus Works 1-6x SFP LPVO, Ring Mounts, CR2032</span></div>
-      <div class="trust-item"><span class="trust-label">Warranty</span><span class="trust-value">2 Years</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="variants-section" id="variants">
-  <div class="section-tag">Choose Your Configuration</div>
-  <h2 class="section-title">SELECT VARIANT</h2>
-
-  <div class="configurator">
-    <div class="config-step active">
-      <div class="config-step-header">
-        <span class="config-step-num">01</span>
-        <span class="config-step-label">Color</span>
-      </div>
-      <div class="config-options">
-        <button class="config-opt" id="opt-0" onclick="selectColor(0)" disabled>Black <span class="opt-qty">checking</span></button>
-        <button class="config-opt" id="opt-1" onclick="selectColor(1)" disabled>FDE <span class="opt-qty">checking</span></button>
-      </div>
-    </div>
-
-    <div class="config-summary" id="config-summary">
-      <div class="config-summary-inner">
-        <div class="config-summary-details">
-          <div class="config-summary-row">
-            <span class="config-summary-label">Configuration</span>
-            <span class="config-summary-value" id="summary-config">—</span>
-          </div>
-          <div class="config-summary-row">
-            <span class="config-summary-label">Price</span>
-            <span class="config-summary-value" id="summary-price">—</span>
-          </div>
-          <div class="config-summary-row">
-            <span class="config-summary-label">Available</span>
-            <span class="config-summary-value" id="summary-qty">—</span>
-          </div>
-        </div>
-        <div class="config-actions">
-          <div class="qty-row">
-            <button class="qty-btn" onclick="changeQty(-1)">−</button>
-            <span class="qty-display" id="config-qty-display">1</span>
-            <button class="qty-btn" onclick="changeQty(1)">+</button>
-          </div>
-          <button class="btn-primary" id="addToCartBtn" onclick="handleAddToCart()" disabled>Add to Cart</button>
-        </div>
-      </div>
+      <div class="trust-item"><span class="trust-label">In the Box</span><span class="trust-value">Ursus Works UW-1 Red Dot, High and Low Mounts</span></div>
     </div>
   </div>
 </section>
@@ -650,26 +590,24 @@ body {
   <div class="section-tag">Technical Data</div>
   <h2 class="section-title">SPECIFICATIONS</h2>
   <div class="specs-grid">
-    <div class="spec-item"><span class="spec-name">Magnification</span><span class="spec-value">1-6x</span></div>
-    <div class="spec-item"><span class="spec-name">Focal Plane</span><span class="spec-value">Second (SFP)</span></div>
-    <div class="spec-item"><span class="spec-name">Objective Lens</span><span class="spec-value">24mm</span></div>
-    <div class="spec-item"><span class="spec-name">Tube Diameter</span><span class="spec-value">30mm</span></div>
-    <div class="spec-item"><span class="spec-name">Field of View</span><span class="spec-value">109.2 – 18.2 ft @ 100 yd</span></div>
-    <div class="spec-item"><span class="spec-name">Eye Relief</span><span class="spec-value">110 – 76mm</span></div>
-    <div class="spec-item"><span class="spec-name">Reticle Illumination</span><span class="spec-value">Red / Green / Off (black)</span></div>
-    <div class="spec-item"><span class="spec-name">Battery</span><span class="spec-value">CR2032 (included)</span></div>
+    <div class="spec-item"><span class="spec-name">Magnification</span><span class="spec-value">1x</span></div>
+    <div class="spec-item"><span class="spec-name">Objective Lens</span><span class="spec-value">22mm (0.87 in)</span></div>
+    <div class="spec-item"><span class="spec-name">Reticle</span><span class="spec-value">Red Dot</span></div>
     <div class="spec-item"><span class="spec-name">Lens Coating</span><span class="spec-value">Fully Multi-Coated</span></div>
-    <div class="spec-item"><span class="spec-name">Material</span><span class="spec-value">6061 Aluminum</span></div>
-    <div class="spec-item"><span class="spec-name">Protection</span><span class="spec-value">IPX5 Water Resistant, 1000G Shockproof</span></div>
-    <div class="spec-item"><span class="spec-name">Color</span><span class="spec-value">Black or FDE</span></div>
-    <div class="spec-item"><span class="spec-name">Mounts</span><span class="spec-value">Ring mounts (included)</span></div>
-    <div class="spec-item"><span class="spec-name">Warranty</span><span class="spec-value">2 Years</span></div>
+    <div class="spec-item"><span class="spec-name">Weight</span><span class="spec-value">158.6 g (5.59 oz)</span></div>
+    <div class="spec-item"><span class="spec-name">Material</span><span class="spec-value">Aluminum Alloy</span></div>
+    <div class="spec-item"><span class="spec-name">Waterproof</span><span class="spec-value">IP67, 1 meter</span></div>
+    <div class="spec-item"><span class="spec-name">Shockproof</span><span class="spec-value">1000G</span></div>
+    <div class="spec-item"><span class="spec-name">Shake Awake</span><span class="spec-value">60 minutes</span></div>
+    <div class="spec-item"><span class="spec-name">Battery</span><span class="spec-value">CR2032</span></div>
+    <div class="spec-item"><span class="spec-name">Mounts</span><span class="spec-value">High and low, 20mm (included)</span></div>
+    <div class="spec-item"><span class="spec-name">Color</span><span class="spec-value">Black</span></div>
   </div>
 </section>
 
 <div class="cta-banner">
   <div>
-    <h2>QUESTIONS ABOUT THIS SCOPE?</h2>
+    <h2>QUESTIONS ABOUT THIS SIGHT?</h2>
     <p>Our product specialists are available Monday–Friday, 8AM–6PM MST.</p>
   </div>
   <a href="https://ursusworks.com/ursusarmament/contact" target="_blank" rel="noopener noreferrer" class="btn-dark">Contact Support</a>
@@ -701,7 +639,7 @@ body {
         <div style="display:flex; flex-direction:column; gap:0.3rem;">
           <label style="font-family:'Barlow Condensed',sans-serif; font-size:0.82rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Product</label>
           <select id="rv_product" required style="padding:0.75rem; background:var(--surface); color:var(--text); border:1px solid var(--border);">
-            <option value="LPVO" selected>1-6x SFP LPVO</option>
+            <option value="UW1" selected>UW-1 Red Dot</option>
           </select>
         </div>
         <div style="display:flex; flex-direction:column; gap:0.3rem;">
@@ -818,87 +756,34 @@ updateCartBadge();
 function openReviewModal()  { document.getElementById("reviewModal").style.display = "flex"; }
 function closeReviewModal() { document.getElementById("reviewModal").style.display = "none"; }
 
-// photos 1-2 are black, 3-4 are FDE
-const COLORS = ['Black', 'FDE'];
-
-// price and counts are filled in once Firestore answers
-let _color = 0;
-let _stock = null;
+// price and count are filled in once Firestore answers
+let _stock = 0;
 let _price = null;
-let _qty = 1;
 
-function showColor(index) {
-  _color = index;
-  _qty = 1;
-  document.getElementById('selectedColor').textContent = COLORS[index];
-  document.querySelectorAll('.style-chip-btn').forEach((c, i) => c.classList.toggle('active', i === index));
-  renderStock();
-}
-
-function renderStock() {
-  if (!_stock) return;
-  const price = _price === null ? '—' : '$' + _price.toFixed(2);
-  const count = _stock[_color];
-
-  document.getElementById('productPrice').textContent = price;
-
+window.setStock = function(count, price) {
+  _stock = count;
+  _price = price;
+  document.getElementById('productPrice').textContent = price === null ? '—' : '$' + price.toFixed(2);
   const status = document.getElementById('stockStatus');
   status.textContent = count > 10 ? 'In Stock' : count > 0 ? count + ' In Stock' : 'Out of Stock';
   status.className = 'stock-status ' + (count > 0 ? 'in-stock' : 'out-of-stock');
-
-  COLORS.forEach((name, i) => {
-    const opt = document.getElementById('opt-' + i);
-    const label = opt.querySelector('.opt-qty');
-    opt.disabled = _stock[i] === 0;
-    opt.classList.toggle('selected', i === _color && _stock[i] > 0);
-    label.textContent = _stock[i] > 0 ? _stock[i] + ' avail' : 'out of stock';
-    label.classList.toggle('out', _stock[i] === 0);
-  });
-
-  document.getElementById('config-summary').classList.toggle('ready', count > 0);
-  document.getElementById('summary-config').textContent = COLORS[_color];
-  document.getElementById('summary-price').textContent = _price === null ? '—' : price + ' per unit';
-  document.getElementById('summary-qty').textContent = count + ' unit' + (count === 1 ? '' : 's');
-  document.getElementById('config-qty-display').textContent = _qty;
-  document.getElementById('addToCartBtn').disabled = count === 0 || _price === null;
-}
-
-window.setStock = function(counts, price) {
-  _stock = counts;
-  _price = price;
-  // open on a colour that can actually be bought
-  if (counts[_color] === 0) {
-    const other = counts.findIndex(n => n > 0);
-    if (other >= 0) { window.selectColor(other); return; }
-  }
-  renderStock();
-};
-
-window.changeQty = function(delta) {
-  if (!_stock) return;
-  _qty = Math.max(1, Math.min(_stock[_color] || 1, _qty + delta));
-  document.getElementById('config-qty-display').textContent = _qty;
+  document.getElementById('addToCartBtn').disabled = count === 0 || price === null;
 };
 
 window.handleAddToCart = function() {
-  if (!_stock || _stock[_color] === 0 || _price === null) return;
-  const code = ['BLK', 'FDE'][_color];
+  if (_stock === 0 || _price === null) return;
   window.addToCart({
-    id:       'lpvoSFP16-' + code,
-    product:  '1-6x SFP LPVO',
-    tier:     COLORS[_color],
+    id:       'UW1',
+    product:  'UW-1 Red Dot',
+    tier:     null,
     price:    String(_price),
-    quantity: _qty,
-    maxQty:   _stock[_color],
+    quantity: 1,
+    maxQty:   _stock,
   }, document.getElementById('addToCartBtn'));
 };
 
-window.selectColor = function(index) {
-  lpvoSwap(document.querySelectorAll('.lpvo-thumb')[index * 2]);
-};
-
-window.lpvoSwap = function(el) {
-  const thumbs = Array.from(document.querySelectorAll('.lpvo-thumb'));
+window.uw1Swap = function(el) {
+  const thumbs = Array.from(document.querySelectorAll('.uw1-thumb'));
   thumbs.forEach(function(t) {
     t.classList.remove('active');
     t.style.border  = '1px solid var(--border2)';
@@ -907,8 +792,7 @@ window.lpvoSwap = function(el) {
   el.classList.add('active');
   el.style.border  = '2px solid var(--accent)';
   el.style.opacity = '1';
-  document.getElementById('lpvo-main').src = el.querySelector('img').src;
-  showColor(Math.floor(thumbs.indexOf(el) / 2));
+  document.getElementById('uw1-main').src = el.querySelector('img').src;
 };
 
 let _starRating = 0;
@@ -946,7 +830,7 @@ const auth    = getAuth(app);
 const db      = getFirestore(app);
 const storage = getStorage(app);
 
-const PRODUCT_DOC_ID = 'lpvoSFP16';
+const PRODUCT_DOC_ID = 'UW1';
 
 /* ── Timestamp helper — mirrors the logic on the site-wide reviews page ──
    Reviews may have their date stored under "timestamp" or "timeStamp",
@@ -1013,7 +897,7 @@ async function checkStock() {
     const data = snap.exists() ? snap.data() : {};
     const count = v => Math.max(0, Math.floor(Number(v) || 0));
     const price = Number(data.price);
-    window.setStock([count(data.inStockBLK), count(data.inStockFDE)], price > 0 ? price : null);
+    window.setStock(count(data.inStock), price > 0 ? price : null);
   } catch (err) {
     console.error("Stock check error:", err);
     document.getElementById('stockStatus').textContent = 'Availability unavailable';
@@ -1029,8 +913,8 @@ function formatReviewDate(ms) {
 
 /* ── Reviews: product-scoped list + rating summary ──
    To reuse on another product page, change these two values. */
-const REVIEW_PRODUCT_KEY   = 'lpvo';   // matched loosely against each review's productType
-const REVIEW_PRODUCT_LABEL = '1-6x SFP LPVO';
+const REVIEW_PRODUCT_KEY   = 'uw1';   // matched loosely against each review's productType
+const REVIEW_PRODUCT_LABEL = 'UW-1 Red Dot';
 
 /* HTML-escape anything user-supplied before it goes into innerHTML */
 function esc(value) {
