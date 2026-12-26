@@ -976,7 +976,7 @@
   const WORKER_URL = 'https://raspy-credit-ce5f.ursus-generalcontracting.workers.dev/checkout';
   const FREE_SHIP_THRESHOLD = 200;
   // Export Control Policy confirmation is only required when the cart holds one of these products
-  const EXPORT_CONTROLLED_RE = /\b(ursix|rots|calidus|axion)\b/i;
+  const EXPORT_CONTROLLED_RE = /\b(ursix|rots|calidus|axion|lpvo|uw-?1)\b/i;
   function cartNeedsExportControl(cart) {
     return cart.some(i => EXPORT_CONTROLLED_RE.test([i.product, i.id, i.tier].filter(Boolean).join(' ')));
   }
