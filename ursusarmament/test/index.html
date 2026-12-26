@@ -95,7 +95,7 @@ body {
 
 .optic-thumb.active { border: 2px solid var(--accent); opacity: 1; }
 
-.optic-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.optic-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
 
 .thumb-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); opacity: 0.5; align-self: center; white-space: nowrap; width: 100%; text-align: center; margin-top: 0.25rem; }
 
@@ -527,26 +527,31 @@ body {
 
 <div class="unavail-banner">
   <div class="unavail-dot"></div>
-  <p>Currently Unavailable</p>
-  <span>&nbsp;·&nbsp; Join the list for launch updates</span>
+  <p id="bannerStatus">Currently Unavailable</p>
+  <span id="bannerNote">&nbsp;·&nbsp; Join the list for launch updates</span>
 </div>
 
 <!-- PRODUCT HERO -->
 <section class="product-hero">
   <div class="product-visual">
-    <div class="product-badge">COMING SOON</div>
+    <div class="product-badge" id="heroBadge">COMING SOON</div>
     <div class="visual-main">
       <div class="visual-watermark">1-6X</div>
-      <img id="optic-main" src="/ursusarmament/images/lpvoSFP16TC.jpg" alt="1-6x SFP LPVO in black"/>
+      <img id="optic-main" src="/ursusarmament/images/lpvoSFP16-1.jpg" alt="1-6x SFP LPVO, view 1" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%201%3C/text%3E%3C/svg%3E'"/>
     </div>
     <div class="visual-thumb-bar">
-      <div class="optic-thumb active" onclick="opticSwap(this)" data-color="Black">
-        <img src="/ursusarmament/images/lpvoSFP16TC.jpg" alt="1-6x SFP LPVO in black"/>
+      <div class="optic-thumb active" onclick="opticSwap(this)">
+        <img src="/ursusarmament/images/lpvoSFP16-1.jpg" alt="1-6x SFP LPVO, view 1" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%201%3C/text%3E%3C/svg%3E'"/>
       </div>
-      <div class="optic-thumb" onclick="opticSwap(this)" data-color="FDE">
-        <img src="/ursusarmament/images/lpvoSFP16FDE.jpg" alt="1-6x SFP LPVO in FDE"/>
+      <div class="optic-thumb" onclick="opticSwap(this)">
+        <img src="/ursusarmament/images/lpvoSFP16-2.jpg" alt="1-6x SFP LPVO, view 2" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%202%3C/text%3E%3C/svg%3E'"/>
       </div>
-      <span class="thumb-tag">Color: <span id="opticColor">Black</span></span>
+      <div class="optic-thumb" onclick="opticSwap(this)">
+        <img src="/ursusarmament/images/lpvoSFP16-3.jpg" alt="1-6x SFP LPVO, view 3" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%203%3C/text%3E%3C/svg%3E'"/>
+      </div>
+      <div class="optic-thumb" onclick="opticSwap(this)">
+        <img src="/ursusarmament/images/lpvoSFP16-4.jpg" alt="1-6x SFP LPVO, view 4" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23222220%22/%3E%3Ctext x=%22300%22 y=%22312%22 fill=%22%238a8678%22 font-family=%22sans-serif%22 font-size=%2236%22 text-anchor=%22middle%22%3EImage%204%3C/text%3E%3C/svg%3E'"/>
+      </div>
     </div>
   </div>
 
@@ -557,13 +562,14 @@ body {
     <div class="product-subtitle">30mm Tube · 24mm Objective · Black or FDE</div>
     <p class="product-desc">A low power variable optic with a true 1x for close work and 6x when you need to reach. The second focal plane reticle stays the same size at every magnification, with green illumination when you want it and a black reticle when it's off. Ring mounts and a CR2032 battery are included.</p>
     <div class="product-price-row">
+      <div class="unavail-price-tag" id="priceTag" style="display:none;"></div>
       <div class="unavail-pill">
         <div class="unavail-dot" style="width:6px;height:6px;"></div>
-        Currently Unavailable
+        <span id="stockStatus">Currently Unavailable</span>
       </div>
     </div>
     <div class="product-actions">
-      <a href="#notify" class="btn-notify">Notify Me at Launch</a>
+      <a href="#notify" class="btn-notify" id="notifyLink">Notify Me at Launch</a>
       <a href="#specs" class="btn-ghost">View Specs</a>
     </div>
     <div class="product-trust">
@@ -748,7 +754,6 @@ function opticSwap(el) {
   const main = document.getElementById('optic-main');
   main.src = picked.getAttribute('src');
   main.alt = picked.alt;
-  document.getElementById('opticColor').textContent = el.dataset.color;
 }
 
 document.querySelectorAll('a[href^="#"]').forEach(a => {
@@ -1032,6 +1037,34 @@ document.getElementById('reviewsContainer').addEventListener('click', e => {
 });
 
 loadProductReviews();
+
+/* ── Price and stock ── */
+async function loadStock() {
+  try {
+    const snap = await getDoc(doc(db, "ursus-units", "lpvoSFP16"));
+    if (!snap.exists()) return;
+    const { price, inStock } = snap.data();
+
+    if (Number(price) > 0) {
+      const tag = document.getElementById('priceTag');
+      tag.textContent = '$' + Number(price).toFixed(2);
+      tag.style.display = '';
+    }
+
+    if (Number(inStock) > 0) {
+      const label = Number(inStock) > 10 ? 'In Stock' : inStock + ' In Stock';
+      document.getElementById('stockStatus').textContent = label;
+      document.getElementById('bannerStatus').textContent = label;
+      document.getElementById('heroBadge').textContent = 'IN STOCK';
+      document.getElementById('bannerNote').style.display = 'none';
+      document.getElementById('notifyLink').style.display = 'none';
+      document.getElementById('notify').style.display = 'none';
+    }
+  } catch (err) {
+    console.error("Stock load error:", err);
+  }
+}
+loadStock();
 
 /* ── Image lightbox ── */
 window.openReviewImage = function(url) {
