@@ -450,6 +450,85 @@ body {
 
 .selector-label { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem); }
 @media (min-width: 1600px) { .style-chip-btn { width: 48px; height: 48px; } }
+.btn-ghost { background: transparent; color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.9rem 2rem; border: 1px solid var(--border2); cursor: pointer; text-decoration: none; display: inline-block; transition: border-color 0.2s, color 0.2s; }
+
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.variants-section { background: var(--black); padding: 6rem 3rem; }
+
+.qty-row { display: flex; align-items: center; gap: 0.75rem; }
+
+.qty-btn { width: 32px; height: 32px; background: var(--surface2); border: 1px solid var(--border2); color: var(--text); font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: border-color 0.2s, background 0.2s; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; }
+
+.qty-btn:hover { border-color: var(--accent); background: var(--surface); }
+
+.qty-display { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.06em; color: var(--text); min-width: 2rem; text-align: center; }
+
+.configurator { display: flex; flex-direction: column; gap: 2px; background: var(--border); }
+
+.config-step { background: var(--dark); padding: 2rem 2.5rem; transition: background 0.2s; }
+
+.config-step.locked { opacity: 0.4; pointer-events: none; }
+
+.config-step.active { background: var(--surface); opacity: 1; pointer-events: all; }
+
+.config-step.done { background: var(--dark); opacity: 1; pointer-events: all; }
+
+.config-step-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+
+.config-step-num { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: rgba(var(--accent-rgb),0.25); line-height: 1; }
+
+.config-step.active .config-step-num, .config-step.done .config-step-num { color: var(--accent); }
+
+.config-step-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
+
+.config-step.active .config-step-label, .config-step.done .config-step-label { color: var(--text); }
+
+.config-options { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.config-opt {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.95rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  background: var(--surface2); border: 1px solid var(--border2);
+  color: var(--text); cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+
+.config-opt:hover:not(:disabled) { border-color: var(--accent); background: rgba(var(--accent-rgb),0.06); }
+
+.config-opt.selected { border-color: var(--accent); background: rgba(var(--accent-rgb),0.12); color: var(--accent); }
+
+.config-opt:disabled { opacity: 0.25; cursor: not-allowed; }
+
+.config-opt .opt-qty { font-size: 0.78rem; color: var(--muted); font-weight: 600; letter-spacing: 0.1em; }
+
+.config-opt.selected .opt-qty { color: var(--accent); opacity: 0.7; }
+
+.config-summary { background: var(--surface); border-top: 1px solid var(--border); opacity: 0.4; pointer-events: none; transition: opacity 0.3s; }
+
+.config-summary.ready { opacity: 1; pointer-events: all; }
+
+.config-summary-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2rem 2.5rem; flex-wrap: wrap; }
+
+.config-summary-details { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.config-summary-row { display: flex; gap: 1.5rem; align-items: baseline; }
+
+.config-summary-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); min-width: 90px; }
+
+.config-summary-value { font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.06em; color: var(--text); }
+
+.config-actions { display: flex; align-items: center; gap: 1rem; }
+
+.variants-section { background: var(--dark); }
+.config-opt .opt-qty.out { color: var(--red); }
+.config-step-label { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.1rem); }
+.config-summary-label { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem); min-width: 9.5em; }
+.config-summary-value { font-size: clamp(0.98rem, calc(10px + 0.4vw), 1.25rem); }
+.config-opt { font-size: clamp(0.95rem, calc(9.5px + 0.4vw), 1.25rem); }
+@media (max-width: 900px) { .variants-section { padding-left: 1.5rem; padding-right: 1.5rem; } }
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
@@ -511,12 +590,57 @@ body {
       </div>
     </div>
     <div class="product-actions">
-      <button class="btn-primary" id="addToCartBtn" onclick="handleAddToCart()" disabled>Add to Cart</button>
+      <a href="#variants" class="btn-primary">Select Options</a>
       <span class="stock-status" id="stockStatus">Checking availability...</span>
     </div>
     <div class="product-trust">
       <div class="trust-item"><span class="trust-label">In the Box</span><span class="trust-value">Ursus Works 1-6x SFP LPVO, Ring Mounts, CR2032</span></div>
       <div class="trust-item"><span class="trust-label">Warranty</span><span class="trust-value">2 Years</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="variants-section" id="variants">
+  <div class="section-tag">Choose Your Configuration</div>
+  <h2 class="section-title">SELECT VARIANT</h2>
+
+  <div class="configurator">
+    <div class="config-step active">
+      <div class="config-step-header">
+        <span class="config-step-num">01</span>
+        <span class="config-step-label">Color</span>
+      </div>
+      <div class="config-options">
+        <button class="config-opt" id="opt-0" onclick="selectColor(0)" disabled>Black <span class="opt-qty">checking</span></button>
+        <button class="config-opt" id="opt-1" onclick="selectColor(1)" disabled>FDE <span class="opt-qty">checking</span></button>
+      </div>
+    </div>
+
+    <div class="config-summary" id="config-summary">
+      <div class="config-summary-inner">
+        <div class="config-summary-details">
+          <div class="config-summary-row">
+            <span class="config-summary-label">Configuration</span>
+            <span class="config-summary-value" id="summary-config">—</span>
+          </div>
+          <div class="config-summary-row">
+            <span class="config-summary-label">Price</span>
+            <span class="config-summary-value" id="summary-price">—</span>
+          </div>
+          <div class="config-summary-row">
+            <span class="config-summary-label">Available</span>
+            <span class="config-summary-value" id="summary-qty">—</span>
+          </div>
+        </div>
+        <div class="config-actions">
+          <div class="qty-row">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <span class="qty-display" id="config-qty-display">1</span>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+          <button class="btn-primary" id="addToCartBtn" onclick="handleAddToCart()" disabled>Add to Cart</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -654,24 +778,26 @@ function updateCartBadge() {
 }
 
 window.addToCart = function(item, btnEl) {
-  const cart     = getCart();
-  const existing = cart.find(c => c.id === item.id && c.product === item.product);
+  const cart = getCart();
+  const existing = cart.find(c => c.id === item.id);
   if (existing) {
-    existing.quantity += 1;
+    const max = item.maxQty || Infinity;
+    const newQty = (existing.quantity || 1) + (item.quantity || 1);
+    if (newQty > max) {
+      showToast(`Only ${max} available for this item.`);
+      return;
+    }
+    existing.quantity = newQty;
   } else {
-    cart.push({ ...item, quantity: 1 });
+    cart.push({ ...item });
   }
   saveCart(cart);
   showToast(`${item.product} added to cart!`);
-
   if (btnEl) {
     const orig = btnEl.textContent;
     btnEl.textContent = '✓ Added';
     btnEl.classList.add('added');
-    setTimeout(() => {
-      btnEl.textContent = orig;
-      btnEl.classList.remove('added');
-    }, 2000);
+    setTimeout(() => { btnEl.textContent = orig; btnEl.classList.remove('added'); }, 2000);
   }
 };
 
@@ -695,10 +821,77 @@ function closeReviewModal() { document.getElementById("reviewModal").style.displ
 // photos 1-2 are black, 3-4 are FDE
 const COLORS = ['Black', 'FDE'];
 
+// price and counts are filled in once Firestore answers
+let _color = 0;
+let _stock = null;
+let _price = null;
+let _qty = 1;
+
 function showColor(index) {
+  _color = index;
+  _qty = 1;
   document.getElementById('selectedColor').textContent = COLORS[index];
   document.querySelectorAll('.style-chip-btn').forEach((c, i) => c.classList.toggle('active', i === index));
+  renderStock();
 }
+
+function renderStock() {
+  if (!_stock) return;
+  const price = _price === null ? '—' : '$' + _price.toFixed(2);
+  const count = _stock[_color];
+
+  document.getElementById('productPrice').textContent = price;
+
+  const status = document.getElementById('stockStatus');
+  status.textContent = count > 10 ? 'In Stock' : count > 0 ? count + ' In Stock' : 'Out of Stock';
+  status.className = 'stock-status ' + (count > 0 ? 'in-stock' : 'out-of-stock');
+
+  COLORS.forEach((name, i) => {
+    const opt = document.getElementById('opt-' + i);
+    const label = opt.querySelector('.opt-qty');
+    opt.disabled = _stock[i] === 0;
+    opt.classList.toggle('selected', i === _color && _stock[i] > 0);
+    label.textContent = _stock[i] > 0 ? _stock[i] + ' avail' : 'out of stock';
+    label.classList.toggle('out', _stock[i] === 0);
+  });
+
+  document.getElementById('config-summary').classList.toggle('ready', count > 0);
+  document.getElementById('summary-config').textContent = COLORS[_color];
+  document.getElementById('summary-price').textContent = _price === null ? '—' : price + ' per unit';
+  document.getElementById('summary-qty').textContent = count + ' unit' + (count === 1 ? '' : 's');
+  document.getElementById('config-qty-display').textContent = _qty;
+  document.getElementById('addToCartBtn').disabled = count === 0 || _price === null;
+}
+
+window.setStock = function(counts, price) {
+  _stock = counts;
+  _price = price;
+  // open on a colour that can actually be bought
+  if (counts[_color] === 0) {
+    const other = counts.findIndex(n => n > 0);
+    if (other >= 0) { window.selectColor(other); return; }
+  }
+  renderStock();
+};
+
+window.changeQty = function(delta) {
+  if (!_stock) return;
+  _qty = Math.max(1, Math.min(_stock[_color] || 1, _qty + delta));
+  document.getElementById('config-qty-display').textContent = _qty;
+};
+
+window.handleAddToCart = function() {
+  if (!_stock || _stock[_color] === 0 || _price === null) return;
+  const code = ['BLK', 'FDE'][_color];
+  window.addToCart({
+    id:       'lpvoSFP16-' + code,
+    product:  '1-6x SFP LPVO',
+    tier:     COLORS[_color],
+    price:    String(_price),
+    quantity: _qty,
+    maxQty:   _stock[_color],
+  }, document.getElementById('addToCartBtn'));
+};
 
 window.selectColor = function(index) {
   lpvoSwap(document.querySelectorAll('.lpvo-thumb')[index * 2]);
@@ -754,8 +947,6 @@ const db      = getFirestore(app);
 const storage = getStorage(app);
 
 const PRODUCT_DOC_ID = 'lpvoSFP16';
-let _qtyAvailable = 0;
-let _price = null;
 
 /* ── Timestamp helper — mirrors the logic on the site-wide reviews page ──
    Reviews may have their date stored under "timestamp" or "timeStamp",
@@ -817,45 +1008,18 @@ onAuthStateChanged(auth, (user) => {
 
 /* ── Stock check ── */
 async function checkStock() {
-  const statusEl = document.getElementById('stockStatus');
-  const btnEl    = document.getElementById('addToCartBtn');
   try {
     const snap = await getDoc(doc(db, "ursus-units", PRODUCT_DOC_ID));
     const data = snap.exists() ? snap.data() : {};
-    _qtyAvailable = Number(data.inStock) || 0;
-    const p = Number(data.price);
-    _price = Number.isFinite(p) && p > 0 ? p : null;
+    const count = v => Math.max(0, Math.floor(Number(v) || 0));
+    const price = Number(data.price);
+    window.setStock([count(data.inStockBLK), count(data.inStockFDE)], price > 0 ? price : null);
   } catch (err) {
     console.error("Stock check error:", err);
-    _qtyAvailable = 0;
-    _price = null;
-  }
-
-  if (_price !== null) document.getElementById('productPrice').textContent = '$' + _price.toFixed(2);
-
-  if (_qtyAvailable > 0) {
-    statusEl.textContent = _qtyAvailable > 10 ? 'In Stock' : _qtyAvailable + ' In Stock';
-    statusEl.className   = 'stock-status in-stock';
-    btnEl.disabled        = _price === null;
-  } else {
-    statusEl.textContent = 'Out of Stock';
-    statusEl.className   = 'stock-status out-of-stock';
-    btnEl.disabled        = true;
+    document.getElementById('stockStatus').textContent = 'Availability unavailable';
   }
 }
 checkStock();
-
-window.handleAddToCart = function() {
-  if (_qtyAvailable <= 0 || _price === null) return;
-  const btn = document.getElementById('addToCartBtn');
-  window.addToCart({
-    id:      PRODUCT_DOC_ID,
-    product: `1-6x SFP LPVO (${document.getElementById('selectedColor').textContent})`,
-    price:   String(_price),
-    tier:    null,
-    serial:  null
-  }, btn);
-};
 
 /* Display date, e.g. "Apr 1, 2019". '' if missing/unparseable so we never show 1970. */
 function formatReviewDate(ms) {
