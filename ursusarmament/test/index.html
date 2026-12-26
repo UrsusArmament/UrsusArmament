@@ -430,8 +430,26 @@ body {
   .review-cta-btn { font-size: 1.15rem; padding: 1.1rem 1rem; max-width: 100%; }
   .config-opt { padding: 0.75rem 1rem; }
 }
-.color-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
-.color-row select { background: var(--surface); color: var(--text); border: 1px solid var(--border2); padding: 0.6rem 1.25rem; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.1em; }
+.selector-block { margin-bottom: 1.75rem; }
+
+.selector-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.65rem; display: flex; align-items: center; justify-content: space-between; }
+
+.selector-label-selected { color: var(--text); font-weight: 600; }
+
+.style-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.style-chip-btn { width: 36px; height: 36px; border: 2px solid var(--border2); cursor: pointer; opacity: 0.75; position: relative; transition: opacity 0.2s, border-color 0.2s, transform 0.15s; overflow: hidden; background: none; padding: 0; }
+
+.style-chip-btn:hover { opacity: 1; border-color: rgba(var(--accent-rgb),0.6); transform: translateY(-2px); }
+
+.style-chip-btn.active { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+.style-chip-btn::after { content: attr(data-label); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--surface2); color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; padding: 0.25rem 0.5rem; border: 1px solid var(--border2); pointer-events: none; opacity: 0; transition: opacity 0.18s; z-index: 10; }
+
+.style-chip-btn:hover::after { opacity: 1; }
+
+.selector-label { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem); }
+@media (min-width: 1600px) { .style-chip-btn { width: 48px; height: 48px; } }
 </style>
 <link rel="stylesheet" href="/ursusarmament/theme.css">
 <script src="/ursusarmament/theme.js"></script>
@@ -478,12 +496,19 @@ body {
       <div class="product-price" id="productPrice">$—</div>
       <div class="product-price-label">Per Unit</div>
     </div>
-    <div class="color-row">
-      <span class="trust-label">Color</span>
-      <select id="colorSelect">
-        <option value="Black">Black</option>
-        <option value="FDE">FDE</option>
-      </select>
+    <div class="selector-block">
+      <span class="selector-label">
+        Color
+        <span class="selector-label-selected" id="selectedColor">Black</span>
+      </span>
+      <div class="style-chips">
+        <button class="style-chip-btn active" data-label="Black" aria-label="Black" onclick="selectColor(0)">
+          <svg viewBox="0 0 52 52" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="52" height="52" fill="#0a0a08"/></svg>
+        </button>
+        <button class="style-chip-btn" data-label="FDE" aria-label="FDE" onclick="selectColor(1)">
+          <svg viewBox="0 0 52 52" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="52" height="52" fill="#c4a46a"/></svg>
+        </button>
+      </div>
     </div>
     <div class="product-actions">
       <button class="btn-primary" id="addToCartBtn" onclick="handleAddToCart()" disabled>Add to Cart</button>
@@ -667,8 +692,21 @@ updateCartBadge();
 function openReviewModal()  { document.getElementById("reviewModal").style.display = "flex"; }
 function closeReviewModal() { document.getElementById("reviewModal").style.display = "none"; }
 
+// photos 1-2 are black, 3-4 are FDE
+const COLORS = ['Black', 'FDE'];
+
+function showColor(index) {
+  document.getElementById('selectedColor').textContent = COLORS[index];
+  document.querySelectorAll('.style-chip-btn').forEach((c, i) => c.classList.toggle('active', i === index));
+}
+
+window.selectColor = function(index) {
+  lpvoSwap(document.querySelectorAll('.lpvo-thumb')[index * 2]);
+};
+
 window.lpvoSwap = function(el) {
-  document.querySelectorAll('.lpvo-thumb').forEach(function(t) {
+  const thumbs = Array.from(document.querySelectorAll('.lpvo-thumb'));
+  thumbs.forEach(function(t) {
     t.classList.remove('active');
     t.style.border  = '1px solid var(--border2)';
     t.style.opacity = '0.6';
@@ -677,6 +715,7 @@ window.lpvoSwap = function(el) {
   el.style.border  = '2px solid var(--accent)';
   el.style.opacity = '1';
   document.getElementById('lpvo-main').src = el.querySelector('img').src;
+  showColor(Math.floor(thumbs.indexOf(el) / 2));
 };
 
 let _starRating = 0;
@@ -811,7 +850,7 @@ window.handleAddToCart = function() {
   const btn = document.getElementById('addToCartBtn');
   window.addToCart({
     id:      PRODUCT_DOC_ID,
-    product: `1-6x SFP LPVO (${document.getElementById('colorSelect').value})`,
+    product: `1-6x SFP LPVO (${document.getElementById('selectedColor').textContent})`,
     price:   String(_price),
     tier:    null,
     serial:  null
