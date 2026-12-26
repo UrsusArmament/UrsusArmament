@@ -448,6 +448,9 @@ body {
 
 .style-chip-btn:hover::after { opacity: 1; }
 
+.style-chip-btn.unavailable, .style-chip-btn.unavailable:hover { opacity: 1; cursor: not-allowed; transform: none; border-color: var(--border2); }
+.style-chip-btn.unavailable svg { opacity: 0.3; }
+.style-chip-btn.unavailable::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), var(--muted) calc(50% - 1px), var(--muted) calc(50% + 1px), transparent calc(50% + 1px)); }
 .selector-label { font-size: clamp(0.85rem, calc(8px + 0.4vw), 1.05rem); }
 @media (min-width: 1600px) { .style-chip-btn { width: 48px; height: 48px; } }
 .btn-ghost { background: transparent; color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.9rem 2rem; border: 1px solid var(--border2); cursor: pointer; text-decoration: none; display: inline-block; transition: border-color 0.2s, color 0.2s; }
@@ -818,7 +821,6 @@ updateCartBadge();
 function openReviewModal()  { document.getElementById("reviewModal").style.display = "flex"; }
 function closeReviewModal() { document.getElementById("reviewModal").style.display = "none"; }
 
-// photos 1-2 are black, 3-4 are FDE
 const COLORS = ['Black', 'FDE'];
 
 // price and counts are filled in once Firestore answers
@@ -845,6 +847,15 @@ function renderStock() {
   const status = document.getElementById('stockStatus');
   status.textContent = count > 10 ? 'In Stock' : count > 0 ? count + ' In Stock' : 'Out of Stock';
   status.className = 'stock-status ' + (count > 0 ? 'in-stock' : 'out-of-stock');
+
+  // FDE swatch is struck through only while there are none on hand
+  const fde = document.querySelectorAll('.style-chip-btn')[1];
+  const gone = _stock[1] === 0;
+  const fdeName = gone ? 'FDE unavailable' : 'FDE';
+  fde.classList.toggle('unavailable', gone);
+  fde.setAttribute('data-label', fdeName);
+  fde.setAttribute('aria-label', fdeName);
+  fde.setAttribute('aria-disabled', gone);
 
   COLORS.forEach((name, i) => {
     const opt = document.getElementById('opt-' + i);
@@ -894,7 +905,8 @@ window.handleAddToCart = function() {
 };
 
 window.selectColor = function(index) {
-  lpvoSwap(document.querySelectorAll('.lpvo-thumb')[index * 2]);
+  if (index === 1 && _stock && _stock[1] === 0) return;
+  showColor(index);
 };
 
 window.lpvoSwap = function(el) {
@@ -908,7 +920,6 @@ window.lpvoSwap = function(el) {
   el.style.border  = '2px solid var(--accent)';
   el.style.opacity = '1';
   document.getElementById('lpvo-main').src = el.querySelector('img').src;
-  showColor(Math.floor(thumbs.indexOf(el) / 2));
 };
 
 let _starRating = 0;
