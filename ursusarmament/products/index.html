@@ -983,8 +983,9 @@ const PRODUCTS = [
     url: '/ursusarmament/products/lpvoSFP16',
     image: '/ursusarmament/images/lpvoSFP16TC.jpg',
     bgLabel: '1-6x',
-    desc: '1-6x second focal plane LPVO. True 1x for close work, 6x when you need to reach, one reticle size throughout.',
-    status: 'unavailable',
+    desc: '1-6x second focal plane LPVO. True 1x for close work, 6x when you need to reach.',
+    status: 'checking',
+    statusId: 'lpvo-status',
     displayCat: 'Rifle Scope',
   },
   {
@@ -997,7 +998,8 @@ const PRODUCTS = [
     image: '/ursusarmament/images/UW1TC.jpg',
     bgLabel: 'UW-1',
     desc: 'Ursus Works red dot sight for fast, clear aiming at close to medium range.',
-    status: 'unavailable',
+    status: 'checking',
+    statusId: 'uw1-status',
     displayCat: 'Red Dot Sight',
   },
 
@@ -1543,7 +1545,7 @@ async function fetchAvailability() {
     ursixAccessDenied = true;
   }
 
-  const [mum14Snap, bridgeBlackSnap, bridgeSandSnap, pvs14Snap, rhinoSnap, combatTopsSnap, compassSnap, compass27Snap] = await Promise.all([
+  const [mum14Snap, bridgeBlackSnap, bridgeSandSnap, pvs14Snap, rhinoSnap, combatTopsSnap, compassSnap, compass27Snap, lpvoSnap, uw1Snap] = await Promise.all([
     safeGetDoc(doc(db, "ursus-units", "MUM-14 Adapter"), "MUM-14 Adapter"),
     safeGetDoc(doc(db, "ursus-units", "MUM-14_Dovetail_Bridge_Black"), "MUM-14 Bridge Black"),
     safeGetDoc(doc(db, "ursus-units", "MUM-14_Dovetail_Bridge_Sand"), "MUM-14 Bridge Sand"),
@@ -1552,6 +1554,8 @@ async function fetchAvailability() {
     safeGetDoc(doc(db, "ursus-units", "combat-tops"), "Combat Tops"),
     safeGetDoc(doc(db, "ursus-units", "cammenga-3h-compass"), "Cammenga 3H"),
     safeGetDoc(doc(db, "ursus-units", "cammenga-27-compass"), "Cammenga 27"),
+    safeGetDoc(doc(db, "ursus-units", "lpvoSFP16"), "LPVO"),
+    safeGetDoc(doc(db, "ursus-units", "UW1"), "UW-1"),
 ]);
 
   let mum14DtAvail = false;
@@ -1567,6 +1571,9 @@ async function fetchAvailability() {
   const bridgeSandQty   = bridgeSandSnap?.exists()    ? (bridgeSandSnap.data()?.['quantity-available']   || 0) : 0;
   const compassQty      = compassSnap?.exists()       ? (compassSnap.data()?.['quantity-available']      || 0) : 0;
   const compass27Qty    = compass27Snap?.exists()     ? (compass27Snap.data()?.['quantity-available']    || 0) : 0;
+  const lpvoBlackQty = lpvoSnap?.exists() ? (Number(lpvoSnap.data()?.inStockBLK) || 0) : 0;
+  const lpvoFdeQty   = lpvoSnap?.exists() ? (Number(lpvoSnap.data()?.inStockFDE) || 0) : 0;
+  const uw1Qty       = uw1Snap?.exists()  ? (Number(uw1Snap.data()?.inStock)     || 0) : 0;
 let rhinoDtAvail = false;
 let rhinoBnAvail = false;
 if (rhinoSnap?.exists()) {
@@ -1622,6 +1629,9 @@ if (rhinoSnap?.exists()) {
     pvs14BnAvail,
     compassQty,
     compass27Qty,
+    lpvoBlackQty,
+    lpvoFdeQty,
+    uw1Qty,
   };
 
   return availabilityCache;
@@ -1800,6 +1810,41 @@ async function applyAvailability() {
       }
     }
 
+    // ── LPVO, one line per colour ──
+    const lpvoEl = document.getElementById("lpvo-status");
+    if (lpvoEl) {
+      const line = (qty, color) => {
+        const tone = qty > 0 ? 'var(--green-text)' : 'var(--warn-text)';
+        const text = qty > 10 ? `${color} In Stock` : qty > 0 ? `${qty} ${color} In Stock` : `${color} Out of Stock`;
+        return `
+          <span style="display:flex;align-items:center;gap:0.4rem;color:${tone};">
+            <span style="width:5px;height:5px;border-radius:50%;background:${tone};flex-shrink:0;display:inline-block;"></span>
+            ${text}
+          </span>`;
+      };
+      lpvoEl.style.flexDirection = 'column';
+      lpvoEl.style.alignItems = 'flex-start';
+      lpvoEl.classList.add('no-dot');
+      lpvoEl.innerHTML = line(data.lpvoBlackQty, 'Black') + line(data.lpvoFdeQty, 'FDE');
+    }
+
+    // ── UW-1 Red Dot ──
+    const uw1El = document.getElementById("uw1-status");
+    if (uw1El) {
+      if (data.uw1Qty > 0) {
+        uw1El.textContent = data.uw1Qty > 10 ? "In Stock" : data.uw1Qty + " In Stock";
+        uw1El.classList.add("available");
+      } else {
+        uw1El.classList.remove("available");
+        uw1El.classList.add("no-dot");
+        uw1El.innerHTML = `
+          <span style="display:flex;align-items:center;gap:0.4rem;color:var(--warn-text);">
+            <span style="width:5px;height:5px;border-radius:50%;background:var(--warn-text);flex-shrink:0;display:inline-block;"></span>
+            Out of Stock
+          </span>`;
+      }
+    }
+
     // ── Compute stock scores and re-sort once data is available ──
     if (!_hasSorted) {
       _hasSorted = true;
@@ -1812,6 +1857,8 @@ async function applyAvailability() {
         'combat-top':          data.combatTopStylesAvailable || 0,
         'cammenga-3h-compass': data.compassQty > 0 ? 1 : 0,
         'cammenga-27-compass': data.compass27Qty > 0 ? 1 : 0,
+        'lpvo-sfp-16':         (data.lpvoBlackQty > 0 ? 1 : 0) + (data.lpvoFdeQty > 0 ? 1 : 0),
+        'uw-1':                data.uw1Qty > 0 ? 1 : 0,
       };
       if (window.renderGrid) window.renderGrid();
     }
