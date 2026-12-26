@@ -689,6 +689,7 @@
       <button class="cat-btn" data-cat="flagship">Flagship Products</button>
       <button class="cat-btn" data-cat="nvg">NVG</button>
       <button class="cat-btn" data-cat="thermal">Thermal</button>
+      <button class="cat-btn" data-cat="optics">Optics</button>
       <button class="cat-btn" data-cat="comms">Comms</button>
       <button class="cat-btn" data-cat="systems">Systems</button>
       <button class="cat-btn" data-cat="loadout">Loadout</button>
@@ -747,6 +748,27 @@
     </div>
     <div class="carousel-viewport" id="accessoriesViewport">
       <div class="carousel-track" id="accessoriesTrack"></div>
+    </div>
+  </div>
+
+  <!-- optics carousel -->
+  <div class="flagship-carousel-section" id="opticsCarouselSection" style="display:none;">
+    <div class="flagship-row-header">
+      <span class="flagship-row-label">Optics</span>
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <div class="carousel-dots" id="opticsDots"></div>
+        <div class="carousel-controls">
+          <button class="carousel-arrow" id="opticsPrev" aria-label="Previous optics">
+            <svg viewBox="0 0 16 16"><polyline points="10,3 5,8 10,13"/></svg>
+          </button>
+          <button class="carousel-arrow" id="opticsNext" aria-label="Next optics">
+            <svg viewBox="0 0 16 16"><polyline points="6,3 11,8 6,13"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-viewport" id="opticsViewport">
+      <div class="carousel-track" id="opticsTrack"></div>
     </div>
   </div>
 
@@ -951,6 +973,34 @@ const PRODUCTS = [
     displayCat: 'NVG Adapter',
   },
   
+  // ── optics ──
+  {
+    id: 'lpvo-sfp-16',
+    name: '1-6x SFP LPVO',
+    cat: 'optics',
+    subcats: [],
+    flagship: false,
+    url: '/ursusarmament/products/lpvoSFP16',
+    image: '/ursusarmament/images/lpvoSFP16TC.jpg',
+    bgLabel: '1-6x',
+    desc: '1-6x second focal plane LPVO. True 1x for close work, 6x when you need to reach, one reticle size throughout.',
+    status: 'unavailable',
+    displayCat: 'Rifle Scope',
+  },
+  {
+    id: 'uw-1',
+    name: 'UW-1 Red Dot',
+    cat: 'optics',
+    subcats: [],
+    flagship: false,
+    url: '/ursusarmament/products/UW1',
+    image: '/ursusarmament/images/UW1TC.jpg',
+    bgLabel: 'UW-1',
+    desc: 'Ursus Works red dot sight for fast, clear aiming at close to medium range.',
+    status: 'unavailable',
+    displayCat: 'Red Dot Sight',
+  },
+
   // ── loadout ──
   {
     id: 'combat-top',
@@ -1038,6 +1088,7 @@ const CATEGORIES = {
   flagship: { label: 'Flagship Products' },
   nvg:      { label: 'NVG', subcats: { all: 'All NVG', monoculars: 'Monoculars', adapters: 'Adapters' } },
   thermal:  { label: 'Thermal', subcats: { all: 'All Thermal', monoculars: 'Monoculars' } },
+  optics:   { label: 'Optics' },
   comms:    { label: 'Comms' },
   systems:  { label: 'Systems' },
   loadout:  { label: 'Loadout', subcats: { all: 'All Loadout', protection: 'Protection', apparel: 'Apparel', navigation: 'Navigation' } },
@@ -1309,6 +1360,7 @@ function createCarousel({ trackId, prevId, nextId, dotsId, viewportId, sectionId
 const flagshipCarousel    = createCarousel({ trackId: 'flagshipTrack',    prevId: 'flagshipPrev',    nextId: 'flagshipNext',    dotsId: 'flagshipDots',    viewportId: 'flagshipViewport',    sectionId: 'flagshipCarouselSection' });
 const accessoriesCarousel = createCarousel({ trackId: 'accessoriesTrack', prevId: 'accessoriesPrev', nextId: 'accessoriesNext', dotsId: 'accessoriesDots', viewportId: 'accessoriesViewport', sectionId: 'accessoriesCarouselSection' });
 const loadoutCarousel     = createCarousel({ trackId: 'loadoutTrack',     prevId: 'loadoutPrev',     nextId: 'loadoutNext',     dotsId: 'loadoutDots',     viewportId: 'loadoutViewport',     sectionId: 'loadoutCarouselSection' });
+const opticsCarousel      = createCarousel({ trackId: 'opticsTrack', prevId: 'opticsPrev', nextId: 'opticsNext', dotsId: 'opticsDots', viewportId: 'opticsViewport', sectionId: 'opticsCarouselSection' });
 
 // ── RENDER ────────────────────────────────────────────────────────────────────
 function renderGrid() {
@@ -1318,18 +1370,21 @@ function renderGrid() {
   grid.innerHTML = '';
   flagshipCarousel.hide();
   accessoriesCarousel.hide();
+  opticsCarousel.hide();
   loadoutCarousel.hide();
 
   label.textContent = CATEGORIES[activeCat]?.label || 'Products';
 
    if (activeCat === 'all' || activeCat === 'flagship') {
     const flagships   = sortForDisplay(PRODUCTS.filter(p => p.flagship));
-    const accessories = activeCat === 'all' ? sortForDisplay(PRODUCTS.filter(p => !p.flagship && p.cat !== 'loadout')) : [];
+    const accessories = activeCat === 'all' ? sortForDisplay(PRODUCTS.filter(p => !p.flagship && p.cat !== 'loadout' && p.cat !== 'optics')) : [];
+    const optics      = activeCat === 'all' ? sortForDisplay(PRODUCTS.filter(p => p.cat === 'optics')) : [];
     const loadout     = activeCat === 'all' ? sortForDisplay(PRODUCTS.filter(p => p.cat === 'loadout')) : [];
 
-    count.textContent = flagships.length + accessories.length + loadout.length;
+    count.textContent = flagships.length + accessories.length + optics.length + loadout.length;
     flagshipCarousel.load(flagships, true);
     if (accessories.length > 0) accessoriesCarousel.load(accessories, false);
+    if (optics.length > 0)      opticsCarousel.load(optics, false);
     if (loadout.length > 0)     loadoutCarousel.load(loadout, false);
 
   } else {
@@ -1348,7 +1403,8 @@ function renderGrid() {
       grid.innerHTML = '<div class="empty-state">No products in this category yet — check back soon.</div>';
     } else {
       if (flagships.length > 0)   flagshipCarousel.load(flagships, true);
-      if (nonFlagship.length > 0) accessoriesCarousel.load(nonFlagship, false);
+      const row = activeCat === 'optics' ? opticsCarousel : accessoriesCarousel;
+      if (nonFlagship.length > 0) row.load(nonFlagship, false);
     }
   }
 
@@ -1399,6 +1455,7 @@ document.querySelectorAll('.cat-btn').forEach(btn => {
 window.addEventListener('resize', () => {
   flagshipCarousel.update();
   accessoriesCarousel.update();
+  opticsCarousel.update();
   loadoutCarousel.update();
 });
 
