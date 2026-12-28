@@ -1336,7 +1336,7 @@ p, li, td, dd, label, input, select, textarea, .feature-desc, .spec-value, .revi
   <h2 class="section-title">SYSTEM SPECIFICATIONS</h2>
   <div class="specs-grid">
     <div class="spec-item"><span class="spec-name">Network Architecture</span><span class="spec-value">Encrypted mesh — self-healing topology</span></div>
-    <div class="spec-item"><span class="spec-name">Encryption</span><span class="spec-value">AES-256 end-to-end (target)</span></div>
+    <div class="spec-item"><span class="spec-name">Encryption</span><span class="spec-value">AES-128 (team and direct messages)</span></div>
     <div class="spec-item"><span class="spec-name">Frequency Band</span><span class="spec-value">UHF / ISM</span></div>
     <div class="spec-item"><span class="spec-name">Max Nodes per Network</span><span class="spec-value">72</span></div>
     <div class="spec-item"><span class="spec-name">Latency</span><span class="spec-value">100-300ms node-to-node</span></div>
@@ -1344,7 +1344,7 @@ p, li, td, dd, label, input, select, textarea, .feature-desc, .spec-value, .revi
     <div class="spec-item"><span class="spec-name">Data Types</span><span class="spec-value">Telemetry, command, sensor feeds</span></div>
     <div class="spec-item"><span class="spec-name">Native Integrations</span><span class="spec-value">R.O.T.S.</span></div>
     <div class="spec-item"><span class="spec-name">Command Interface</span><span class="spec-value">NX-600 CMD / NX-700 IND terminals</span></div>
-    <div class="spec-item"><span class="spec-name">Anti-Jamming</span><span class="spec-value">Frequency-hopping spread spectrum (target)</span></div>
+    <div class="spec-item"><span class="spec-name">Anti-Jamming</span><span class="spec-value">Frequency-hopping spread spectrum (development target, not in current units)</span></div>
     <div class="spec-item"><span class="spec-name">Power</span><span class="spec-value">DC Battery / Solar-Assist / AC-Grid</span></div>
     <div class="spec-item"><span class="spec-name">Environmental Rating</span><span class="spec-value">IP67 all nodes (target)</span></div>
     <div class="spec-item"><span class="spec-name">Operating Temp</span><span class="spec-value">-40°F to +90°F (target)</span></div>
@@ -1435,9 +1435,9 @@ p, li, td, dd, label, input, select, textarea, .feature-desc, .spec-value, .revi
 <section class="features-section" id="features">
   <div class="features-layout">
     <div class="features-list">
-      <div class="feature-item"><div class="feature-num">01</div><div class="feature-title">Self-Healing Mesh Architecture</div><p class="feature-desc">Nodes automatically reroute traffic when a link is lost or jammed. No single point of failure. The network degrades gracefully and reconstitutes without operator intervention.</p></div>
-      <div class="feature-item"><div class="feature-num">02</div><div class="feature-title">AES-256 End-to-End Encryption</div><p class="feature-desc">Every packet on the NEXIS network is encrypted at the source and decrypted only at the authorized destination. No plaintext ever transits the air.</p></div>
-      <div class="feature-item"><div class="feature-num">03</div><div class="feature-title">Anti-Jamming — FHSS</div><p class="feature-desc">Frequency-hopping spread spectrum transmission makes NEXIS links resistant to broadband jamming and direction-finding. Designed from the ground up for contested RF environments.</p></div>
+      <div class="feature-item"><div class="feature-num">01</div><div class="feature-title">Self-Healing Mesh Architecture</div><p class="feature-desc">Messages hop through repeater nodes to extend range. When a route is lost, the network looks for another path without operator setup. Coverage depends on repeater placement.</p></div>
+      <div class="feature-item"><div class="feature-num">02</div><div class="feature-title">AES-128 Encryption</div><p class="feature-desc">Team traffic and direct messages are encrypted over the air with AES-128. Only radios holding the right keys can read them.</p></div>
+      <div class="feature-item"><div class="feature-num">03</div><div class="feature-title">Long-Range LoRa</div><p class="feature-desc">LoRa spread spectrum carries small amounts of data over long distances at low power. Range depends on terrain, antenna height and line of sight.</p></div>
       <div class="feature-item"><div class="feature-num">04</div><div class="feature-title">Integration Architecture</div><p class="feature-desc">NEXIS functions as a defined node-based mesh, interfacing with ASI (Autonomous Systems Interface) modules to facilitate communication and coordination through the STRIX™ Fire Control Layer.</p></div>
 
     </div>
@@ -1449,9 +1449,9 @@ p, li, td, dd, label, input, select, textarea, .feature-desc, .spec-value, .revi
       <p>NEXIS is not a weapon system. It is an enabling layer—designed to move information reliably, efficiently, and under constraint. By maintaining connectivity and shared awareness, it allows operators to make faster, more informed decisions in dynamic environments.</p>
       <P>As part of a larger ecosystem, NEXIS integrates with systems such as R.O.T.S. through the STRIX™ Fire Control Layer, allowing networked data to inform targeting, coordination, and response without compromising its role as a communications backbone.</P>
       <div class="cert-row">
-        <div class="cert-item"><span class="cert-label">Encryption</span><span class="cert-value">AES-256</span></div>
+        <div class="cert-item"><span class="cert-label">Encryption</span><span class="cert-value">AES-128</span></div>
         <div class="cert-item"><span class="cert-label">Topology</span><span class="cert-value">MESH</span></div>
-        <div class="cert-item"><span class="cert-label">Latency</span><span class="cert-value">100-300mms</span></div>
+        <div class="cert-item"><span class="cert-label">Latency</span><span class="cert-value">100-300ms</span></div>
       </div>
     </div>
   </div>
